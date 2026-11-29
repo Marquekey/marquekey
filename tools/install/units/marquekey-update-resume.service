@@ -1,0 +1,13 @@
+[Unit]
+Description=Resume an interrupted Marquekey update
+After=docker.service network-online.target
+Wants=network-online.target
+Before=marquekey-update.path
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/marquekey-admin update --resume --if-needed
+TimeoutStartSec=infinity
+
+[Install]
+WantedBy=multi-user.target

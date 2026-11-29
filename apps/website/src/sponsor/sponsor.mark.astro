@@ -1,0 +1,27 @@
+---
+import type { Sponsor } from "./sponsor.data.ts";
+
+type Props = { sponsor: Sponsor; size: "lg" | "md" | "sm" };
+
+const { sponsor, size } = Astro.props;
+const showLogo = sponsor.logo !== undefined && sponsor.tier !== "supporter";
+const logoHeight = { lg: 56, md: 36, sm: 24 }[size];
+const logoClass = { lg: "h-14", md: "h-9", sm: "h-6" }[size];
+const nameClass = {
+  lg: "text-2xl font-[650] tracking-[-0.02em]",
+  md: "text-lg font-semibold tracking-[-0.01em]",
+  sm: "text-[0.9375rem] font-medium",
+}[size];
+const Tag = sponsor.url === undefined ? "span" : "a";
+---
+<Tag
+  href={sponsor.url}
+  rel={sponsor.url === undefined ? undefined : "sponsored noopener"}
+  class:list={["inline-flex items-center text-ink", sponsor.url !== undefined && "transition-opacity hover:opacity-75"]}
+>
+  {showLogo ? (
+    <img src={sponsor.logo} alt={sponsor.name} width={logoHeight * 4} height={logoHeight} class={`${logoClass} w-auto max-w-[14rem] object-contain`} loading="lazy" decoding="async" />
+  ) : (
+    <span class={nameClass}>{sponsor.name}</span>
+  )}
+</Tag>

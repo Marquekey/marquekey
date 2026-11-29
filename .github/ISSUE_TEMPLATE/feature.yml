@@ -1,0 +1,27 @@
+name: Feature
+description: Propose something new or a change in behavior.
+labels: [feature]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve
+      description: The concrete case, not the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+  - type: checkboxes
+    id: format
+    attributes:
+      label: Format
+      options:
+        - label: It changes the signed license format (`SPEC.md`); I follow the process in GOVERNANCE.md with test vectors

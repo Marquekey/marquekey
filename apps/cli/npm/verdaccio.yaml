@@ -1,0 +1,11 @@
+storage: ./storage
+auth:
+  htpasswd:
+    file: ./htpasswd
+    max_users: -1
+packages:
+  "**":
+    access: $all
+    publish: $all
+    unpublish: $all
+log: { type: stdout, format: pretty, level: warn }

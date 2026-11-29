@@ -1,0 +1,11 @@
+[Unit]
+Description=Marquekey update requests left by the dashboard
+
+[Path]
+PathExistsGlob=/opt/marquekey/update/requests/*.req
+Unit=marquekey-update.service
+TriggerLimitIntervalSec=60
+TriggerLimitBurst=5
+
+[Install]
+WantedBy=multi-user.target

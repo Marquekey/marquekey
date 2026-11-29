@@ -1,0 +1,69 @@
+---
+import { localeOf } from "../infra/i18n.ts";
+import { lifecycleCopy } from "./lifecycle.copy.ts";
+
+const copy = lifecycleCopy[localeOf(Astro.url)];
+---
+<section id="after-the-sale" class="border-t border-line py-24 lg:py-32" data-lifecycle>
+  <div class="mk-wrap">
+    <div class="max-w-2xl">
+      <h2 class="mk-title text-ink">{copy.title}</h2>
+      <p class="mk-lead mt-5 text-ink-muted">{copy.lead}</p>
+    </div>
+
+    <div class="mt-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10" aria-label={copy.summary} role="group">
+      <div class="grid content-start gap-6">
+        <div class="rounded-xl border border-line-strong bg-surface p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="min-w-0">
+              <p class="text-[0.8125rem] text-ink-muted">{copy.licenseLabel}</p>
+              <p class="mt-0.5 text-xl font-semibold tracking-[-0.02em] text-ink">{copy.customer}</p>
+            </div>
+            <span class="mk-state shrink-0 rounded-full px-2.5 py-1 text-[0.8125rem] font-medium" data-lifecycle-state="trial">{copy.statuses.trial}</span>
+          </div>
+          <dl class="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-4">
+            <div>
+              <dt class="text-[0.8125rem] text-ink-muted">{copy.planLabel}</dt>
+              <dd class="mt-0.5 font-medium text-ink" data-lifecycle-plan>{copy.plans.team}</dd>
+            </div>
+            <div>
+              <dt class="text-[0.8125rem] text-ink-muted">{copy.seatsLabel}</dt>
+              <dd class="mt-0.5 font-medium tabular-nums text-ink" data-lifecycle-seats>5</dd>
+            </div>
+          </dl>
+          <p class="mt-4 truncate rounded-md bg-surface-sunk px-3 py-2 font-mono text-[0.8125rem] text-ink" data-lifecycle-key>mk_lic_live_PN4QX-7TKWB-HM2RZ-C9DVA</p>
+          <p class="mt-3 flex items-center justify-between gap-3 font-mono text-[0.8125rem]">
+            <span class="text-ink-muted">{copy.appCheck}</span>
+            <span class="rounded px-2 py-0.5 text-ink" data-lifecycle-check>false</span>
+          </p>
+        </div>
+
+        <div>
+          <p class="text-sm font-semibold text-ink">{copy.actionsLabel}</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {copy.actions.map((action) => (
+              <button
+                type="button"
+                data-action={action.id}
+                class="inline-flex h-10 items-center rounded-md border border-control bg-surface px-3.5 text-sm font-medium text-ink transition duration-150 hover:border-ink active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-control data-[pulse]:border-accent data-[pulse]:bg-accent-soft"
+              >
+                {action.label}
+              </button>
+            ))}
+            <button type="button" data-action="reset" class="inline-flex h-10 items-center rounded-md px-3.5 text-sm font-medium text-ink-muted underline-offset-4 hover:underline">{copy.reset}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex min-w-0 flex-col overflow-hidden rounded-xl border border-code-line bg-code-bg text-code-ink">
+        <p class="border-b border-code-line px-5 py-3 text-[0.8125rem] text-code-muted">{copy.logLabel}</p>
+        <ol class="flex-1 divide-y divide-code-line font-mono text-[0.8125rem]" data-lifecycle-log aria-live="polite">
+          <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 px-5 py-3">
+            <span class="text-code-muted">09:00</span>
+            <span><span class="text-code-ink">{copy.start}</span><span class="mt-0.5 block text-code-muted">Client Store</span></span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

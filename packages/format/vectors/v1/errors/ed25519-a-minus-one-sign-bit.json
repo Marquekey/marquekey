@@ -1,0 +1,29 @@
+{
+  "id": "errors/ed25519-a-minus-one-sign-bit",
+  "kind": "bundle",
+  "description": "Issuer key is the order 2 point with the sign bit set and the license carries the universal signature",
+  "fabricated": true,
+  "recipe": "Issuer x = little-endian p - 1 with bit 255 set (y = -1, sign bit 1), license signature R = identity and S = 0; the license carries x_attempt, the first counter from 0 that makes k = SHA-512(R || A || M) mod L even, so the cofactorless equation holds",
+  "input": {
+    "bundle": "mkb1~eyJhbGciOiJFZERTQSIsInR5cCI6Imlzc3Vlcitqd3QiLCJraWQiOiJqeHp3ZUhJN3NyZWtQdmNyb01kLUIxVmJ4Q0llZ0Z2b0ZiX3JCZ3Z0bktBIn0.eyJpc3MiOiJqeHp3ZUhJN3NyZWtQdmNyb01kLUIxVmJ4Q0llZ0Z2b0ZiX3JCZ3Z0bktBIiwic3ViIjoiaXNzXzAxSkI3UTJNNFg4WjNENUY2RzdIOEo5SzBNIiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImNuZiI6eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiI3UF9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX184In19LCJpYXQiOjE3OTE0NDY0MDAsIm5iZiI6MTc5MTM2MDAwMCwiZXhwIjoxODIzODQ2NDAwLCJncmFjZSI6NTE4NDAwMCwiY2FwIjpbImxpY2Vuc2UuaXNzdWUiXSwiZmVhdHVyZXMiOlsiYXVkaXQiLCJyZXBvcnRzLmV4dGVuZGVkIiwic3NvIl0sImxpbWl0cyI6eyJzZWF0cyI6MjAwMCwic2VydmVycyI6MjAwfSwibWRsIjozNDU2MDAwMCwibWFjIjoxMDAwMDAwMDAwLCJuYW1lIjoiVmVjdG9ycyBJc3N1ZXIifQ.lgfVqqvudDQE_IFNRDh-4dc3YTWn7y1kdLEyx8qh5LuscvXEPTLVDlebtUxPoQsJ_5A465r1pjs6g3IOsTriCA~eyJhbGciOiJFZERTQSIsInR5cCI6ImxpY2Vuc2Urand0Iiwia2lkIjoiaXNzXzAxSkI3UTJNNFg4WjNENUY2RzdIOEo5SzBNIn0.eyJpc3MiOiJpc3NfMDFKQjdRMk00WDhaM0Q1RjZHN0g4SjlLME0iLCJhdWQiOiJwcm9kX3ZlY3RvcnMiLCJzdWIiOiJsaWNfMDFKQjdSMU44QyIsImp0aSI6ImRvY18wMUpCN1MzVDVWIiwibW9kIjoibGl2ZSIsImNuZiI6eyJqa3QiOiJsa2JRRjhEV1M0OGFvemt4bmktamt2cTN6ZVgxUnBFclJOUjBRSVYxb3RnIn0sImlhdCI6MTc5MjMxMDQwMCwibmJmIjoxNzkyMzEwMTAwLCJleHAiOjE3OTQ5MDI0MDAsImdyYWNlIjoxMjA5NjAwLCJjdGUiOjE4MjM4NDY0MDAsInBsYW4iOiJwbGFuXzAxSkI3UDlaM0QiLCJjdXMiOiJjdXNfMDFKQjdSMEYxUSIsImZlYXR1cmVzIjpbImF1ZGl0Iiwic3NvIl0sImxpbWl0cyI6eyJzZWF0cyI6MjUsInNlcnZlcnMiOjN9LCJ0ZXJtIjp7ImtpbmQiOiJzdWJzY3JpcHRpb24iLCJpbnRlcnZhbCI6IlAxTSJ9LCJzcmMiOiJodHRwczovL2xpY2Vuc2VzLmV4YW1wbGUuY29tIiwieF9hdHRlbXB0IjoyfQ.AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "product": "prod_vectors",
+    "roots": [
+      "mk_pub_live_JnghRIpi-_2aKdwB1HRizwANZntc8QdBkhDy5TvDiVE"
+    ],
+    "instance": "lkbQF8DWS48aozkxni-jkvq3zeX1RpErRNR0QIV1otg",
+    "now": 1792310400,
+    "state": {
+      "maxIat": 0,
+      "revocations": {},
+      "maxIatBySub": {},
+      "maxPubByChannelName": {},
+      "recentReqs": []
+    },
+    "leafTyp": "license+jwt",
+    "revokedIssuers": []
+  },
+  "expected": {
+    "result": "error",
+    "code": "bad_signature"
+  }
+}

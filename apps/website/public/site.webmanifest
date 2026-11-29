@@ -1,0 +1,13 @@
+{
+  "name": "marquekey",
+  "short_name": "marquekey",
+  "description": "Open source licensing for software that runs on your customer's infrastructure.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f4f6f9",
+  "theme_color": "#f4f6f9",
+  "icons": [
+    { "src": "/favicon.v1.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

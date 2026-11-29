@@ -1,0 +1,19 @@
+{
+  "name": "@marquekey/brand",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./fixtures": "./src/fixtures.ts"
+  },
+  "scripts": {
+    "lint": "true",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test src --pass-with-no-tests"
+  },
+  "dependencies": {
+    "@marquekey/db": "workspace:*",
+    "@xmldom/xmldom": "0.8.15"
+  }
+}

@@ -1,0 +1,5 @@
+go test fuzz v1
+uint16(3)
+uint32(2548)
+uint16(440)
+[]byte("$Y\"7cCA)!7XC2\"$ 27 'XAx&")

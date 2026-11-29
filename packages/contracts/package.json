@@ -1,0 +1,22 @@
+{
+  "name": "@marquekey/contracts",
+  "version": "0.1.0",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./instance": "./src/instance/index.ts",
+    "./instance/relay.vector.json": "./src/instance/relay.vector.json",
+    "./public": "./src/public/index.ts",
+    "./sigstore/trusted_root.json": "./sigstore/trusted_root.json",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "lint": "true",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test src"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

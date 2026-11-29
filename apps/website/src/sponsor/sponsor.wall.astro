@@ -1,0 +1,71 @@
+---
+import { localeOf } from "../infra/i18n.ts";
+import { sponsorCopy } from "./sponsor.copy.ts";
+import { sponsors, sponsorsInTier, sponsorTiers } from "./sponsor.data.ts";
+import Mark from "./sponsor.mark.astro";
+
+const copy = sponsorCopy[localeOf(Astro.url)].page;
+const tiers = [...sponsorTiers].reverse();
+const sizeFor = { featured: "lg", sponsor: "md", backer: "sm", supporter: "sm" } as const;
+const ghostSlots = [
+  "col-span-2 h-24",
+  "col-span-2 h-24",
+  "h-16",
+  "h-16",
+  "h-16",
+  "h-16",
+  "h-10",
+  "h-10",
+  "h-10",
+  "h-10",
+];
+---
+<section id="sponsors" aria-labelledby="sponsors-title" class="border-t border-line py-20 lg:py-28">
+  <div class="mk-wrap">
+    <div class="max-w-2xl">
+      <h2 id="sponsors-title" class="mk-title text-ink">{copy.wallTitle}</h2>
+      {sponsors.length > 0 && <p class="mk-lead mt-5 text-ink-muted">{copy.wallLead}</p>}
+    </div>
+
+    {sponsors.length === 0 ? (
+      <div class="relative mt-12 overflow-hidden rounded-xl border border-dashed border-line-strong bg-surface">
+        <div aria-hidden="true" class="grid grid-cols-4 gap-3 p-5 opacity-70 sm:p-8">
+          {ghostSlots.map((slot) => <div class={`${slot} rounded-lg border border-dashed border-line bg-paper`}></div>)}
+        </div>
+        <div class="absolute inset-0 flex items-center justify-center p-5 sm:p-8">
+          <div class="max-w-sm rounded-xl border border-line bg-surface px-6 py-6 text-center shadow-[0_24px_48px_-28px_rgb(18_20_23/0.35)] sm:px-8">
+            <p class="text-2xl font-[650] tracking-[-0.025em] text-ink">{copy.wallEmptyTitle}</p>
+            <p class="mt-2 leading-relaxed text-ink-muted">{copy.wallEmptyBody}</p>
+            <a href="#ways" class="mt-5 inline-flex h-11 items-center rounded-md bg-accent px-4 font-medium text-on-accent transition duration-150 hover:brightness-110 active:scale-[0.98]">
+              {copy.wallEmptyAction}
+            </a>
+          </div>
+        </div>
+      </div>
+    ) : (
+      <div class="mt-12 grid gap-10">
+        {tiers.map((tier) => {
+          const members = sponsorsInTier(tier.id);
+          return (
+            <div class="border-t border-line pt-6">
+              <h3 class="font-semibold tracking-[-0.01em] text-ink">{copy.tiers[tier.id].name}</h3>
+              <ul class="mt-5 flex flex-wrap items-center gap-x-8 gap-y-5">
+                {members.map((sponsor) => (
+                  <li><Mark sponsor={sponsor} size={sizeFor[tier.id]} /></li>
+                ))}
+                {members.length === 0 && (
+                  <li>
+                    <a href="#ways" class="inline-flex h-10 items-center rounded-lg border border-dashed border-control px-4 text-sm text-ink-muted transition-colors hover:border-accent hover:text-accent-ink">
+                      {copy.tierEmpty}
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+    )}
+
+  </div>
+</section>

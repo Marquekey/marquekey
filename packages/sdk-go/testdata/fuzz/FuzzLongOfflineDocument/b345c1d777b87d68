@@ -1,0 +1,5 @@
+go test fuzz v1
+uint16(7)
+uint32(2705)
+uint16(110)
+[]byte("00\x170\xcc0\xe80\x9700000\xc20\xea0\xc20 0\x1e000\xd8000 0\xf700")

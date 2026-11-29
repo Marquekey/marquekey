@@ -1,0 +1,5 @@
+go test fuzz v1
+uint16(144)
+uint32(7164)
+uint16(746)
+[]byte("CC0122C#C1x9x70721")

@@ -1,0 +1,29 @@
+{
+  "id": "issuer-without-brand-sign",
+  "description": "A correctly signed leaf from a certificate that only has license.issue",
+  "input": {
+    "bundle": "mkb1~eyJhbGciOiJFZERTQSIsInR5cCI6Imlzc3Vlcitqd3QiLCJraWQiOiI3REpLWUZrT0pVTzZxcmY4VExPTlpFdzFvWHU2RDdoaU90RldhY0pMa1ZjIn0.eyJpc3MiOiI3REpLWUZrT0pVTzZxcmY4VExPTlpFdzFvWHU2RDdoaU90RldhY0pMa1ZjIiwic3ViIjoiaXNzXzAxSkM0QjhUMlE2VjlXM1g1WTdaMUEyQjNEIiwiYXVkIjoicHJvZF9icmFuZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImNuZiI6eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJMQW1wVm9UbkVHY0RuWGRUdndMRldOaEJOZ1lwdDVfVGNSN0NqQlNZOHpJIn19LCJpYXQiOjE3OTE0NDY0MDAsIm5iZiI6MTc5MTM2MDAwMCwiZXhwIjoxODg2OTE4NDAwLCJncmFjZSI6MCwiY2FwIjpbImxpY2Vuc2UuaXNzdWUiXSwiZmVhdHVyZXMiOltdLCJsaW1pdHMiOnt9LCJtZGwiOjk1NDcyMDAwLCJtYWMiOjF9.SkTSM-kZrRwTfwBDoAlWYO7MCFyoFQusJ2VkBMFddbScDKMzyWPlhAZp1xSElYWXJh7tGGfb8JFUCLiZ4dtPAA~eyJhbGciOiJFZERTQSIsInR5cCI6ImJyYW5kK2p3dCIsImtpZCI6Imlzc18wMUpDNEI4VDJRNlY5VzNYNVk3WjFBMkIzRCJ9.eyJpc3MiOiJpc3NfMDFKQzRCOFQyUTZWOVczWDVZN1oxQTJCM0QiLCJhdWQiOiJwcm9kX2JyYW5kX3ZlY3RvcnMiLCJtb2QiOiJsaXZlIiwic3ViIjoiZGJyXzAxSkM0QzFIN00zTjhQNFI2UzBUMlY1VzlYIiwidmVyIjozLCJpYXQiOjE3OTIyMjQwMDAsIm5iZiI6MTc5MjEzNzYwMCwiZXhwIjoxODIzODQ2NDAwLCJicmFuZCI6eyJuYW1lIjoiUmVzZWxsZXIgT25lIiwicmF0aW8iOjEuNSwidGhlbWUiOnsicHJpbWFyeSI6IiMxZDRlZDgifX0sImFzc2V0cyI6W3sia2luZCI6ImxvZ28iLCJwYXRoIjoibG9nby5wbmciLCJzaGEyNTYiOiI0YTBjOGViMjBhMGIwNGQwNTljYWJjMjUxODNlOTU2YjUzNTMzOGMwZGZhNWIxMDM4MThiNGJiZWNkNmY3NjIxIn0seyJraW5kIjoiZmF2aWNvbiIsInBhdGgiOiJmYXZpY29uLmljbyIsInNoYTI1NiI6IjFjNzY4YTE3NjhkYWM4YWYwNTNkNGUxYzQwZTYyMzY3OTkwMThiYWNjYTNhYTlmOGM3NDY4YWViMTE4NDI4ZDMifV19.Scb3iuOeAdP5JOwkYX08OajIORNdZ1AYC_lP_dzNaI-4BBL8IoLgrC173fN2T0khchUFbF_S0q0I9XuXiu3TDg",
+    "product": "prod_brand_vectors",
+    "roots": [
+      "mk_pub_live_T4dAPYZX-iHDPAF9UqcF3pdA3q3Vx17zw9Yrwru-dwA"
+    ],
+    "now": 1792310400,
+    "revokedIssuers": [],
+    "revocations": {},
+    "assets": {
+      "logo.png": "YnJhbmQgdmVjdG9yIGFzc2V0OiBsb2dv",
+      "favicon.ico": "YnJhbmQgdmVjdG9yIGFzc2V0OiBmYXZpY29u"
+    }
+  },
+  "expected": {
+    "verifier": {
+      "result": "error",
+      "code": "issuer_capability_missing"
+    },
+    "sdk": {
+      "result": "error",
+      "code": "invalid_document",
+      "cause": "issuer_capability_missing"
+    }
+  }
+}

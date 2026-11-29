@@ -1,0 +1,3 @@
+go test fuzz v1
+string("Ik1cA000..")
+uint16(81)

@@ -1,0 +1,26 @@
+{
+  "id": "artifacts/other-product",
+  "kind": "bundle",
+  "description": "Verifier configured for another product",
+  "input": {
+    "bundle": "mkb1~eyJhbGciOiJFZERTQSIsInR5cCI6Imlzc3Vlcitqd3QiLCJraWQiOiJqeHp3ZUhJN3NyZWtQdmNyb01kLUIxVmJ4Q0llZ0Z2b0ZiX3JCZ3Z0bktBIn0.eyJpc3MiOiJqeHp3ZUhJN3NyZWtQdmNyb01kLUIxVmJ4Q0llZ0Z2b0ZiX3JCZ3Z0bktBIiwic3ViIjoiaXNzXzAxSkI3UTJNNFg4WjNENUY2RzdIOEo5SzBNIiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImNuZiI6eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJJSmRnTnA4U1J2LXp2b2JmY3dpTnR2cTdLU1p0QW1DT2p3OXBsaXJ4LWZnIn19LCJpYXQiOjE3OTE0NDY0MDAsIm5iZiI6MTc5MTM2MDAwMCwiZXhwIjoxODIzODQ2NDAwLCJncmFjZSI6NTE4NDAwMCwiY2FwIjpbImFydGlmYWN0LnNpZ24iXSwiZmVhdHVyZXMiOlsiYXVkaXQiLCJyZXBvcnRzLmV4dGVuZGVkIiwic3NvIl0sImxpbWl0cyI6eyJzZWF0cyI6MjAwMCwic2VydmVycyI6MjAwfSwibWRsIjozNDU2MDAwMCwibWFjIjoxMDAwMDAwMDAwLCJuYW1lIjoiVmVjdG9ycyBJc3N1ZXIifQ.I5NnO5RUFuAVR43J7PkDBEthOIyi93hYclTv5Njr_w0-0odpvFusFYeOZ_nE2BUtZ84wa23ULrvC4iy8SR3sDA~eyJhbGciOiJFZERTQSIsInR5cCI6ImFydGlmYWN0LW1hbmlmZXN0K2p3dCIsImtpZCI6Imlzc18wMUpCN1EyTTRYOFozRDVGNkc3SDhKOUswTSJ9.eyJpc3MiOiJpc3NfMDFKQjdRMk00WDhaM0Q1RjZHN0g4SjlLME0iLCJhdWQiOiJwcm9kX3ZlY3RvcnMiLCJtb2QiOiJsaXZlIiwic3ViIjoiYXJ0XzAxSkMwQTJCM0M0RDVFNkY3RzhIOUowSzFNIiwibmFtZSI6ImNsaSIsImlhdCI6MTc5MjMxMDQwMCwibmJmIjoxNzkyMzEwMTAwLCJleHAiOjE3OTQ5MDI0MDAsInZlcnNpb24iOiIyLjQuMCIsImNoYW5uZWwiOiJzdGFibGUiLCJwdWIiOjE3OTIzMDY4MDAsImZpbGVzIjpbeyJwYXRoIjoiYXBwLWxpbnV4LWFtZDY0LnRhci5neiIsInNpemUiOjE4MzExMjIxLCJzaGEyNTYiOiJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiIn1dfQ.-30lT1eWZtFARpLYZdN0u0wK4jD99o75PrDsz5b8ok7WQyFhOwHXJ0RI5-L0ozj0hLB5jWhdBS0I-mRZ1UnbBw",
+    "product": "prod_vectors_other",
+    "roots": [
+      "mk_pub_live_JnghRIpi-_2aKdwB1HRizwANZntc8QdBkhDy5TvDiVE"
+    ],
+    "now": 1792310400,
+    "state": {
+      "maxIat": 0,
+      "revocations": {},
+      "maxIatBySub": {},
+      "maxPubByChannelName": {},
+      "recentReqs": []
+    },
+    "leafTyp": "artifact-manifest+jwt",
+    "revokedIssuers": []
+  },
+  "expected": {
+    "result": "error",
+    "code": "wrong_audience"
+  }
+}

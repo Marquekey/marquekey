@@ -1,0 +1,17 @@
+{
+  "id": "requests/activation-labels-bad-key-then-long-value",
+  "kind": "request",
+  "description": "Activation request whose labels have the key 0 and then a value of 65 characters: malformed, whatever the member order",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFjdGl2YXRpb24tcmVxdWVzdCtqd3QiLCJraWQiOiJsa2JRRjhEV1M0OGFvemt4bmktamt2cTN6ZVgxUnBFclJOUjBRSVYxb3RnIn0.eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJXODgycTV4eHU2Yk1xVkxGVWxjajIyTnJlSHctVmNWbWtDNGR6dGhkRUZrIn0sImF1ZCI6InByb2RfdmVjdG9ycyIsIm5vbmNlIjoiYlJSVVpoandXWTNXQi0tTEowQm1VZyIsImlhdCI6MTc5MjMxMDQwMCwibW9kIjoibGl2ZSIsImxraCI6ImVQTXlOOXNEZ0JoM3hmX3BuanVySUtCQm5WT2ZJRnVjZDNpNDYyaldmcVEiLCJlcG9jaCI6MSwibGFiZWxzIjp7IjAiOiJ4IiwicmVnaW9uIjoidnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnYifX0.v82dc1RF8eaAu15khQurbTMrhLqQ0Mj4WIoaJVvvz8JE9qORdPPGYRRyPSKFfHCV24VniLzMtDLH5Ig91WVPDg",
+    "typ": "activation-request+jwt",
+    "channel": "network",
+    "product": "prod_vectors",
+    "mod": "live",
+    "now": 1792310460
+  },
+  "expected": {
+    "result": "error",
+    "code": "malformed"
+  }
+}

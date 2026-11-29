@@ -1,0 +1,6 @@
+import "marquekey.com/go"
+
+lic, err := marquekey.Load(ctx, marquekey.Config{Product: {{product}}, PublicKeys: {{publicKey}}, Server: {{server}}})
+if err != nil { return err }
+if err := lic.Activate(ctx, {{licenseKey}}); err != nil { return err }
+if err := lic.Require("sso"); err != nil { return err }

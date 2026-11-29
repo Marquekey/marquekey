@@ -1,0 +1,44 @@
+{
+  "name": "@marquekey/root",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --cwd ../../packages/i18n compile && bun --watch src/index.ts",
+    "dev:web": "bun run --cwd ../../packages/i18n compile && vite --config web/vite.config.ts",
+    "start": "bun src/index.ts",
+    "build": "bun run --cwd ../../packages/i18n compile && tsc --noEmit -p web && vite build --config web/vite.config.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p web",
+    "test": "bun test --timeout 30000 ./src && bun test ./web/src",
+    "lint": "bun ../../tools/check-untranslated.ts --api src && bun ../../tools/check-untranslated.ts web/src"
+  },
+  "dependencies": {
+    "@hono/zod-openapi": "1.6.3",
+    "@lingui/core": "6.9.1",
+    "@lingui/react": "6.9.1",
+    "@marquekey/brand": "workspace:*",
+    "@marquekey/db": "workspace:*",
+    "@marquekey/format": "workspace:*",
+    "@marquekey/i18n": "workspace:*",
+    "@marquekey/platform": "workspace:*",
+    "@marquekey/root-signing": "workspace:*",
+    "@marquekey/ui": "workspace:*",
+    "@tanstack/react-query": "5.104.1",
+    "@tanstack/react-router": "1.170.41",
+    "drizzle-orm": "0.45.3",
+    "hono": "4.13.16",
+    "lucide-react": "1.53.0",
+    "postgres": "3.4.9",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "tailwindcss": "4.3.3",
+    "vite": "8.3.5"
+  }
+}

@@ -1,0 +1,1 @@
+CREATE INDEX "events_vendor_reseller_at_ms" ON "events" USING btree ("vendor_id","reseller_id",date_trunc('milliseconds', "at" at time zone 'UTC'),"id") WHERE "events"."reseller_id" is not null;
