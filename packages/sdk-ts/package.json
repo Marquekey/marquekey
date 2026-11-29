@@ -1,0 +1,58 @@
+{
+  "name": "@marquekey/sdk",
+  "version": "0.1.0",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "marquekey-dev-root": "./src/index.dev-root.ts",
+      "default": "./src/index.ts"
+    },
+    "./messages": "./src/messages/index.ts",
+    "./testing": "./src/testing/index.ts",
+    "./hono": "./src/hono/index.ts",
+    "./express": "./src/express/index.ts",
+    "./dev": "./src/dev/index.ts",
+    "./react": "./src/react/index.ts",
+    "./ui": "./src/ui/index.ts",
+    "./ui/handler": "./src/ui/handler.ts"
+  },
+  "scripts": {
+    "lint": "true",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test src"
+  },
+  "dependencies": {
+    "@marquekey/contracts": "workspace:*",
+    "@marquekey/format": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@hono/zod-openapi": "1.6.3",
+    "@types/express": "5.0.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "express": "5.1.0",
+    "fast-check": "4.10.2",
+    "hono": "4.13.16",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "peerDependencies": {
+    "express": ">=4",
+    "hono": ">=4",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    },
+    "hono": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  }
+}

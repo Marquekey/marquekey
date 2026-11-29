@@ -1,0 +1,32 @@
+{
+  "name": "@marquekey/format",
+  "version": "0.1.0",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./verify": {
+      "marquekey-dev-root": "./src/verify.dev-root.ts",
+      "default": "./src/verify.ts"
+    },
+    "./sign": "./src/sign.ts",
+    "./schemas": "./src/schemas.ts",
+    "./verifier-errors": "./src/verifier-errors.ts"
+  },
+  "scripts": {
+    "lint": "true",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test src tools conformance",
+    "vectors:gen": "bun tools/vectors.gen.ts && bun tools/vectors.brand.ts",
+    "differential": "bun tools/differential.ts",
+    "test:node": "node --experimental-strip-types --disable-warning=ExperimentalWarning --import ./src/testing/node-register.ts --test 'src/**/*.test.ts' 'tools/**/*.test.ts' 'conformance/**/*.test.ts'",
+    "conformance": "bun conformance/cli.ts bun bin/format-verify-cli.ts --dev-root-command bun --conditions=marquekey-dev-root bin/format-verify-cli.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@marquekey/contracts": "workspace:*",
+    "jose": "6.2.12"
+  }
+}

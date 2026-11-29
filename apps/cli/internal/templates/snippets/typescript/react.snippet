@@ -1,0 +1,11 @@
+import { Gate, LicenseProvider } from "@marquekey/sdk/react";
+
+export function App() {
+  return (
+    <LicenseProvider source="/api/license">
+      <Gate feature="sso">
+        <SsoSettings />
+      </Gate>
+    </LicenseProvider>
+  );
+}

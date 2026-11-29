@@ -1,0 +1,15 @@
+{
+  "name": "@marquekey/cli",
+  "version": "0.1.0",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": true,
+  "scripts": {
+    "lint": "test -z \"$(gofmt -l .)\" || { gofmt -l .; exit 1; }",
+    "typecheck": "go vet ./...",
+    "test": "go test ./... && go test -tags marquekeydev ./internal/dev && bun test internal npm",
+    "build": "bun run --cwd ../api openapi && CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/marquekey ./cmd/marquekey",
+    "build:release": "bun run --cwd ../api openapi && for target in linux/amd64 linux/arm64 darwin/arm64; do os=${target%/*}; arch=${target#*/}; file=marquekey; CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath -buildvcs=false -ldflags=\"-s -w -X main.version=${CLI_VERSION:-0.0.0-dev}\" -o dist/release/$os-$arch/$file ./cmd/marquekey || exit 1; done",
+    "vectors": "rm -rf internal/conformance/vectors && mkdir -p internal/conformance/vectors && cp -R ../../packages/format/vectors/v1 internal/conformance/vectors/v1",
+    "generate": "bun run --cwd ../api openapi && go run ./cmd/marquekey commands --json > commands.json && biome format --write commands.json"
+  }
+}

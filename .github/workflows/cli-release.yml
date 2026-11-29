@@ -1,0 +1,127 @@
+name: cli-release
+on:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency:
+  group: cli-release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  release:
+    name: build, sign and publish
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+      packages: write
+    env:
+      TAG: ${{ github.ref_name }}
+      ISSUER: https://token.actions.githubusercontent.com
+    steps:
+      - name: checkout (v4.4.0)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { fetch-depth: 0, persist-credentials: false }
+      - name: the commit is on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then
+            echo "::error::$GITHUB_SHA is not on main: the release environment only serves main"
+            exit 1
+          fi
+      - name: the run is on a CLI release tag
+        run: |
+          if ! [[ "$GITHUB_REF" =~ ^refs/tags/cli/v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Run the CLI release on a tag cli/vX.Y.Z, not $GITHUB_REF"
+            exit 1
+          fi
+          exact="https://github.com/$GITHUB_REPOSITORY/.github/workflows/cli-release.yml@$GITHUB_REF"
+          pinned=$(sed -n "s/^IDENTITY='\(.*\)'$/\1/p" tools/install/cli.sh)
+          [ -n "$pinned" ] || { echo "::error::tools/install/cli.sh pins no IDENTITY"; exit 1; }
+          [[ $exact =~ $pinned ]] || { echo "::error::$exact does not match the identity tools/install/cli.sh pins"; exit 1; }
+          echo "VERSION=${GITHUB_REF_NAME#cli/v}" >>"$GITHUB_ENV"
+          echo "IDENTITY=$exact" >>"$GITHUB_ENV"
+      - name: the release of the tag does not exist yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::The release $TAG already exists: a signed release is never replaced; cut a new version"
+            exit 1
+          fi
+      - name: setup bun (v2.2.0)
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with: { bun-version-file: package.json }
+      - name: setup go (v7.0.0)
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with: { go-version-file: go.work, cache: false }
+      - name: install cosign (v4.1.2)
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - run: bun install --frozen-lockfile
+      - name: refresh the Sigstore trusted root embedded in the CLI
+        working-directory: apps/cli
+        run: go run ./internal/update/refreshroot internal/update/trusted_root.json
+      - name: build the three binaries with CGO disabled
+        env:
+          CLI_VERSION: ${{ env.VERSION }}
+        run: bun run --cwd apps/cli build:release
+      - name: name the binaries and compute SHA-256
+        run: |
+          mkdir -p dist/assets
+          for target in linux/amd64 linux/arm64 darwin/arm64; do
+            os=${target%/*}; arch=${target#*/}
+            cp "apps/cli/dist/release/$os-$arch/marquekey" "dist/assets/marquekey_${VERSION}_${os}_${arch}"
+          done
+          (cd dist/assets && sha256sum marquekey_* >SHA256SUMS)
+      - name: manifest chained to the previous release, verified with its exact identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,isDraft \
+            --jq '[.[] | select(.isDraft == false and (.tagName | startswith("cli/v")))][0].tagName // empty')
+          args=()
+          if [ -n "$previous" ]; then
+            gh release download "$previous" --repo "$GITHUB_REPOSITORY" --dir dist/previous \
+              --pattern manifest.json --pattern manifest.json.sigstore.json
+            cosign verify-blob --bundle dist/previous/manifest.json.sigstore.json \
+              --certificate-identity "https://github.com/$GITHUB_REPOSITORY/.github/workflows/cli-release.yml@refs/tags/$previous" \
+              --certificate-oidc-issuer "$ISSUER" dist/previous/manifest.json ||
+              { echo "::error::the manifest of $previous does not verify with its identity: nothing is chained to it"; exit 1; }
+            args=(--previous dist/previous/manifest.json)
+          else
+            echo "no earlier cli/v release: this is the first manifest"
+          fi
+          minimum=$(sed -n 's/.*MinimumServerVersion *= *"\(.*\)"/\1/p' apps/cli/internal/brand/brand.go)
+          bun apps/cli/npm/scripts/manifest.mjs --version "$VERSION" --minimum-server-version "$minimum" \
+            --sums dist/assets/SHA256SUMS "${args[@]}" --out dist/assets/manifest.json
+      - name: sign the binaries, SHA256SUMS and the manifest keyless, and verify them with the exact identity of the tag
+        run: |
+          files=(dist/assets/marquekey_* dist/assets/SHA256SUMS dist/assets/manifest.json)
+          bash tools/release/sign-blob.sh --identity "$IDENTITY" --issuer "$ISSUER" "${files[@]}"
+      - name: Homebrew formula
+        run: |
+          sha() { grep " marquekey_${VERSION}_$1\$" dist/assets/SHA256SUMS | cut -d' ' -f1; }
+          sed -e "s/@VERSION@/$VERSION/g" \
+            -e "s/@SHA_DARWIN_ARM64@/$(sha darwin_arm64)/" \
+            -e "s/@SHA_LINUX_ARM64@/$(sha linux_arm64)/" -e "s/@SHA_LINUX_AMD64@/$(sha linux_amd64)/" \
+            apps/cli/homebrew/marquekey.rb.tmpl >dist/assets/marquekey.rb
+      - name: private release with the binaries, the signatures and the installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp tools/install/cli.sh dist/assets/cli.sh
+          cp LICENSE.md NOTICE dist/assets/
+          flags=()
+          case "$VERSION" in *-*) flags=(--prerelease) ;; esac
+          gh release create "$TAG" dist/assets/* --verify-tag --title "marquekey $VERSION" --notes "Marquekey CLI $VERSION" "${flags[@]}"
+      - name: publish the packages to GitHub Packages, platforms first
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          bun apps/cli/npm/scripts/stage.mjs --version "$VERSION" --name @marquekey/cli --dist apps/cli/dist/release \
+            --out dist/npm --publish-registry https://npm.pkg.github.com
+          printf '@marquekey:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=%s\n' "$NODE_AUTH_TOKEN" >dist/.npmrc
+          tag=latest
+          case "$VERSION" in *-*) tag=next ;; esac
+          for package in dist/npm/cli-*; do
+            (cd "$package" && npm publish --userconfig ../../.npmrc --tag "$tag")
+          done
+          (cd dist/npm/cli && npm publish --userconfig ../../.npmrc --tag "$tag")

@@ -1,0 +1,17 @@
+{
+  "id": "requests/trial-request-return-url-http-remote",
+  "kind": "request",
+  "description": "Trial request with an http returnUrl on a remote host",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InRyaWFsLXJlcXVlc3Qrand0Iiwia2lkIjoibGtiUUY4RFdTNDhhb3preG5pLWprdnEzemVYMVJwRXJSTlIwUUlWMW90ZyJ9.eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJXODgycTV4eHU2Yk1xVkxGVWxjajIyTnJlSHctVmNWbWtDNGR6dGhkRUZrIn0sImF1ZCI6InByb2RfdmVjdG9ycyIsImVwb2NoIjowLCJub25jZSI6InF2NlhEQ1BpbUg1SU9FLU9RQTJmSEEiLCJpYXQiOjE3OTIzMTA0MDAsInJldHVyblVybCI6Imh0dHA6Ly9hcHAuZXhhbXBsZS5jb20vdHJpYWwifQ.y6NwESJbnDYF4DQlNQftKqhbYA25I-oa-uLEwvzVrU30jRnjWaiPyP7HbxeyPS-aCkLBZGPRV2Ut45fB9N4WAg",
+    "typ": "trial-request+jwt",
+    "channel": "network",
+    "product": "prod_vectors",
+    "mod": "live",
+    "now": 1792310460
+  },
+  "expected": {
+    "result": "error",
+    "code": "malformed"
+  }
+}

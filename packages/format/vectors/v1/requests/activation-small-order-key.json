@@ -1,0 +1,19 @@
+{
+  "id": "requests/activation-small-order-key",
+  "kind": "request",
+  "description": "Activation request whose instance key is the identity point with the universal signature",
+  "fabricated": true,
+  "recipe": "jwk x = 0100..00 (identity), kid = its RFC 7638 thumbprint, signature R = identity and S = 0",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFjdGl2YXRpb24tcmVxdWVzdCtqd3QiLCJraWQiOiJlVjlmcnpCWFBUUDkyTVdXTXBvRk9oMFdJX2tKTHZHbGhjTnMxNUFQVV9zIn0.eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJBUUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBIn0sImF1ZCI6InByb2RfdmVjdG9ycyIsIm5vbmNlIjoiYlJSVVpoandXWTNXQi0tTEowQm1VZyIsImlhdCI6MTc5MjMxMDQwMCwibW9kIjoibGl2ZSIsImxraCI6ImVQTXlOOXNEZ0JoM3hmX3BuanVySUtCQm5WT2ZJRnVjZDNpNDYyaldmcVEiLCJlcG9jaCI6MX0.AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "typ": "activation-request+jwt",
+    "channel": "network",
+    "product": "prod_vectors",
+    "mod": "live",
+    "now": 1792310460
+  },
+  "expected": {
+    "result": "error",
+    "code": "bad_signature"
+  }
+}

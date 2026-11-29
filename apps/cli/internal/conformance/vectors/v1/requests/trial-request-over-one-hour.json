@@ -1,0 +1,17 @@
+{
+  "id": "requests/trial-request-over-one-hour",
+  "kind": "request",
+  "description": "Trial request older than one hour",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InRyaWFsLXJlcXVlc3Qrand0Iiwia2lkIjoibGtiUUY4RFdTNDhhb3preG5pLWprdnEzemVYMVJwRXJSTlIwUUlWMW90ZyJ9.eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJXODgycTV4eHU2Yk1xVkxGVWxjajIyTnJlSHctVmNWbWtDNGR6dGhkRUZrIn0sImF1ZCI6InByb2RfdmVjdG9ycyIsIm5vbmNlIjoiVHpORV9xc1I0NE9yNFZzcXBrc0ttQSIsImlhdCI6MTc5MjMxMDQwMCwiZXBvY2giOjAsInJldHVyblVybCI6Imh0dHBzOi8vYXBwLmV4YW1wbGUuY29tL3RyaWFsIn0.hyMzm8mF1wmuTZ5hoCH52WSV8HBsECnklcJvlihO79GDc5s2Yymo41oW28UOu51P-5f8KGmZTUhDtA6k0FK1CA",
+    "typ": "trial-request+jwt",
+    "channel": "network",
+    "product": "prod_vectors",
+    "mod": "live",
+    "now": 1792314001
+  },
+  "expected": {
+    "result": "error",
+    "code": "expired_request"
+  }
+}

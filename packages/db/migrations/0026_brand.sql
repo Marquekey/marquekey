@@ -1,0 +1,1 @@
+ALTER TABLE "brand_assets" DROP CONSTRAINT "brand_assets_brand_sha256";

@@ -1,0 +1,20 @@
+{
+  "id": "requests/refresh-valid",
+  "kind": "request",
+  "description": "Refresh request as a file",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InJlZnJlc2gtcmVxdWVzdCtqd3QiLCJraWQiOiJsa2JRRjhEV1M0OGFvemt4bmktamt2cTN6ZVgxUnBFclJOUjBRSVYxb3RnIn0.eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJXODgycTV4eHU2Yk1xVkxGVWxjajIyTnJlSHctVmNWbWtDNGR6dGhkRUZrIn0sImF1ZCI6InByb2RfdmVjdG9ycyIsIm5vbmNlIjoiMDFaWWdrd1NURm53SmlOU3pHZk9UdyIsImlhdCI6MTc5MjMxMDQwMCwic3ViIjoibGljXzAxSkI3UjFOOEMiLCJlcG9jaCI6Mn0.Dtp5Sc-VhCYvlbvRfvwGtenu2OuRD4syvr-bj2V1FVeCHDkZbIxWGI3MvFqidOroYwQuem6sqUgaB_ylsolzAw",
+    "typ": "refresh-request+jwt",
+    "channel": "file",
+    "product": "prod_vectors",
+    "mod": "live",
+    "now": 1792828800,
+    "activation": {
+      "epoch": 2,
+      "lastIat": 1792224000
+    }
+  },
+  "expected": {
+    "result": "ok"
+  }
+}

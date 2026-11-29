@@ -1,0 +1,35 @@
+---
+import { localeOf, localePath } from "../infra/i18n.ts";
+import Layout from "../layout/layout.base.astro";
+import CtaBand from "../layout/layout.cta-band.astro";
+import PageHead from "../layout/layout.page-head.astro";
+import { entryById } from "../product/product.catalog.ts";
+import { useCasesCopy } from "./use-cases.copy.ts";
+import type { UseCaseSlug } from "./use-cases.data.ts";
+import { useCaseFeatures } from "./use-cases.data.ts";
+
+type Props = { slug: UseCaseSlug };
+
+const { slug } = Astro.props;
+const locale = localeOf(Astro.url);
+const copy = useCasesCopy[locale];
+const info = copy.cases[slug];
+const features = useCaseFeatures[slug].map((id) => entryById(id));
+---
+<Layout locale={locale} seo={{ title: info.seoTitle, description: info.description, route: `use-cases/${slug}` }}>
+  <PageHead title={info.name} lead={info.lead}>
+    <p class="mt-6"><a href={localePath(locale, "use-cases")} class="text-sm font-medium text-accent-ink underline-offset-4 hover:underline">{copy.back}</a></p>
+  </PageHead>
+  <section class="pb-12">
+    <div class="mk-wrap"><p class="max-w-3xl text-lg leading-relaxed text-ink-muted">{info.body}</p></div>
+  </section>
+  <section aria-labelledby="features-title" class="pb-20">
+    <div class="mk-wrap">
+      <h2 id="features-title" class="mk-title text-ink">{copy.featuresTitle}</h2>
+      <ul class="mt-8 grid max-w-3xl gap-3 text-ink-muted">
+        {features.map((feature) => <li class="flex gap-2.5" data-catalog-id={feature.id}><span class="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent"></span>{feature.label[locale]}</li>)}
+      </ul>
+    </div>
+  </section>
+  <CtaBand title={copy.cta.title} body={copy.cta.body} primary={{ label: copy.cta.primary, href: localePath(locale, "install") }} secondary={{ label: copy.cta.secondary, contactSales: `use-case-${slug}`, interest: "self-hosted-enterprise" }} />
+</Layout>

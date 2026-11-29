@@ -1,0 +1,17 @@
+{
+  "id": "requests/activation-kid-not-thumbprint",
+  "kind": "request",
+  "description": "Activation request whose kid is not the thumbprint of its jwk",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFjdGl2YXRpb24tcmVxdWVzdCtqd3QiLCJraWQiOiJMV05sN0ZwT1RnRHdWd2MxeHRBckpYRlRtYlBoME9GRlpJdTdudEhsQTU4In0.eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJXODgycTV4eHU2Yk1xVkxGVWxjajIyTnJlSHctVmNWbWtDNGR6dGhkRUZrIn0sImF1ZCI6InByb2RfdmVjdG9ycyIsIm5vbmNlIjoiYlJSVVpoandXWTNXQi0tTEowQm1VZyIsImlhdCI6MTc5MjMxMDQwMCwibW9kIjoibGl2ZSIsImxraCI6ImVQTXlOOXNEZ0JoM3hmX3BuanVySUtCQm5WT2ZJRnVjZDNpNDYyaldmcVEiLCJlcG9jaCI6MX0.kYD1cwqvrCSN_SvWIQPqhW7BUXPTXAL3FlWZO2CCnbdvd7serB2V-hFp6IRYRcoCziXHPpPgwSdHNeSIVb7tDg",
+    "typ": "activation-request+jwt",
+    "channel": "network",
+    "product": "prod_vectors",
+    "mod": "live",
+    "now": 1792310460
+  },
+  "expected": {
+    "result": "error",
+    "code": "malformed"
+  }
+}

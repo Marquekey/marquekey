@@ -1,0 +1,32 @@
+---
+import Layout from "../layout/layout.base.astro";
+import PageHead from "../layout/layout.page-head.astro";
+import { blogPosts } from "./blog.posts.ts";
+
+const dateFormat = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" });
+const seo = {
+  title: "Blog · marquekey",
+  description: "News and notes from the marquekey project: launches, the license format and what we learn from vendors that sell self-hosted software.",
+  route: "blog",
+  available: ["en"] as const,
+};
+---
+<Layout locale="en" seo={seo}>
+  <PageHead title="Blog" lead="News and notes from the project." />
+  <section class="pb-24">
+    <div class="mk-wrap">
+      <ul class="border-t border-ink">
+        {blogPosts.map((post) => (
+          <li class="grid gap-2 border-b border-line py-6 md:grid-cols-[10rem_1fr] md:gap-8">
+            <time datetime={post.publishedAt} class="text-sm text-ink-muted">{dateFormat.format(new Date(post.publishedAt))}</time>
+            <div>
+              <h2 class="text-xl font-semibold tracking-[-0.015em] text-ink"><a href={`/blog/${post.slug}`} class="underline-offset-4 hover:underline">{post.title}</a></h2>
+              <p class="mt-2 text-ink-muted">{post.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-8"><a href="/blog/rss.xml" class="font-medium text-accent-ink underline-offset-4 hover:underline">RSS</a></p>
+    </div>
+  </section>
+</Layout>

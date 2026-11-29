@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "types": [], "customConditions": [], "rootDir": "src", "outDir": "dist" },
+  "files": ["src/verify.ts", "src/verify.dev-root.ts", "src/sign.ts", "src/schemas.ts", "src/verifier-errors.ts"]
+}

@@ -1,0 +1,3 @@
+go test fuzz v1
+string("mkb1~eyJhbGciOiJFZERTQSIsInR5cCI6Imlzc3Vlcitqd3QiLCJraWQiOiJ0In0.eyJ0IjoiIiwiIjoiXyIsIm00XyI6eyJ0X00iOnsiIjoiIiwiXyI6MywiX000Ijo0MzA0MCwiX001Ijo0MzA0MzA0MzA0LCJ0IjoiX00ifQ.~0")
+uint16(37)
