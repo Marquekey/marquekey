@@ -1,0 +1,31 @@
+{
+  "id": "revoked-static",
+  "description": "revokedIssuers names the distribution issuer",
+  "input": {
+    "bundle": "mkb1~eyJhbGciOiJFZERTQSIsInR5cCI6Imlzc3Vlcitqd3QiLCJraWQiOiI3REpLWUZrT0pVTzZxcmY4VExPTlpFdzFvWHU2RDdoaU90RldhY0pMa1ZjIn0.eyJpc3MiOiI3REpLWUZrT0pVTzZxcmY4VExPTlpFdzFvWHU2RDdoaU90RldhY0pMa1ZjIiwic3ViIjoiaXNzXzAxSkM0QjhUMlE2VjlXM1g1WTdaMUEyQjNDIiwiYXVkIjoicHJvZF9icmFuZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImNuZiI6eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJudk9SaHhJeDlyUWxjR0FocWo4WTJoZnBMUm9ISXdmajM2SkRGdXhHSUE0In19LCJpYXQiOjE3OTE0NDY0MDAsIm5iZiI6MTc5MTM2MDAwMCwiZXhwIjoxODg2OTE4NDAwLCJncmFjZSI6MCwiY2FwIjpbImJyYW5kLnNpZ24iXSwiZmVhdHVyZXMiOltdLCJsaW1pdHMiOnt9LCJtZGwiOjk1NDcyMDAwLCJtYWMiOjF9.DWdxpSqmT74kGtCGqzgoeiQTbO_beEDqpqkLI_9uv6UEFj-PH96zGZ6bHIekJDZVKvG8A6DdE_geA373J8MpBw~eyJhbGciOiJFZERTQSIsInR5cCI6ImJyYW5kK2p3dCIsImtpZCI6Imlzc18wMUpDNEI4VDJRNlY5VzNYNVk3WjFBMkIzQyJ9.eyJpc3MiOiJpc3NfMDFKQzRCOFQyUTZWOVczWDVZN1oxQTJCM0MiLCJhdWQiOiJwcm9kX2JyYW5kX3ZlY3RvcnMiLCJtb2QiOiJsaXZlIiwic3ViIjoiZGJyXzAxSkM0QzFIN00zTjhQNFI2UzBUMlY1VzlYIiwidmVyIjozLCJpYXQiOjE3OTIyMjQwMDAsIm5iZiI6MTc5MjEzNzYwMCwiZXhwIjoxODIzODQ2NDAwLCJicmFuZCI6eyJuYW1lIjoiUmVzZWxsZXIgT25lIiwicmF0aW8iOjEuNSwidGhlbWUiOnsicHJpbWFyeSI6IiMxZDRlZDgifX0sImFzc2V0cyI6W3sia2luZCI6ImxvZ28iLCJwYXRoIjoibG9nby5wbmciLCJzaGEyNTYiOiI0YTBjOGViMjBhMGIwNGQwNTljYWJjMjUxODNlOTU2YjUzNTMzOGMwZGZhNWIxMDM4MThiNGJiZWNkNmY3NjIxIn0seyJraW5kIjoiZmF2aWNvbiIsInBhdGgiOiJmYXZpY29uLmljbyIsInNoYTI1NiI6IjFjNzY4YTE3NjhkYWM4YWYwNTNkNGUxYzQwZTYyMzY3OTkwMThiYWNjYTNhYTlmOGM3NDY4YWViMTE4NDI4ZDMifV19.DWjxJ_D6wXz0RzeZIJCNP6EJbHY6kHqz_ezSTG6PmvpBsU02uer6v4-Hz9XaNj4WuX63KrIeX4hymPyPQdbKCw",
+    "product": "prod_brand_vectors",
+    "roots": [
+      "mk_pub_live_T4dAPYZX-iHDPAF9UqcF3pdA3q3Vx17zw9Yrwru-dwA"
+    ],
+    "now": 1792310400,
+    "revokedIssuers": [
+      "iss_01JC4B8T2Q6V9W3X5Y7Z1A2B3C"
+    ],
+    "revocations": {},
+    "assets": {
+      "logo.png": "YnJhbmQgdmVjdG9yIGFzc2V0OiBsb2dv",
+      "favicon.ico": "YnJhbmQgdmVjdG9yIGFzc2V0OiBmYXZpY29u"
+    }
+  },
+  "expected": {
+    "verifier": {
+      "result": "expired",
+      "reason": "issuer_revoked",
+      "warnings": []
+    },
+    "sdk": {
+      "result": "error",
+      "code": "revoked_issuer"
+    }
+  }
+}

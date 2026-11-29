@@ -1,0 +1,11 @@
+---
+import { localeOf } from "../infra/i18n.ts";
+import Article from "../layout/layout.article.astro";
+import Logo from "../layout/layout.logo.astro";
+import { brandCopy } from "./brand.copy.ts";
+
+const locale = localeOf(Astro.url);
+---
+<Article copy={brandCopy[locale]} route="brand" locale={locale}>
+  <section class="mk-wrap pb-16"><Logo size={96} /></section>
+</Article>

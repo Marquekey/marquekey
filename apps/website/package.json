@@ -1,0 +1,29 @@
+{
+  "name": "@marquekey/website",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && bun tools/seo-sitemap.ts dist",
+    "preview": "astro preview",
+    "typecheck": "astro check && tsc --noEmit",
+    "test": "bun test",
+    "check:site": "bun tools/check-pages.ts dist && bun tools/check-claims.ts dist && bun tools/check-compare-dates.ts",
+    "check:release": "bun tools/check-pages.ts dist --release && bun tools/check-claims.ts dist && bun tools/check-compare-dates.ts --block"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "@marquekey/format": "workspace:*",
+    "astro": "7.4.7",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@resvg/resvg-js": "2.6.2",
+    "@tailwindcss/vite": "4.3.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3"
+  }
+}

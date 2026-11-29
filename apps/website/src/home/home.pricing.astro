@@ -1,0 +1,47 @@
+---
+import { siteConfig } from "../infra/site.config.ts";
+import { localeOf } from "../infra/i18n.ts";
+import { homeCopy } from "./home.copy.ts";
+
+const copy = homeCopy[localeOf(Astro.url)].pricing;
+---
+<section id="pricing" class="border-t border-line py-24 lg:py-32">
+  <div class="mk-wrap">
+    <div class="max-w-2xl">
+      <h2 class="mk-title text-ink">{copy.title}</h2>
+      <p class="mk-lead mt-5 text-ink-muted">{copy.lead}</p>
+    </div>
+
+    <table class="mt-14 w-full border-collapse text-left">
+      <thead class="sr-only md:not-sr-only">
+        <tr class="border-b border-ink text-sm text-ink-muted">
+          <th scope="col" class="py-3 pr-6 font-medium">{copy.editionLabel}</th>
+          <th scope="col" class="py-3 pr-6 font-medium">{copy.forLabel}</th>
+          <th scope="col" class="hidden py-3 pr-6 font-medium lg:table-cell"><span class="sr-only">{copy.includesLabel}</span></th>
+          <th scope="col" class="py-3 text-right font-medium">{copy.priceLabel}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {copy.editions.map((edition) => (
+          <tr class="grid grid-cols-[1fr_auto] gap-x-4 border-b border-line py-5 md:table-row md:py-0">
+            <th scope="row" class="text-lg font-semibold tracking-[-0.01em] text-ink md:py-6 md:pr-6">{edition.name}</th>
+            <td class="col-start-1 row-start-2 text-ink-muted md:py-6 md:pr-6">{edition.audience}</td>
+            <td class="col-span-2 mt-2 text-[0.9375rem] leading-relaxed text-ink-muted md:hidden lg:table-cell lg:max-w-md lg:py-6 lg:pr-6">{edition.includes}</td>
+            <td class="col-start-2 row-span-2 row-start-1 self-center text-right md:py-6">
+              {edition.free ? (
+                <span class="text-lg font-semibold text-ink">{edition.price}</span>
+              ) : (
+                <a href={`mailto:${siteConfig.salesEmail}`} data-contact-sales="pricing-custom" data-contact-sales-interest="self-hosted-enterprise" class="font-medium whitespace-nowrap text-accent-ink underline-offset-4 hover:underline">{edition.price}</a>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <div class="mt-10 grid gap-4 text-[0.9375rem] text-ink-muted md:grid-cols-2 md:gap-10">
+      <p>{copy.noCut}</p>
+      <p>{copy.cloud}</p>
+    </div>
+  </div>
+</section>

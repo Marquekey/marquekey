@@ -1,0 +1,2 @@
+ALTER TABLE "support_access_grants" ADD COLUMN "duration_hours" integer NOT NULL;--> statement-breakpoint
+ALTER TABLE "support_access_grants" ADD CONSTRAINT "support_access_grants_duration" CHECK ("support_access_grants"."duration_hours" > 0);

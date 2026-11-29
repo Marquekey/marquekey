@@ -1,0 +1,12 @@
+{
+  "id": "qr/deflate-truncated-over-limit",
+  "kind": "qr",
+  "description": "Truncated deflate stream that produces more than 64 KiB before it ends: malformed, whatever the decoder had written",
+  "input": {
+    "text": "MKQ1:+2U3A8000N01XJKD4BC-TFKUNY0P25000000000000000000000000000:40S*PKS0000000000000000000000000000000000000000000000000+000000000000VBG/1"
+  },
+  "expected": {
+    "result": "error",
+    "code": "malformed"
+  }
+}

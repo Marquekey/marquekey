@@ -1,0 +1,12 @@
+{
+  "id": "qr/base45-overflow",
+  "kind": "qr",
+  "description": "QR text with a base45 triple above 65535",
+  "input": {
+    "text": "MKQ1::::"
+  },
+  "expected": {
+    "result": "error",
+    "code": "malformed"
+  }
+}

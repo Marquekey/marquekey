@@ -1,0 +1,3 @@
+ALTER TABLE "email_outbox" DROP CONSTRAINT "email_outbox_status_known";--> statement-breakpoint
+CREATE INDEX "email_outbox_held_quota" ON "email_outbox" USING btree ("vendor_id","created_at") WHERE "email_outbox"."status" = 'held_quota';--> statement-breakpoint
+ALTER TABLE "email_outbox" ADD CONSTRAINT "email_outbox_status_known" CHECK ("email_outbox"."status" in ('pending', 'held_quota', 'sent', 'failed', 'suppressed_test'));

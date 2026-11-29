@@ -1,0 +1,24 @@
+{
+  "id": "requests/canon-valid-empty-body",
+  "kind": "canon",
+  "description": "MK-SIG1 signature of a GET with a query and an empty body",
+  "input": {
+    "method": "GET",
+    "target": "/v1/instance/status?full=1",
+    "license": "lic_01JB7R1N8C",
+    "jkt": "lkbQF8DWS48aozkxni-jkvq3zeX1RpErRNR0QIV1otg",
+    "epoch": 3,
+    "timestamp": 1792310400,
+    "nonce": "T4CmSI6kMibSoeNvcdPJCA",
+    "body": "",
+    "signature": "iXdnG0-2YykqJTkSnQTT66R5vbcd4c4iDD-o8ymKe7uxJpCt8Tw3EPnn0TJfMFBG1CiWslgkjlh84Px6Ue_zBg",
+    "jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "W882q5xxu6bMqVLFUlcj22NreHw-VcVmkC4dzthdEFk"
+    }
+  },
+  "expected": {
+    "result": "ok"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "complexity": {
+        "noExcessiveCognitiveComplexity": {
+          "level": "error",
+          "options": {
+            "maxAllowedComplexity": 25
+          }
+        }
+      },
+      "style": {
+        "noUselessElse": "error",
+        "noNestedTernary": "error",
+        "noDefaultExport": "error",
+        "noParameterAssign": "error",
+        "useBlockStatements": "error",
+        "noRestrictedGlobals": {
+          "level": "error",
+          "options": {
+            "deniedGlobals": {
+              "Bun": "Bun-specific APIs live in src/infra/runtime (guide section 8)."
+            }
+          }
+        },
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "bun": "Bun-specific APIs live in src/infra/runtime (guide section 8).",
+              "hono/bun": "Bun-specific APIs live in src/infra/runtime (guide section 8).",
+              "bun:sqlite": "Bun-specific APIs live in src/infra/runtime (guide section 8).",
+              "bun:ffi": "Bun-specific APIs live in src/infra/runtime (guide section 8).",
+              "bun:jsc": "Bun-specific APIs live in src/infra/runtime (guide section 8).",
+              "bun:wrap": "Bun-specific APIs live in src/infra/runtime (guide section 8)."
+            }
+          }
+        }
+      },
+      "suspicious": {
+        "noExplicitAny": "error",
+        "noTsIgnore": "error"
+      }
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "files": {
+    "maxSize": 4194304,
+    "includes": [
+      "**",
+      "!**/migrations/meta",
+      "!**/root-migrations/meta",
+      "!apps/website/**/*.astro",
+      "!packages/format/vectors",
+      "!apps/cli/internal/conformance/vectors",
+      "!apps/cli/test/fixtures",
+      "!apps/website/public",
+      "!apps/website/**/*.css"
+    ]
+  },
+  "overrides": [
+    {
+      "includes": [
+        "**/*.ts",
+        "**/*.tsx",
+        "!**/*.test.ts",
+        "!**/*.test.tsx",
+        "!**/*.e2e.ts",
+        "!**/testing/**",
+        "!apps/api/src/infra/testing.ts",
+        "!apps/root/src/infra/testing.ts",
+        "!**/*.isolation.ts",
+        "!**/test/**"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "bun": "Bun-specific APIs live in src/infra/runtime (guide section 8).",
+                  "hono/bun": "Bun-specific APIs live in src/infra/runtime (guide section 8).",
+                  "bun:sqlite": "Bun-specific APIs live in src/infra/runtime (guide section 8).",
+                  "bun:ffi": "Bun-specific APIs live in src/infra/runtime (guide section 8).",
+                  "bun:jsc": "Bun-specific APIs live in src/infra/runtime (guide section 8).",
+                  "bun:wrap": "Bun-specific APIs live in src/infra/runtime (guide section 8)."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "@marquekey/db/testing/*",
+                      "**/infra/testing.ts",
+                      "./testing.ts",
+                      "**/testdata/**",
+                      "**/*.isolation.ts"
+                    ],
+                    "message": "Test helpers stay out of production code."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/sdk-ts/src/**/*.test.{ts,tsx}"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "useHookAtTopLevel": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/infra/runtime/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": "off",
+            "noRestrictedImports": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/website/**/*.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "useLiteralKeys": "off"
+          },
+          "style": {
+            "noRestrictedGlobals": "off",
+            "noRestrictedImports": "off"
+          },
+          "suspicious": {
+            "noTemplateCurlyInString": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/website/astro.config.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDefaultExport": "off"
+          }
+        }
+      }
+    }
+  ],
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  }
+}

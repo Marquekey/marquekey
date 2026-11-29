@@ -1,0 +1,11 @@
+[Unit]
+Description=Marquekey update asked for in the dashboard
+After=docker.service network-online.target
+Wants=network-online.target
+OnFailure=marquekey-update-resume.service
+
+[Service]
+Type=oneshot
+Environment=MARQUEKEY_UPDATE_UNIT=1
+ExecStart=/usr/local/bin/marquekey-admin update --claim
+TimeoutStartSec=infinity

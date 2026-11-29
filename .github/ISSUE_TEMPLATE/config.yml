@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question
+    url: https://github.com/marquekey/marquekey/discussions
+    about: Questions and ideas that are not fully formed go to Discussions.
+  - name: Vulnerability
+    url: https://github.com/marquekey/marquekey/security/policy
+    about: Never in an issue. Follow SECURITY.md (private report or security@marquekey.com).

@@ -1,0 +1,12 @@
+{
+  "id": "qr/base45-invalid-character",
+  "kind": "qr",
+  "description": "QR text with a lowercase character outside base45",
+  "input": {
+    "text": "MKQ1:abc"
+  },
+  "expected": {
+    "result": "error",
+    "code": "malformed"
+  }
+}

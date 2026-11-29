@@ -1,0 +1,1320 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-28 12:50-0400\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: es\n"
+
+#. placeholder {0}: Math.round(value)
+#: ../ui/src/format.ts
+msgid "{0, plural, one {# byte} other {# bytes}}"
+msgstr "{0, plural, one {# byte} other {# bytes}}"
+
+#. placeholder {0}: license.maxActivations
+#. placeholder {0}: scheduled.instances
+#: ../../apps/portal/src/change/change.perpetual.tsx
+#: ../../apps/portal/src/licenses/license.page.tsx
+#: ../../apps/portal/src/licenses/licenses.view.tsx
+msgid "{0, plural, one {# instance} other {# instances}}"
+msgstr "{0, plural, one {# instancia} other {# instancias}}"
+
+#. placeholder {0}: trial.extensionDays
+#: ../../apps/portal/src/licenses/license.trial.tsx
+msgid "{0, plural, one {Extend by # day} other {Extend by # days}}"
+msgstr "{0, plural, one {Extender # día} other {Extender # días}}"
+
+#. placeholder {0}: license.product.name
+#: ../../apps/portal/src/licenses/license.page.tsx
+msgid "{0} · License"
+msgstr "{0} · Licencia"
+
+#. placeholder {0}: candidate.name
+#: ../ui/src/dropzone.tsx
+msgid "{0} is not an accepted file. Accepted: {extensions}"
+msgstr "{0} no es un archivo aceptado. Se aceptan: {extensions}"
+
+#. placeholder {0}: license.placesInUse
+#. placeholder {1}: license.maxActivations
+#: ../../apps/portal/src/licenses/license.activations.tsx
+msgid "{0} of {1} in use"
+msgstr "{0} de {1} en uso"
+
+#. placeholder {0}: batch.okCount
+#. placeholder {1}: batch.requestCount
+#: ../../apps/portal/src/enterprise/airgap/airgap.page.tsx
+msgid "{0} of {1} requests were processed. The answer file was downloaded: copy it to your isolated network."
+msgstr "Se procesaron {0} de {1} pedidos. El archivo de respuesta se descargó: cópialo a tu red aislada."
+
+#. placeholder {0}: formatNumber(used)
+#. placeholder {1}: formatNumber(limit.max)
+#. placeholder {2}: limit.unit ? ` ${limit.unit}` : ""
+#: ../../apps/portal/src/licenses/license.plan.tsx
+msgid "{0} of {1}{2}"
+msgstr "{0} de {1}{2}"
+
+#. placeholder {0}: message.length
+#: ../../apps/portal/src/usage/usage.dispute.tsx
+msgid "{0} of {MAX_LENGTH} characters"
+msgstr "{0} de {MAX_LENGTH} caracteres"
+
+#. placeholder {0}: dayOf(day)
+#. placeholder {1}: formatNumber(value)
+#: ../ui/src/usage-bars.tsx
+msgid "{0}: {1}, over what is covered"
+msgstr "{0}: {1}, por encima de lo cubierto"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "{feature} is an Enterprise feature"
+msgstr "{feature} es una feature Enterprise"
+
+#: ../../apps/portal/src/offline/offline.page.tsx
+msgid "{productName} · Activate without network"
+msgstr "{productName} · Activar sin red"
+
+#: ../../apps/portal/src/enterprise/airgap/airgap.page.tsx
+msgid "{productName} · Upload a batch"
+msgstr "{productName} · Subir un lote"
+
+#. placeholder {0}: formatDate(license.scheduledChange.effectiveAt)
+#: ../../apps/portal/src/change/change.page.tsx
+msgid "A change is scheduled for {0}."
+msgstr "Hay un cambio programado para el {0}."
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+msgid "A reseller plan you buy in the store shows up here."
+msgstr "Un plan de reventa que compres en la tienda aparece aquí."
+
+#: ../../apps/portal/src/activate/activate.page.tsx
+msgid "Activate {product}"
+msgstr "Activar {product}"
+
+#: ../../apps/portal/src/activate/activate.create.tsx
+msgid "Activate a machine"
+msgstr "Activar una máquina"
+
+#: ../../apps/portal/src/enterprise/airgap/airgap.page.tsx
+#: ../../apps/portal/src/licenses/license.actions.tsx
+#: ../../apps/portal/src/offline/offline.page.tsx
+msgid "Activate without network"
+msgstr "Activar sin red"
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "Activation request"
+msgstr "Pedido de activación"
+
+#: ../../apps/portal/src/offline/offline.page.tsx
+msgid "Activation without network is not available here"
+msgstr "La activación sin red no está disponible aquí"
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+#: ../../apps/portal/src/licenses/license.activations.tsx
+#: ../ui/src/license-badges.tsx
+msgid "Active"
+msgstr "Activa"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Add a license to use it on this instance."
+msgstr "Agrega una licencia para usarla en esta instancia."
+
+#: ../../apps/portal/src/change/change.perpetual.tsx
+msgid "Add instances"
+msgstr "Sumar instancias"
+
+#: ../../apps/portal/src/change/change.perpetual.tsx
+#: ../../apps/portal/src/licenses/license.support.tsx
+msgid "Add support"
+msgstr "Sumar soporte"
+
+#: ../../apps/portal/src/licenses/license.page.tsx
+#: ../../apps/portal/src/offline/offline.page.tsx
+msgid "All licenses"
+msgstr "Todas las licencias"
+
+#. placeholder {0}: formatDate(preview.effectiveAt)
+#: ../../apps/portal/src/change/change.subscription.tsx
+msgid "Applies on {0}. Nothing to pay now."
+msgstr "Se aplica el {0}. No hay nada que pagar ahora."
+
+#: ../../apps/portal/src/infra/unavailable.tsx
+msgid "Ask a manager of your company to do it, or contact us to change your role."
+msgstr "Pídeselo a un manager de tu empresa o escríbenos para cambiar tu rol."
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Ask the owner of this instance to add it."
+msgstr "Pide al owner de esta instancia que la agregue."
+
+#: ../../apps/portal/src/change/change.page.tsx
+#: ../../apps/portal/src/downloads/downloads.page.tsx
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "Back to the license"
+msgstr "Volver a la licencia"
+
+#: ../../apps/portal/src/enterprise/airgap/airgap.page.tsx
+msgid "Batch file"
+msgstr "Archivo del lote"
+
+#: ../../apps/portal/src/enterprise/airgap/airgap.page.tsx
+msgid "Batches are not available here"
+msgstr "Los lotes no están disponibles aquí"
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+msgid "Billing"
+msgstr "Facturación"
+
+#: ../../apps/portal/src/change/change.subscription.tsx
+msgid "Billing period"
+msgstr "Período de facturación"
+
+#: ../../apps/portal/src/offline/offline.page.tsx
+msgid "Bring it here as a file, as text, or by scanning its QR code with this device."
+msgstr "Tráelo aquí como archivo, como texto o escaneando su código QR con este dispositivo."
+
+#: ../../apps/portal/src/offline/offline.camera.tsx
+msgid "Camera preview"
+msgstr "Vista de la cámara"
+
+#: ../../apps/portal/src/usage/usage.dispute.tsx
+#: ../ui/src/confirm-dialog.tsx
+#: ../ui/src/dialog.tsx
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+msgid "Certificate"
+msgstr "Certificado"
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+msgid "Certificate request"
+msgstr "Pedido de certificado"
+
+#: ../../apps/portal/src/change/change.page.tsx
+#: ../../apps/portal/src/licenses/license.actions.tsx
+msgid "Change plan"
+msgstr "Cambiar de plan"
+
+#: ../../apps/portal/src/change/change.subscription.tsx
+msgid "Change your subscription"
+msgstr "Cambia tu suscripción"
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "Charge if the period closed now:"
+msgstr "Cargo si el período cerrara ahora:"
+
+#: ../../apps/portal/src/infra/unavailable.tsx
+msgid "Check the address, or go back to your licenses."
+msgstr "Revisa la dirección o vuelve a tus licencias."
+
+#: ../../apps/portal/src/auth/auth.sign-in.page.tsx
+msgid "Checking your link…"
+msgstr "Revisando tu enlace…"
+
+#: ../ui/src/select.tsx
+msgid "Choose an option"
+msgstr "Elige una opción"
+
+#: ../../apps/portal/src/change/change.perpetual.tsx
+msgid "Choose the new total for each limit and pay the difference."
+msgstr "Elige el nuevo total de cada límite y paga la diferencia."
+
+#: ../ui/src/dialog.tsx
+#: ../ui/src/sheet.tsx
+msgid "Close"
+msgstr "Cerrar"
+
+#: ../ui/src/activation-link.tsx
+msgid "Code:"
+msgstr "Código:"
+
+#: ../ui/src/color-scheme.tsx
+msgid "Color mode"
+msgstr "Modo de color"
+
+#: ../../apps/portal/src/licenses/license.page.tsx
+msgid "Company"
+msgstr "Empresa"
+
+#: ../../apps/portal/src/change/change.subscription.tsx
+msgid "Confirm change"
+msgstr "Confirmar el cambio"
+
+#: ../../apps/portal/src/licenses/license.actions.tsx
+#: ../ui/src/enterprise-lock.tsx
+msgid "Contact sales"
+msgstr "Contactar a ventas"
+
+#: ../../apps/portal/src/infra/unavailable.tsx
+msgid "Contact us"
+msgstr "Contáctanos"
+
+#: ../../apps/portal/src/change/change.perpetual.tsx
+msgid "Continue to payment"
+msgstr "Continuar al pago"
+
+#: ../ui/src/copy-button.tsx
+msgid "Copied"
+msgstr "Copiado"
+
+#: ../ui/src/copy-button.tsx
+msgid "Copy"
+msgstr "Copiar"
+
+#: ../../apps/portal/src/activate/activate.page.tsx
+#: ../ui/src/activation-link.tsx
+msgid "Copy code"
+msgstr "Copiar código"
+
+#: ../ui/src/activation-link.tsx
+msgid "Copy link"
+msgstr "Copiar enlace"
+
+#: ../../apps/portal/src/offline/offline.page.tsx
+msgid "Copy the file you get back to the machine and install it there."
+msgstr "Copia el archivo que recibes a la máquina e instálalo allí."
+
+#: ../ui/src/form.tsx
+msgid "Could not reach the server. Check your connection and try again."
+msgstr "No se pudo llegar al servidor. Revisa tu conexión e inténtalo de nuevo."
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "Counted for billing"
+msgstr "Contado para el cobro"
+
+#. placeholder {0}: formatNumber(period.billedValue)
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "Counted for billing: {0}"
+msgstr "Contado para la facturación: {0}"
+
+#: ../../apps/portal/src/activate/activate.create.tsx
+msgid "Create a single use link to activate a machine without typing the license key."
+msgstr "Crea un enlace de un solo uso para activar una máquina sin escribir la license key."
+
+#: ../../apps/portal/src/activate/activate.create.tsx
+msgid "Create activation link"
+msgstr "Crear enlace de activación"
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "Current period"
+msgstr "Período actual"
+
+#. placeholder {0}: period.meterLabel
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "Daily usage of {0}"
+msgstr "Uso diario de {0}"
+
+#: ../ui/src/color-scheme.tsx
+msgid "Dark"
+msgstr "Oscuro"
+
+#. placeholder {0}: formatNumber(included)
+#: ../ui/src/usage-bars.tsx
+msgid "Dashed line: {0} included"
+msgstr "Línea punteada: {0} incluidas"
+
+#. placeholder {0}: formatNumber(covered)
+#: ../ui/src/usage-bars.tsx
+msgid "Dashed line: {0} included and prepaid"
+msgstr "Línea punteada: {0} incluidas y prepagadas"
+
+#: ../ui/src/usage-bars.tsx
+msgid "Day"
+msgstr "Día"
+
+#: ../../apps/portal/src/licenses/license.activations.tsx
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "Deactivate"
+msgstr "Desactivar"
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "Deactivate instance"
+msgstr "Desactivar instancia"
+
+#: ../../apps/portal/src/licenses/license.activations.tsx
+msgid "Deactivate lost instance"
+msgstr "Desactivar instancia perdida"
+
+#: ../../apps/portal/src/licenses/license.activations.tsx
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "Deactivate this instance?"
+msgstr "¿Desactivar esta instancia?"
+
+#: ../../apps/portal/src/licenses/license.actions.tsx
+msgid "Deactivate without network"
+msgstr "Desactivar sin red"
+
+#: ../../apps/portal/src/licenses/license.activations.tsx
+msgid "Deactivated"
+msgstr "Desactivada"
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "Deactivation request"
+msgstr "Pedido de desactivación"
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "Disputed"
+msgstr "Disputado"
+
+#: ../../apps/portal/src/change/change.subscription.tsx
+msgid "Done. The change is saved and your license will reflect it shortly."
+msgstr "Listo. El cambio quedó guardado y tu licencia lo reflejará en breve."
+
+#: ../../apps/portal/src/downloads/downloads.page.tsx
+msgid "Download"
+msgstr "Descargar"
+
+#. placeholder {0}: file.filename
+#: ../../apps/portal/src/downloads/downloads.page.tsx
+msgid "Download {0}"
+msgstr "Descargar {0}"
+
+#: ../../apps/portal/src/licenses/license.activations.tsx
+msgid "Download activation file"
+msgstr "Descargar archivo de activación"
+
+#: ../../apps/portal/src/enterprise/airgap/airgap.page.tsx
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "Download again"
+msgstr "Descargar de nuevo"
+
+#: ../../apps/portal/src/downloads/downloads.page.tsx
+#: ../../apps/portal/src/licenses/license.downloads.tsx
+msgid "Downloads"
+msgstr "Descargas"
+
+#: ../../apps/portal/src/downloads/downloads.page.tsx
+msgid "Downloads are not available here"
+msgstr "Las descargas no están disponibles aquí"
+
+#: ../../apps/portal/src/enterprise/airgap/airgap.page.tsx
+msgid "Drop the batch file, or choose it"
+msgstr "Suelta el archivo del lote o elígelo"
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "Drop the request file or a photo of the QR code, or choose it"
+msgstr "Suelta el archivo del pedido o una foto del código QR, o elígelo"
+
+#. placeholder {0}: formatMoney(preview.amountDueNow, preview.currency)
+#: ../../apps/portal/src/change/change.subscription.tsx
+msgid "Due now: {0}"
+msgstr "A pagar ahora: {0}"
+
+#: ../../apps/portal/src/auth/auth.sign-in.page.tsx
+msgid "Email"
+msgstr "Email"
+
+#. placeholder {0}: brand.supportEmail
+#: ../../apps/portal/src/infra/unavailable.tsx
+msgid "Email {0}"
+msgstr "Escribir a {0}"
+
+#: ../../apps/portal/src/auth/auth.sign-in.page.tsx
+msgid "Email me a sign-in link"
+msgstr "Enviarme un enlace para entrar"
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+msgid "Ended"
+msgstr "Terminado"
+
+#. placeholder {0}: formatDate(end)
+#. placeholder {0}: formatDate(periodEnd)
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+#: ../ui/src/license-badges.tsx
+msgid "Ends on {0}"
+msgstr "Termina el {0}"
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "Estimated"
+msgstr "Estimado"
+
+#: ../../apps/portal/src/infra/intervals.ts
+msgid "Every 3 months"
+msgstr "Cada 3 meses"
+
+#: ../../apps/portal/src/infra/intervals.ts
+msgid "Every 6 months"
+msgstr "Cada 6 meses"
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "Excess"
+msgstr "Excedente"
+
+#. placeholder {0}: formatNumber(period.overageUnits)
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "Excess: {0}"
+msgstr "Excedente: {0}"
+
+#: ../ui/src/license-badges.tsx
+msgid "Expired"
+msgstr "Vencido"
+
+#. placeholder {0}: formatDate(license.contractEndsAt)
+#: ../ui/src/license-badges.tsx
+msgid "Expired on {0}"
+msgstr "Venció el {0}"
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "File or photo"
+msgstr "Archivo o foto"
+
+#: ../../apps/portal/src/offline/offline.page.tsx
+msgid "For machines that cannot reach the internet: activate, renew or deactivate {productName} with a request file."
+msgstr "Para máquinas sin acceso a internet: activa, renueva o desactiva {productName} con un archivo de pedido."
+
+#: ../../apps/portal/src/enterprise/airgap/airgap.page.tsx
+msgid "For many machines without network: send all their requests in one file and get one file with every answer."
+msgstr "Para muchas máquinas sin red: manda todos sus pedidos en un archivo y recibe un archivo con todas las respuestas."
+
+#: ../../apps/portal/src/licenses/license.key.tsx
+msgid "For your security the full key is only sent by email. It is never shown here."
+msgstr "Por seguridad, la key completa solo se envía por email. Aquí nunca se muestra."
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "Get activation file"
+msgstr "Obtener archivo de activación"
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "Get renewal file"
+msgstr "Obtener archivo de renovación"
+
+#: ../../apps/portal/src/licenses/license.downloads.tsx
+msgid "Get the versions of the product that this license includes."
+msgstr "Obtén las versiones del producto que incluye esta licencia."
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Go to license"
+msgstr "Ir a la licencia"
+
+#. placeholder {0}: formatNumber(peak)
+#: ../../apps/portal/src/licenses/license.plan.tsx
+msgid "Highest recently: {0}"
+msgstr "Máximo reciente: {0}"
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "How to give the request"
+msgstr "Cómo entregar el pedido"
+
+#: ../../apps/portal/src/auth/auth.sign-in.page.tsx
+msgid "If the address can receive mail, a sign-in link is on its way. It expires soon."
+msgstr "Si la dirección puede recibir correo, el enlace para entrar va en camino. Vence pronto."
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+msgid "If you cancel, you stop selling. The licenses you sold keep working until their contract ends."
+msgstr "Si cancelas, dejas de vender. Las licencias que vendiste siguen funcionando hasta el fin de su contrato."
+
+#. placeholder {0}: formatDate(reseller.cutoffAt)
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+msgid "If you cancel, your certificate stops renewing. The licenses you sold keep working until {0}."
+msgstr "Si cancelas, tu certificado deja de renovarse. Las licencias que vendiste siguen funcionando hasta el {0}."
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "Included"
+msgstr "Incluido"
+
+#: ../../apps/portal/src/change/change.subscription.tsx
+#: ../../apps/portal/src/licenses/license.activations.tsx
+#: ../../apps/portal/src/licenses/license.page.tsx
+msgid "Instances"
+msgstr "Instancias"
+
+#: ../../apps/portal/src/infra/layout.tsx
+#: ../../apps/portal/src/invoices/invoices.page.tsx
+msgid "Invoices"
+msgstr "Facturas"
+
+#: ../../apps/portal/src/invoices/invoices.page.tsx
+msgid "Invoices for your payments show up here."
+msgstr "Aquí aparecen las facturas de tus pagos."
+
+#: ../../apps/portal/src/activate/activate.page.tsx
+msgid "It may have expired or already been used. Ask whoever sent it for a new one, or create one from your licenses."
+msgstr "Puede que haya vencido o que ya se haya usado. Pide uno nuevo a quien te lo envió, o crea uno desde tus licencias."
+
+#: ../../apps/portal/src/change/change.page.tsx
+msgid "Its plan has no changes available online right now. Contact us if you need one."
+msgstr "Su plan no tiene cambios disponibles en línea por ahora. Escríbenos si necesitas uno."
+
+#. placeholder {0}: license.keyPrefix
+#: ../../apps/portal/src/licenses/licenses.view.tsx
+msgid "Key <0>{0}…</0>"
+msgstr "Key <0>{0}…</0>"
+
+#. placeholder {0}: timeAgo(activation.lastSeenAt)
+#: ../../apps/portal/src/licenses/license.activations.tsx
+msgid "Last seen {0}"
+msgstr "Visto por última vez {0}"
+
+#: ../../apps/portal/src/enterprise/airgap/airgap.page.tsx
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "License"
+msgstr "Licencia"
+
+#: ../../apps/portal/src/licenses/license.key.tsx
+msgid "License key"
+msgstr "License key"
+
+#. placeholder {0}: link.planName
+#: ../../apps/portal/src/activate/activate.page.tsx
+msgid "License: {0}"
+msgstr "Licencia: {0}"
+
+#: ../../apps/portal/src/infra/layout.tsx
+msgid "Licenses"
+msgstr "Licencias"
+
+#: ../ui/src/color-scheme.tsx
+msgid "Light"
+msgstr "Claro"
+
+#: ../ui/src/mode-switch.tsx
+msgid "Live"
+msgstr "Live"
+
+#: ../ui/src/page-state.tsx
+#: ../ui/src/table.tsx
+msgid "Loading…"
+msgstr "Cargando…"
+
+#: ../../apps/portal/src/offline/offline.camera.tsx
+msgid "Looking for a QR code…"
+msgstr "Buscando un código QR…"
+
+#: ../../apps/portal/src/licenses/licenses.view.tsx
+msgid "Manage"
+msgstr "Gestionar"
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+#: ../../apps/portal/src/licenses/license.actions.tsx
+msgid "Manage billing"
+msgstr "Administrar facturación"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Manage what exists"
+msgstr "Administrar lo que existe"
+
+#: ../../apps/portal/src/licenses/licenses.view.tsx
+msgid "Manage your keys, instances and plan."
+msgstr "Gestiona tus keys, instancias y plan."
+
+#: ../../apps/portal/src/infra/unavailable.tsx
+msgid "Managing licenses here is not available at the moment. Your licenses keep working."
+msgstr "Gestionar licencias aquí no está disponible por el momento. Tus licencias siguen funcionando."
+
+#: ../../apps/portal/src/offline/offline.page.tsx
+msgid "Many machines? <0>Upload them as a batch</0>."
+msgstr "¿Muchas máquinas? <0>Súbelas como lote</0>."
+
+#: ../ui/src/mode-switch.tsx
+msgid "Mode"
+msgstr "Modo"
+
+#: ../../apps/portal/src/infra/intervals.ts
+msgid "Monthly"
+msgstr "Mensual"
+
+#: ../../apps/portal/src/licenses/licenses.view.tsx
+msgid "My licenses"
+msgstr "Mis licencias"
+
+#: ../ui/src/format.ts
+msgid "never"
+msgstr "nunca"
+
+#: ../ui/src/usage-bars.tsx
+msgid "No"
+msgstr "No"
+
+#: ../ui/src/license-badges.tsx
+msgid "No expiry date"
+msgstr "Sin fecha de vencimiento"
+
+#: ../../apps/portal/src/licenses/license.activations.tsx
+msgid "No instance has activated this license yet."
+msgstr "Ninguna instancia activó esta licencia todavía."
+
+#: ../../apps/portal/src/invoices/invoices.page.tsx
+msgid "No invoices yet"
+msgstr "Aún no hay facturas"
+
+#: ../../apps/portal/src/licenses/licenses.view.tsx
+msgid "No licenses yet"
+msgstr "Aún no hay licencias"
+
+#: ../ui/src/select.tsx
+msgid "No matching options"
+msgstr "No hay opciones que coincidan"
+
+#: ../../apps/portal/src/auth/auth.sign-in.page.tsx
+msgid "No password. We email you a link that signs you in once."
+msgstr "Sin contraseña. Te enviamos un enlace que te deja entrar una vez."
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "No QR code was found in this image. Try a sharper photo, or paste the request as text."
+msgstr "No se encontró un código QR en esta imagen. Prueba con una foto más nítida o pega el pedido como texto."
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "No report arrived in this period, so no usage is counted for it yet."
+msgstr "No llegó ningún reporte en este período, así que todavía no se cuenta uso."
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "No report arrived in this period, so the number is an estimate from the last measured one."
+msgstr "En este período no llegó ningún reporte, así que el número es una estimación a partir del último medido."
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "No usage to show"
+msgstr "No hay uso para mostrar"
+
+#: ../../apps/portal/src/offline/offline.page.tsx
+msgid "None of your licenses for this product can be activated without network from this portal. A manager of your company or the provider can help."
+msgstr "Ninguna de tus licencias de este producto se puede activar sin red desde este portal. Un manager de tu empresa o el proveedor pueden ayudarte."
+
+#: ../../apps/portal/src/enterprise/airgap/airgap.page.tsx
+msgid "None of your licenses for this product can be activated without network here."
+msgstr "Ninguna de tus licencias de este producto se puede activar sin red aquí."
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Not available on this platform."
+msgstr "No disponible en esta plataforma."
+
+#: ../ui/src/store-client.ts
+msgid "Not available right now"
+msgstr "No disponible en este momento"
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "Not charged"
+msgstr "Sin cargo"
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+msgid "Not issued yet"
+msgstr "Aún sin emitir"
+
+#: ../../apps/portal/src/downloads/downloads.page.tsx
+msgid "Nothing to download yet"
+msgstr "Aún no hay nada para descargar"
+
+#: ../../apps/portal/src/licenses/license.activations.tsx
+msgid "Offline"
+msgstr "Sin red"
+
+#: ../../apps/portal/src/offline/offline.page.tsx
+msgid "Offline request"
+msgstr "Pedido sin red"
+
+#: ../../apps/portal/src/activate/activate.page.tsx
+msgid "On the machine where {product} is installed."
+msgstr "En la máquina donde está instalado {product}."
+
+#: ../../apps/portal/src/offline/offline.page.tsx
+msgid "On the machine, open the license screen of {productName} and create an offline request."
+msgstr "En la máquina, abre la pantalla de licencia de {productName} y crea un pedido sin red."
+
+#: ../../apps/portal/src/enterprise/airgap/airgap.page.tsx
+msgid "One offline request per line, all of them for this license."
+msgstr "Un pedido sin red por línea, todos de esta licencia."
+
+#: ../../apps/portal/src/licenses/license.activations.tsx
+msgid "Online"
+msgstr "Con red"
+
+#. placeholder {0}: license.customer.name
+#: ../../apps/portal/src/change/change.page.tsx
+msgid "Only managers can change a license. Ask a manager of {0}."
+msgstr "Solo los managers pueden cambiar una licencia. Pídeselo a un manager de {0}."
+
+#: ../../apps/portal/src/infra/unavailable.tsx
+msgid "Only managers can do this"
+msgstr "Solo los managers pueden hacer esto"
+
+#: ../../apps/portal/src/licenses/license.key.tsx
+msgid "Only managers can rotate the key or ask for it by email."
+msgstr "Solo los managers pueden rotar la key o pedirla por email."
+
+#: ../../apps/portal/src/activate/activate.page.tsx
+msgid "Open in {product}"
+msgstr "Abrir en {product}"
+
+#: ../ui/src/activation-link.tsx
+msgid "Open the link on the machine, or type the code on the license screen of the product. It works once and until {expiresAt}, and it is shown only now."
+msgstr "Abre el enlace en la máquina, o escribe el código en la pantalla de licencia del producto. Funciona una vez y hasta {expiresAt}, y se muestra solo ahora."
+
+#: ../../apps/portal/src/activate/activate.page.tsx
+msgid "Or type this code on the license screen of {product}:"
+msgstr "O escribe este código en la pantalla de licencia de {product}:"
+
+#: ../ui/src/usage-bars.tsx
+msgid "Over what is covered"
+msgstr "Por encima de lo cubierto"
+
+#: ../ui/src/passkeys.ts
+msgid "Passkeys need a domain name over a secure connection."
+msgstr "Las passkeys necesitan un nombre de dominio con conexión segura."
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "Paste text"
+msgstr "Pegar texto"
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "Paste the request text, including the MKQ1: start if it has one."
+msgstr "Pega el texto del pedido, incluido el inicio MKQ1: si lo tiene."
+
+#: ../../apps/portal/src/invoices/invoices.page.tsx
+msgid "PDF"
+msgstr "PDF"
+
+#. placeholder {0}: formatNumber(peakValue)
+#. placeholder {0}: formatNumber(period.observedMax)
+#: ../../apps/portal/src/usage/usage.page.tsx
+#: ../ui/src/usage-bars.tsx
+msgid "Peak {0}"
+msgstr "Pico {0}"
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "Peak so far"
+msgstr "Pico hasta ahora"
+
+#: ../ui/src/license-badges.tsx
+msgid "Perpetual license"
+msgstr "Licencia perpetua"
+
+#: ../../apps/portal/src/offline/offline.camera.tsx
+msgid "Point the camera at the QR code shown by the product."
+msgstr "Apunta la cámara al código QR que muestra el producto."
+
+#: ../../apps/portal/src/infra/layout.tsx
+msgid "Portal"
+msgstr "Portal"
+
+#: ../../apps/portal/src/infra/layout.tsx
+msgid "Portal home"
+msgstr "Inicio del portal"
+
+#: ../../apps/portal/src/infra/layout.tsx
+msgid "Portal sections"
+msgstr "Secciones del portal"
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "Prepaid"
+msgstr "Prepagado"
+
+#: ../../apps/portal/src/change/change.subscription.tsx
+msgid "Preview the change"
+msgstr "Ver el cambio"
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "Previous periods"
+msgstr "Períodos anteriores"
+
+#: ../../apps/portal/src/licenses/license.page.tsx
+msgid "Price"
+msgstr "Precio"
+
+#: ../../apps/portal/src/enterprise/airgap/airgap.page.tsx
+msgid "Process batch"
+msgstr "Procesar lote"
+
+#: ../../apps/portal/src/enterprise/airgap/airgap.page.tsx
+msgid "Processing requests…"
+msgstr "Procesando pedidos…"
+
+#: ../../apps/portal/src/change/change.perpetual.tsx
+msgid "Raise limits"
+msgstr "Subir límites"
+
+#: ../ui/src/dropzone.tsx
+msgid "Remove file"
+msgstr "Quitar archivo"
+
+#: ../../apps/portal/src/licenses/license.actions.tsx
+msgid "Renew"
+msgstr "Renovar"
+
+#: ../../apps/portal/src/licenses/license.page.tsx
+msgid "Renewal"
+msgstr "Renovación"
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "Renewal request"
+msgstr "Pedido de renovación"
+
+#. placeholder {0}: formatDate(end)
+#. placeholder {0}: formatDate(periodEnd)
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+#: ../ui/src/license-badges.tsx
+msgid "Renews on {0}"
+msgstr "Se renueva el {0}"
+
+#: ../../apps/portal/src/usage/usage.dispute.tsx
+msgid "Report a problem with this usage"
+msgstr "Informar un problema con este uso"
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "Request"
+msgstr "Pedido"
+
+#: ../../apps/portal/src/auth/auth.sign-in.page.tsx
+msgid "Request a new link"
+msgstr "Pedir un enlace nuevo"
+
+#: ../ui/src/form.tsx
+msgid "Request failed with status {status}"
+msgstr "La solicitud falló con el estado {status}"
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+msgid "Request received, waiting for signature"
+msgstr "Pedido recibido, esperando la firma"
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+#: ../../apps/portal/src/infra/layout.tsx
+msgid "Resale"
+msgstr "Reventa"
+
+#: ../ui/src/license-badges.tsx
+msgid "Revoked"
+msgstr "Revocada"
+
+#: ../../apps/portal/src/licenses/license.key.tsx
+msgid "Rotate and email"
+msgstr "Rotar y enviar"
+
+#: ../../apps/portal/src/licenses/license.key.tsx
+msgid "Rotate and email a new key"
+msgstr "Rotar y enviar una key nueva"
+
+#: ../../apps/portal/src/licenses/license.key.tsx
+msgid "Rotate and email a new key?"
+msgstr "¿Rotar y enviar una key nueva?"
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "Scan with camera"
+msgstr "Escanear con la cámara"
+
+#: ../ui/src/select.tsx
+msgid "Search options"
+msgstr "Buscar opciones"
+
+#: ../ui/src/select.tsx
+msgid "Search…"
+msgstr "Buscar…"
+
+#: ../../apps/portal/src/licenses/license.downloads.tsx
+msgid "See downloads"
+msgstr "Ver descargas"
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "See invoice"
+msgstr "Ver factura"
+
+#: ../../apps/portal/src/licenses/license.usage.tsx
+msgid "See usage"
+msgstr "Ver uso"
+
+#: ../../apps/portal/src/licenses/license.usage.tsx
+msgid "See what this license used in the current period and in the previous ones."
+msgstr "Mira lo que usó esta licencia en el período actual y en los anteriores."
+
+#: ../../apps/portal/src/usage/usage.dispute.tsx
+msgid "Send"
+msgstr "Enviar"
+
+#: ../../apps/portal/src/downloads/downloads.page.tsx
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#: ../../apps/portal/src/licenses/license.activations.tsx
+#: ../../apps/portal/src/licenses/licenses.view.tsx
+msgid "Show more"
+msgstr "Ver más"
+
+#: ../../apps/portal/src/auth/auth.sign-in.page.tsx
+#: ../../apps/portal/src/infra/layout.tsx
+msgid "Sign in"
+msgstr "Entrar"
+
+#: ../../apps/portal/src/auth/auth.sign-in.page.tsx
+msgid "Sign in to manage your licenses"
+msgstr "Inicia sesión para gestionar tus licencias"
+
+#: ../../apps/portal/src/infra/layout.tsx
+msgid "Sign out"
+msgstr "Salir"
+
+#: ../../apps/portal/src/auth/auth.sign-in.page.tsx
+msgid "Signing you in"
+msgstr "Entrando a tu cuenta"
+
+#: ../ui/src/skip-link.tsx
+msgid "Skip to content"
+msgstr "Saltar al contenido"
+
+#: ../../apps/portal/src/infra/unavailable.tsx
+msgid "Something went wrong"
+msgstr "Algo salió mal"
+
+#: ../../apps/portal/src/offline/offline.camera.tsx
+msgid "Start camera"
+msgstr "Encender la cámara"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Start free trial"
+msgstr "Empezar trial gratuito"
+
+#: ../../apps/portal/src/licenses/license.page.tsx
+msgid "Status"
+msgstr "Estado"
+
+#: ../../apps/portal/src/offline/offline.camera.tsx
+msgid "Stop camera"
+msgstr "Apagar la cámara"
+
+#: ../../apps/portal/src/change/change.subscription.tsx
+#: ../../apps/portal/src/licenses/license.support.tsx
+msgid "Support"
+msgstr "Soporte"
+
+#: ../../apps/portal/src/change/change.perpetual.tsx
+msgid "Support level"
+msgstr "Nivel de soporte"
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+#: ../ui/src/license-badges.tsx
+msgid "Suspended"
+msgstr "Suspendida"
+
+#: ../ui/src/color-scheme.tsx
+msgid "System"
+msgstr "Sistema"
+
+#: ../../apps/portal/src/usage/usage.dispute.tsx
+msgid "Tell your provider what looks wrong. They will review the period and answer you."
+msgstr "Cuéntale a tu proveedor qué parece estar mal. Revisará el período y te responderá."
+
+#: ../ui/src/mode-switch.tsx
+msgid "Test"
+msgstr "Test"
+
+#: ../../apps/portal/src/infra/layout.tsx
+msgid "Test mode: no real charges"
+msgstr "Modo test: sin cobros reales"
+
+#: ../ui/src/copy-button.tsx
+msgid "The browser did not allow copying. Select the text and copy it."
+msgstr "El navegador no permitió copiar. Selecciona el texto y cópialo."
+
+#: ../../apps/portal/src/offline/offline.camera.tsx
+msgid "The camera could not start. Allow camera access for this site, or use a photo instead."
+msgstr "No se pudo encender la cámara. Permite el acceso a la cámara para este sitio o usa una foto."
+
+#: ../../apps/portal/src/offline/offline.camera.tsx
+msgid "The camera is not available in this browser. Choose a photo of the QR code instead."
+msgstr "La cámara no está disponible en este navegador. Elige una foto del código QR."
+
+#: ../../apps/portal/src/activate/activate.page.tsx
+msgid "The code works once and until {expiresAt}. Your license key is never shown here."
+msgstr "El código funciona una vez y hasta {expiresAt}. Tu license key nunca se muestra aquí."
+
+#: ../../apps/portal/src/downloads/downloads.page.tsx
+msgid "The download link is not valid. Try again or contact us."
+msgstr "El enlace de descarga no es válido. Inténtalo de nuevo o contáctanos."
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "The file was downloaded. Copy it to the machine and install it on the license screen of {productName}."
+msgstr "El archivo se descargó. Cópialo a la máquina e instálalo en la pantalla de licencia de {productName}."
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "The instance gave up its license when it created this request. Its place goes back to the license, at the latest when its last document expires."
+msgstr "La instancia dejó su licencia al crear este pedido. Su lugar vuelve a la licencia, a más tardar cuando vence su último documento."
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "The instance was deactivated and its place is free for another one."
+msgstr "La instancia se desactivó y su lugar queda libre para otra."
+
+#: ../../apps/portal/src/licenses/licenses.view.tsx
+msgid "The last payment failed"
+msgstr "El último pago falló"
+
+#: ../../apps/portal/src/licenses/license.page.tsx
+msgid "The last payment failed: {failure}"
+msgstr "El último pago falló: {failure}"
+
+#: ../ui/src/passkeys.ts
+msgid "The passkey request failed."
+msgstr "Falló la solicitud de passkey."
+
+#: ../ui/src/passkeys.ts
+msgid "The passkey request was cancelled or timed out."
+msgstr "La solicitud de passkey se canceló o se agotó el tiempo."
+
+#: ../ui/src/passkeys.ts
+msgid "The passkey request was cancelled."
+msgstr "La solicitud de passkey se canceló."
+
+#: ../../apps/portal/src/change/change.subscription.tsx
+msgid "The payment failed and nothing changed. Check your card in Manage billing."
+msgstr "El pago falló y nada cambió. Revisa tu tarjeta en Gestionar facturación."
+
+#: ../../apps/portal/src/infra/unavailable.tsx
+msgid "The portal is closed right now"
+msgstr "El portal está cerrado por ahora"
+
+#: ../../apps/portal/src/licenses/license.key.tsx
+msgid "The previous key stops activating new instances. Instances already running keep working."
+msgstr "La key anterior deja de activar instancias nuevas. Las instancias que ya corren siguen funcionando."
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "The product saves the request as a file or shows it as a QR code."
+msgstr "El producto guarda el pedido como archivo o lo muestra como código QR."
+
+#: ../ui/src/store-client.ts
+msgid "The request failed (status {status}). Try again in a moment."
+msgstr "La solicitud falló (estado {status}). Inténtalo de nuevo en un momento."
+
+#: ../../apps/portal/src/licenses/license.trial.tsx
+msgid "The trial ended on {endsOn}."
+msgstr "El trial terminó el {endsOn}."
+
+#: ../../apps/portal/src/licenses/license.trial.tsx
+msgid "The trial ends on {endsOn}."
+msgstr "El trial termina el {endsOn}."
+
+#: ../../apps/portal/src/downloads/downloads.page.tsx
+msgid "The versions this license includes"
+msgstr "Las versiones que incluye esta licencia"
+
+#. placeholder {0}: formatMoney(preview.newIntervalAmount, preview.currency)
+#. placeholder {1}: formatDate(preview.nextRenewalAt)
+#: ../../apps/portal/src/change/change.subscription.tsx
+msgid "Then {0} on {1}."
+msgstr "Luego {0} el {1}."
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "There was nothing to deactivate: the instance was no longer active on this license."
+msgstr "No había nada que desactivar: la instancia ya no estaba activa en esta licencia."
+
+#: ../../apps/portal/src/activate/activate.page.tsx
+msgid "This activation link does not work"
+msgstr "Este enlace de activación no funciona"
+
+#: ../ui/src/passkeys.ts
+msgid "This authenticator already has a passkey for your account."
+msgstr "Este autenticador ya tiene una passkey para tu cuenta."
+
+#: ../ui/src/passkeys.ts
+msgid "This browser does not support passkeys."
+msgstr "Este navegador no admite passkeys."
+
+#: ../../apps/portal/src/enterprise/airgap/airgap.page.tsx
+msgid "This file is too large for a batch. Split the requests into smaller batches."
+msgstr "Este archivo es demasiado grande para un lote. Divide los pedidos en lotes más pequeños."
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "This file is too large to be an offline request. Choose the request file the product saved."
+msgstr "Este archivo es demasiado grande para ser un pedido sin red. Elige el archivo de pedido que guardó el producto."
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "This is not an offline request from the product. Check that nothing is missing."
+msgstr "Esto no es un pedido sin red del producto. Comprueba que no falte nada."
+
+#: ../../apps/portal/src/change/change.page.tsx
+msgid "This license cannot be changed here"
+msgstr "Esta licencia no se puede cambiar aquí"
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "This license is not active right now: here you can only deactivate an instance."
+msgstr "Esta licencia no está activa ahora: aquí solo puedes desactivar una instancia."
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "This photo is too large. Take a smaller photo of the QR code, or paste the request as text."
+msgstr "Esta foto es demasiado grande. Toma una foto más pequeña del código QR o pega el pedido como texto."
+
+#: ../../apps/portal/src/auth/auth.sign-in.page.tsx
+msgid "Too many attempts. Try again in a few minutes."
+msgstr "Demasiados intentos. Prueba de nuevo en unos minutos."
+
+#: ../../apps/portal/src/change/change.perpetual.tsx
+msgid "Total instances"
+msgstr "Total de instancias"
+
+#: ../ui/src/form.tsx
+msgid "Try again in {minutes, plural, one {# minute} other {# minutes}}."
+msgstr "Vuelve a intentarlo en {minutes, plural, one {# minuto} other {# minutos}}."
+
+#: ../ui/src/form.tsx
+msgid "Try again in {seconds, plural, one {# second} other {# seconds}}."
+msgstr "Vuelve a intentarlo en {seconds, plural, one {# segundo} other {# segundos}}."
+
+#: ../../apps/portal/src/activate/activate.page.tsx
+msgid "Type this code on the license screen of {product}:"
+msgstr "Escribe este código en la pantalla de licencia de {product}:"
+
+#: ../ui/src/usage-bars.tsx
+msgid "Units"
+msgstr "Unidades"
+
+#: ../ui/src/format.ts
+msgid "unknown"
+msgstr "desconocido"
+
+#: ../../apps/portal/src/licenses/license.activations.tsx
+msgid "Unknown host"
+msgstr "Host desconocido"
+
+#: ../ui/src/format.ts
+msgid "unlimited"
+msgstr "ilimitado"
+
+#: ../../apps/portal/src/licenses/license.actions.tsx
+msgid "Upgrade"
+msgstr "Mejorar el plan"
+
+#: ../../apps/portal/src/enterprise/airgap/airgap.page.tsx
+msgid "Upload a batch"
+msgstr "Subir un lote"
+
+#: ../../apps/portal/src/offline/offline.upload.tsx
+msgid "Upload another request"
+msgstr "Subir otro pedido"
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+msgid "Upload request"
+msgstr "Subir pedido"
+
+#: ../../apps/portal/src/licenses/license.usage.tsx
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "Usage"
+msgstr "Uso"
+
+#: ../../apps/portal/src/licenses/license.activations.tsx
+msgid "Use this when the instance is lost or gone. It frees the place for another instance, and the instance stops being licensed once its current document expires."
+msgstr "Úsalo cuando la instancia se perdió o ya no existe. Libera el lugar para otra instancia, y la instancia deja de tener licencia cuando vence su documento actual."
+
+#. placeholder {0}: formatDate(exp)
+#. placeholder {0}: formatDate(license.contractEndsAt)
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+#: ../ui/src/license-badges.tsx
+msgid "Valid until {0}"
+msgstr "Válida hasta {0}"
+
+#: ../../apps/portal/src/invoices/invoices.page.tsx
+msgid "View invoice"
+msgstr "Ver factura"
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+msgid "Waiting for the signature of the provider"
+msgstr "Esperando la firma del proveedor"
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+msgid "Waiting for your certificate request"
+msgstr "Esperando tu pedido de certificado"
+
+#: ../../apps/portal/src/infra/unavailable.tsx
+msgid "We could not find this page"
+msgstr "No encontramos esta página"
+
+#: ../ui/src/store-client.ts
+msgid "We could not reach the server. Check your connection and try again."
+msgstr "No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo."
+
+#. placeholder {0}: rotate.data.sentTo.join(", ")
+#: ../../apps/portal/src/licenses/license.key.tsx
+msgid "We sent a new license key to {0}."
+msgstr "Enviamos una key de licencia nueva a {0}."
+
+#: ../../apps/portal/src/licenses/license.plan.tsx
+msgid "What is included"
+msgstr "Qué incluye"
+
+#: ../../apps/portal/src/usage/usage.dispute.tsx
+msgid "What looks wrong?"
+msgstr "¿Qué parece estar mal?"
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "What this license has used"
+msgstr "Lo que ha usado esta licencia"
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "When this license reports usage that is measured, you will see it here."
+msgstr "Cuando esta licencia reporte uso que se mida, lo verás aquí."
+
+#: ../../apps/portal/src/licenses/licenses.view.tsx
+msgid "When you buy a plan, its license appears here. The key is also sent to your email."
+msgstr "Cuando compres un plan, su licencia aparece aquí. La key también se envía a tu email."
+
+#: ../../apps/portal/src/downloads/downloads.page.tsx
+msgid "When your provider publishes a version that this license includes, it shows up here."
+msgstr "Cuando tu proveedor publique una versión que incluya esta licencia, aparece aquí."
+
+#: ../../apps/portal/src/infra/intervals.ts
+msgid "Yearly"
+msgstr "Anual"
+
+#: ../ui/src/usage-bars.tsx
+msgid "Yes"
+msgstr "Sí"
+
+#: ../../apps/portal/src/licenses/license.trial.tsx
+msgid "You already extended this trial. To keep going, upgrade or contact sales."
+msgstr "Ya extendiste este trial. Para seguir, mejora tu plan o contacta a ventas."
+
+#. placeholder {0}: license.customer.name
+#: ../../apps/portal/src/licenses/license.page.tsx
+msgid "You can view this license. Ask a manager of {0} to change it."
+msgstr "Puedes ver esta licencia. Pídele a un manager de {0} que la cambie."
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "You disputed this period. Your provider will review it."
+msgstr "Disputaste este período. Tu proveedor lo revisará."
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+msgid "You do not resell any product"
+msgstr "No revendes ningún producto"
+
+#. placeholder {0}: import { plural } from "@lingui/core/macro"; import { Trans, useLingui } from "@lingui/react/macro"; import { fieldMessageOf } from "@marquekey/ui/api-error.ts"; import { Button } from "@marquekey/ui/button.tsx"; import { Field, FormError, Input } from "@marquekey/ui/form.tsx"; import { Select } from "@marquekey/ui/select.tsx"; import { useMutation } from "@tanstack/react-query"; import { useState } from "react"; import { api } from "../infra/api.ts"; import { leaveTo } from "../infra/mode.ts"; import { formatMoney } from "../infra/money.ts"; import type { ChangeOptions, PortalLicenseDetail } from "../infra/types.ts"; interface Checkout { url: string; } function InstancesForm({ license, options }: { license: PortalLicenseDetail; options: ChangeOptions }) { const { t } = useLingui(); const [draft, setDraft] = useState(String(license.maxActivations + 1)); const start = useMutation({ mutationFn: () => api<Checkout>("POST", `/v1/portal/licenses/${license.id}/extension`, { instances: Number.parseInt(draft, 10), addons: [], }), onSuccess: (checkout) => leaveTo(checkout.url), }); return ( <form className="flex flex-col gap-4 rounded-xl border bg-card p-5" onSubmit={(event) => { event.preventDefault(); start.mutate(); }} > <h2 className="font-semibold"> <Trans>Add instances</Trans> </h2> <p className="text-muted-foreground text-sm"> <Trans> You have {plural(license.maxActivations, { one: "# instance", other: "# instances" })}. Choose the total you need and pay the difference. </Trans> </p> <Field label={t`Total instances`} htmlFor="extension-instances" error={fieldMessageOf(start.error, "instances")}> <Input id="extension-instances" type="number" inputMode="numeric" min={license.maxActivations + 1} max={options.instancesMax} required value={draft} onChange={(event) => setDraft(event.target.value)} /> </Field> <FormError error={start.error} /> <div> <Button type="submit" isLoading={start.isPending}> <Trans>Continue to payment</Trans> </Button> </div> </form> ); } function AddonsForm({ license, options }: { license: PortalLicenseDetail; options: ChangeOptions }) { const [drafts, setDrafts] = useState<Record<string, string>>(() => Object.fromEntries(options.perpetualAddons.map((addon) => [addon.id, String(addon.units)])), ); const raised = options.perpetualAddons.flatMap((addon) => { const units = Number.parseInt(drafts[addon.id] ?? "", 10); return units > addon.units && units <= addon.maxUnits ? [{ addonId: addon.id, units }] : []; }); const start = useMutation({ mutationFn: () => api<Checkout>("POST", `/v1/portal/licenses/${license.id}/extension`, { instances: license.maxActivations, addons: raised, }), onSuccess: (checkout) => leaveTo(checkout.url), }); return ( <form className="flex flex-col gap-4 rounded-xl border bg-card p-5" onSubmit={(event) => { event.preventDefault(); start.mutate(); }} > <h2 className="font-semibold"> <Trans>Raise limits</Trans> </h2> <p className="text-muted-foreground text-sm"> <Trans>Choose the new total for each limit and pay the difference.</Trans> </p> {options.perpetualAddons.map((addon) => { const price = formatMoney(addon.unitOnce, options.currency); const current = addon.units; return ( <Field key={addon.id} label={addon.label} htmlFor={`extension-${addon.id}`} hint={ <Trans> You have {current}. Each extra unit costs {price} per instance. </Trans> } > <Input id={`extension-${addon.id}`} name={addon.id} type="number" inputMode="numeric" autoComplete="off" min={addon.units} max={addon.maxUnits} required value={drafts[addon.id] ?? ""} onChange={(event) => { const { value } = event.target; setDrafts((current) => ({ ...current, [addon.id]: value })); }} /> </Field> ); })} <FormError error={start.error} /> <div> <Button type="submit" disabled={raised.length === 0} isLoading={start.isPending}> <Trans>Continue to payment</Trans> </Button> </div> </form> ); } export function ExtensionForm({ license, options }: { license: PortalLicenseDetail; options: ChangeOptions }) { return ( <> {options.instancesMax > license.maxActivations && <InstancesForm license={license} options={options} />} {options.perpetualAddons.length > 0 && <AddonsForm license={license} options={options} />} </> ); } export function SupportForm({ license, options }: { license: PortalLicenseDetail; options: ChangeOptions }) { const { t } = useLingui(); const choices = options.supportLevels.filter( (level) => level.slug !== license.supportLevel && level.monthlyAmount > 0, ); const [level, setLevel] = useState(choices[0]?.slug ?? ""); const start = useMutation({ mutationFn: () => api<Checkout>("POST", `/v1/portal/licenses/${license.id}/support`, { supportLevel: level }), onSuccess: (checkout) => leaveTo(checkout.url), }); if (choices.length === 0) { return null; } return ( <form className="flex flex-col gap-4 rounded-xl border bg-card p-5" onSubmit={(event) => { event.preventDefault(); start.mutate(); }} > <h2 className="font-semibold"> <Trans>Add support</Trans> </h2> <Field label={t`Support level`} htmlFor="support-level" error={fieldMessageOf(start.error, "supportLevel")}> <Select id="support-level" value={level} onChange={(event) => setLevel(event.target.value)}> {choices.map((choice) => ( <option key={choice.slug} value={choice.slug}> {choice.name} </option> ))} </Select> </Field> <FormError error={start.error} /> <div> <Button type="submit" isLoading={start.isPending}> <Trans>Continue to payment</Trans> </Button> </div> </form> ); } 
+#: ../../apps/portal/src/change/change.perpetual.tsx
+msgid "You have {0}. Choose the total you need and pay the difference."
+msgstr "Tienes {0}. Elige el total que necesitas y paga la diferencia."
+
+#: ../../apps/portal/src/change/change.perpetual.tsx
+msgid "You have {current}. Each extra unit costs {price} per instance."
+msgstr "Tienes {current}. Cada unidad extra cuesta {price} por instancia."
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Your license doesn't include it."
+msgstr "Tu licencia no la incluye."
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Your license expired. Your settings are saved and come back with the license."
+msgstr "Tu licencia venció. Tus ajustes están guardados y vuelven con la licencia."
+
+#: ../../apps/portal/src/invoices/invoices.page.tsx
+msgid "Your payments, straight from the billing system."
+msgstr "Tus pagos, directo del sistema de facturación."
+
+#. placeholder {0}: import { plural } from "@lingui/core/macro"; import { Trans, useLingui } from "@lingui/react/macro"; import { Notice } from "@marquekey/ui/form.tsx"; import { formatDate } from "@marquekey/ui/format.ts"; import { Renewal, StatusBadge } from "@marquekey/ui/license-badges.tsx"; import { PageHeader } from "@marquekey/ui/page-header.tsx"; import { LoadingOrError } from "@marquekey/ui/page-state.tsx"; import { useQuery, useQueryClient } from "@tanstack/react-query"; import { Link, useParams } from "@tanstack/react-router"; import { ChevronLeft, KeyRound } from "lucide-react"; import { useEffect } from "react"; import { CreateActivationLink } from "../activate/activate.create.tsx"; import { formatMoney } from "../infra/money.ts"; import { licenseQuery, linksQuery, prefetchLicensePage } from "../infra/queries.ts"; import { SignedIn } from "../infra/session.tsx"; import type { PortalLicenseDetail } from "../infra/types.ts"; import { PortalOff, Unavailable } from "../infra/unavailable.tsx"; import { LicenseActions } from "./license.actions.tsx"; import { LicenseActivations } from "./license.activations.tsx"; import { LicenseDownloadsLink } from "./license.downloads.tsx"; import { LicenseKey } from "./license.key.tsx"; import { LicensePlan } from "./license.plan.tsx"; import { LicenseSupport } from "./license.support.tsx"; import { LicenseTrial } from "./license.trial.tsx"; import { LicenseUsageLink } from "./license.usage.tsx"; import { paymentFailure } from "./license-state.ts"; export const route = "/$slug/licenses/$licenseId"; function Alerts({ license }: { license: PortalLicenseDetail }) { const failure = paymentFailure(license); const scheduled = license.scheduledChange; return ( <> {failure && ( <Notice tone="warning"> <Trans>The last payment failed: {failure}</Trans> </Notice> )} {scheduled && ( <Notice tone="info"> <Trans> Your plan changes to {plural(scheduled.instances, { one: "# instance", other: "# instances" })} on{" "} {formatDate(scheduled.effectiveAt)}. </Trans> </Notice> )} {!license.isManager && ( <Notice tone="info"> <Trans>You can view this license. Ask a manager of {license.customer.name} to change it.</Trans> </Notice> )} </> ); } function Summary({ license }: { license: PortalLicenseDetail }) { const price = license.priceAmount !== null && license.interval !== null ? formatMoney(license.priceAmount, license.currency) : null; return ( <dl className="grid gap-x-8 gap-y-3 rounded-xl border bg-card p-5 text-sm sm:grid-cols-2"> <div> <dt className="text-muted-foreground"> <Trans>Status</Trans> </dt> <dd className="mt-1"> <StatusBadge license={license} /> </dd> </div> <div> <dt className="text-muted-foreground"> <Trans>Renewal</Trans> </dt> <dd className="mt-1 font-medium"> <Renewal license={license} /> </dd> </div> <div> <dt className="text-muted-foreground"> <Trans>Instances</Trans> </dt> <dd className="mt-1 font-medium tabular-nums">{license.maxActivations}</dd> </div> <div> <dt className="text-muted-foreground"> <Trans>Company</Trans> </dt> <dd className="mt-1 font-medium" translate="no"> {license.customer.name} </dd> </div> {price && ( <div> <dt className="text-muted-foreground"> <Trans>Price</Trans> </dt> <dd className="mt-1 font-medium tabular-nums">{price}</dd> </div> )} </dl> ); } function Detail({ licenseId }: { licenseId: string }) { const { t } = useLingui(); const query = useQuery(licenseQuery(licenseId)); if (query.isPending || query.isError) { return query.isError ? <Unavailable error={query.error} /> : <LoadingOrError error={null} />; } const license = query.data; return ( <div className="flex flex-col gap-6"> <title>{t`${license.product.name} · License`}</title> <Link to="/" className="inline-flex items-center gap-1 text-muted-foreground text-sm hover:text-foreground"> <ChevronLeft aria-hidden="true" className="size-4" /> <Trans>All licenses</Trans> </Link> <PageHeader icon={KeyRound} title={license.product.name} description={license.planName} /> <Alerts license={license} /> <Summary license={license} /> <LicenseTrial license={license} /> <LicenseActions license={license} /> <LicensePlan license={license} /> <LicenseUsageLink license={license} /> <LicenseDownloadsLink license={license} /> <LicenseActivations license={license} /> <CreateActivationLink license={license} /> <div className="grid gap-4 md:grid-cols-2"> <LicenseKey license={license} /> <LicenseSupport license={license} /> </div> </div> ); } function Gate({ slug, licenseId }: { slug: string; licenseId: string }) { const links = useQuery(linksQuery(slug)); if (links.data && links.data.portalUrl === null) { return <PortalOff />; } return <Detail licenseId={licenseId} />; } export function Page() { const { slug, licenseId } = useParams({ strict: false }) as { slug: string; licenseId: string }; const queryClient = useQueryClient(); useEffect(() => { void prefetchLicensePage(queryClient, licenseId); }, [queryClient, licenseId]); return <SignedIn>{() => <Gate slug={slug} licenseId={licenseId} />}</SignedIn>; } 
+#. placeholder {1}: formatDate(scheduled.effectiveAt)
+#: ../../apps/portal/src/licenses/license.page.tsx
+msgid "Your plan changes to {0} on {1}."
+msgstr "Tu plan cambia a {0} el {1}."
+
+#: ../../apps/portal/src/downloads/downloads.page.tsx
+msgid "Your provider has not turned downloads on for this portal. Your license keeps working."
+msgstr "Tu proveedor no activó las descargas en este portal. Tu licencia sigue funcionando."
+
+#: ../../apps/portal/src/usage/usage.page.tsx
+msgid "Your provider reviewed the dispute you sent for this period."
+msgstr "Tu proveedor revisó la disputa que enviaste sobre este período."
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+msgid "Your request was received. The provider signs it and your server picks up the certificate."
+msgstr "Recibimos tu pedido. El proveedor lo firma y tu servidor recoge el certificado."
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+msgid "Your right to resell, its certificate and billing."
+msgstr "Tu derecho de reventa, su certificado y su facturación."
+
+#: ../../apps/portal/src/enterprise/resellers/resellers.page.tsx
+msgid "Your server creates this request. Paste it here to get your certificate."
+msgstr "Tu servidor crea este pedido. Pégalo aquí para obtener tu certificado."
+
+#: ../../apps/portal/src/licenses/license.trial.tsx
+msgid "Your trial"
+msgstr "Tu trial"

@@ -1,0 +1,4 @@
+go test fuzz v1
+string("aaaa")
+int64(3)
+bool(true)

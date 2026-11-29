@@ -1,0 +1,5 @@
+go test fuzz v1
+uint16(0)
+uint32(0)
+uint16(18)
+[]byte("21902B0XXY21\"B2C192X9B'2210Z27C28B0X")

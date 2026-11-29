@@ -1,0 +1,24 @@
+{
+  "id": "requests/canon-valid",
+  "kind": "canon",
+  "description": "MK-SIG1 signature of a POST with a body",
+  "input": {
+    "method": "POST",
+    "target": "/v1/instance/heartbeat",
+    "license": "lic_01JB7R1N8C",
+    "jkt": "lkbQF8DWS48aozkxni-jkvq3zeX1RpErRNR0QIV1otg",
+    "epoch": 3,
+    "timestamp": 1792310400,
+    "nonce": "qM5XpZi0Er9QWZYLkmEypw",
+    "body": "{\"usage\":{\"seats\":4}}",
+    "signature": "xm3cVFRdBJASE38OEaz0nl1P2PaO1KDWAJN7V3dq3qA6BiKqouCR5d3O5gCtdM5YaQTireP7BY8GPaXwpjmTDQ",
+    "jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "W882q5xxu6bMqVLFUlcj22NreHw-VcVmkC4dzthdEFk"
+    }
+  },
+  "expected": {
+    "result": "ok"
+  }
+}

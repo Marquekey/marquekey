@@ -1,0 +1,4 @@
+go test fuzz v1
+string("aa2YyaAXBaaaa2Yaa2baa29zaaaaaaxaaaBaaaaaa9aAaaaa")
+int64(9007199254740991)
+bool(true)

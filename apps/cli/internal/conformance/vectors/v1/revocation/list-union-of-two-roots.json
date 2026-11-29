@@ -1,0 +1,42 @@
+{
+  "id": "revocation/list-union-of-two-roots",
+  "kind": "revocation",
+  "description": "The revoked set is the union of the lists of every configured root",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InJldm9jYXRpb24rand0Iiwia2lkIjoianh6d2VISTdzcmVrUHZjcm9NZC1CMVZieENJZWdGdm9GYl9yQmd2dG5LQSJ9.eyJpc3MiOiJqeHp3ZUhJN3NyZWtQdmNyb01kLUIxVmJ4Q0llZ0Z2b0ZiX3JCZ3Z0bktBIiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImlhdCI6MTc5MjMxMDQwMCwic2VxIjo0LCJyZXZva2VkIjpbeyJraWQiOiJpc3NfMDFKQjdRMk00WDhaM0Q1RjZHN0g4SjlLME4iLCJhdCI6MTc5MjMxMDQwMH1dfQ.1RweMxPE2SkNsUmOgMNEK8qut8jSe_gtNItpR03gvgGBcjYc53yUhu7QgviIwpaDDDZYwSpn8qcSjr0HrQ_xAQ",
+    "roots": [
+      "mk_pub_live_JnghRIpi-_2aKdwB1HRizwANZntc8QdBkhDy5TvDiVE",
+      "mk_pub_live_EpcIU1-IEWPilDjkvj5VhCPgPLSo6HA_imJO_TAnAP0"
+    ],
+    "product": "prod_vectors",
+    "mod": "live",
+    "state": {
+      "revocations": {
+        "-Hg9SCDC4HKwgh8fyxO3lPqY1Jma_OJ2a8PKxGof7G4": {
+          "seq": 3,
+          "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InJldm9jYXRpb24rand0Iiwia2lkIjoiLUhnOVNDREM0SEt3Z2g4Znl4TzNsUHFZMUptYV9PSjJhOFBLeEdvZjdHNCJ9.eyJpc3MiOiItSGc5U0NEQzRIS3dnaDhmeXhPM2xQcVkxSm1hX09KMmE4UEt4R29mN0c0IiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImlhdCI6MTc5MjMxMDQwMCwic2VxIjozLCJyZXZva2VkIjpbeyJraWQiOiJpc3NfMDFKQjdRMk00WDhaM0Q1RjZHN0g4SjlLME0iLCJhdCI6MTc5MjMxMDQwMH1dfQ.HqpiH0_xmsUKYmuZZtXOJgArm0OxPdGFfnqj2vILX8luFGNykJYJ_-TkkHS7uO1Nv_m09GBpBy72Onx5zvo8CQ"
+        }
+      }
+    }
+  },
+  "expected": {
+    "result": "ok",
+    "revoked": [
+      "iss_01JB7Q2M4X8Z3D5F6G7H8J9K0M",
+      "iss_01JB7Q2M4X8Z3D5F6G7H8J9K0N"
+    ],
+    "warnings": [],
+    "state": {
+      "revocations": {
+        "-Hg9SCDC4HKwgh8fyxO3lPqY1Jma_OJ2a8PKxGof7G4": {
+          "seq": 3,
+          "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InJldm9jYXRpb24rand0Iiwia2lkIjoiLUhnOVNDREM0SEt3Z2g4Znl4TzNsUHFZMUptYV9PSjJhOFBLeEdvZjdHNCJ9.eyJpc3MiOiItSGc5U0NEQzRIS3dnaDhmeXhPM2xQcVkxSm1hX09KMmE4UEt4R29mN0c0IiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImlhdCI6MTc5MjMxMDQwMCwic2VxIjozLCJyZXZva2VkIjpbeyJraWQiOiJpc3NfMDFKQjdRMk00WDhaM0Q1RjZHN0g4SjlLME0iLCJhdCI6MTc5MjMxMDQwMH1dfQ.HqpiH0_xmsUKYmuZZtXOJgArm0OxPdGFfnqj2vILX8luFGNykJYJ_-TkkHS7uO1Nv_m09GBpBy72Onx5zvo8CQ"
+        },
+        "jxzweHI7srekPvcroMd-B1VbxCIegFvoFb_rBgvtnKA": {
+          "seq": 4,
+          "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InJldm9jYXRpb24rand0Iiwia2lkIjoianh6d2VISTdzcmVrUHZjcm9NZC1CMVZieENJZWdGdm9GYl9yQmd2dG5LQSJ9.eyJpc3MiOiJqeHp3ZUhJN3NyZWtQdmNyb01kLUIxVmJ4Q0llZ0Z2b0ZiX3JCZ3Z0bktBIiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImlhdCI6MTc5MjMxMDQwMCwic2VxIjo0LCJyZXZva2VkIjpbeyJraWQiOiJpc3NfMDFKQjdRMk00WDhaM0Q1RjZHN0g4SjlLME4iLCJhdCI6MTc5MjMxMDQwMH1dfQ.1RweMxPE2SkNsUmOgMNEK8qut8jSe_gtNItpR03gvgGBcjYc53yUhu7QgviIwpaDDDZYwSpn8qcSjr0HrQ_xAQ"
+        }
+      }
+    }
+  }
+}

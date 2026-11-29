@@ -1,0 +1,18 @@
+export const FORMAT_LIMITS = {
+  jwsBytes: 65_536,
+  bundleBytes: 196_608,
+  metaBytes: 4_096,
+  metaDepth: 2,
+  features: 256,
+  limits: 64,
+  usage: 32,
+  labels: 8,
+  manifestFiles: 256,
+  keyBytes: 128,
+  roots: 8,
+  revocationEntries: 500,
+  qrCompressedBytes: 1_200,
+  refreshResponseBytes: 524_288,
+  qrDecompressedBytes: 65_536,
+  qrInflateCeilingBytes: 1_238_400,
+} as const;

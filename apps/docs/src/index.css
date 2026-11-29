@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@import "@marquekey/ui/theme.css";
+
+@source "../../../packages/ui/src";
+
+@layer components {
+  .docs-content {
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+  .docs-content > * + * {
+    margin-top: 1.125rem;
+  }
+  .docs-content h2 {
+    margin-top: 2.75rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    scroll-margin-top: 7.5rem;
+  }
+  .docs-content h3 {
+    margin-top: 2rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+    scroll-margin-top: 7.5rem;
+  }
+  .docs-content > :where(h2, h3):first-child {
+    margin-top: 0;
+  }
+  .docs-content :where(h2, h3) + * {
+    margin-top: 0.75rem;
+  }
+  .docs-content :where(p, li) {
+    color: color-mix(in oklab, var(--color-foreground) 86%, transparent);
+  }
+  .docs-content a {
+    color: var(--color-link);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-foreground) 30%, transparent);
+    text-underline-offset: 3px;
+  }
+  .docs-content a:hover {
+    text-decoration-color: currentColor;
+  }
+  .docs-content ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .docs-content ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  .docs-content li {
+    padding-left: 0.25rem;
+  }
+  .docs-content li + li {
+    margin-top: 0.375rem;
+  }
+  .docs-content li::marker {
+    color: var(--color-muted-foreground);
+  }
+  .docs-content strong {
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+  .docs-content code {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-muted);
+    padding: 0.075rem 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+  .docs-content pre {
+    overflow-x: auto;
+    border-radius: var(--radius-lg);
+    background-color: #121417;
+    padding: 0.875rem 1rem;
+    color: #e6e9ee;
+    line-height: 1.6;
+  }
+  .docs-content pre code {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: inherit;
+  }
+  .docs-content table {
+    display: block;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.875rem;
+  }
+  .docs-content th,
+  .docs-content td {
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.5rem 1rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .docs-content tr:last-child td {
+    border-bottom: 0;
+  }
+  .docs-content th {
+    background-color: color-mix(in oklab, var(--color-muted) 60%, transparent);
+    color: var(--color-muted-foreground);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .docs-content blockquote {
+    border-left: 3px solid var(--color-border);
+    padding-left: 1rem;
+    color: var(--color-muted-foreground);
+  }
+  .docs-content .api-route {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: color-mix(in oklab, var(--color-muted) 40%, transparent);
+    padding: 0.5rem 0.75rem;
+  }
+  .docs-content .api-route code {
+    min-width: 0;
+    border: 0;
+    background: none;
+    padding: 0;
+    font-weight: 500;
+    word-break: break-all;
+  }
+  .docs-content .api-access {
+    font-size: 0.875rem;
+  }
+  .docs-content .api-fields td:first-child {
+    width: 40%;
+  }
+  .docs-content .api-type {
+    display: block;
+    margin-top: 0.125rem;
+    color: var(--color-muted-foreground);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .docs-content .api-required {
+    color: var(--color-destructive);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+  }
+  .api-method {
+    --method-color: var(--color-muted-foreground);
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid color-mix(in oklab, var(--method-color) 35%, transparent);
+    border-radius: 0.25rem;
+    background-color: color-mix(in oklab, var(--method-color) 12%, transparent);
+    padding: 0.0625rem 0.375rem;
+    color: var(--method-color);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .api-method[data-method="get"] {
+    --method-color: var(--color-success);
+  }
+  .api-method[data-method="post"] {
+    --method-color: var(--color-link);
+  }
+  .api-method[data-method="put"],
+  .api-method[data-method="patch"] {
+    --method-color: var(--color-warning);
+  }
+  .api-method[data-method="delete"] {
+    --method-color: var(--color-destructive);
+  }
+}
