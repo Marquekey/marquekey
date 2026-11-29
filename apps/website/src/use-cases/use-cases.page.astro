@@ -1,0 +1,28 @@
+---
+import { localeOf, localePath } from "../infra/i18n.ts";
+import Layout from "../layout/layout.base.astro";
+import CtaBand from "../layout/layout.cta-band.astro";
+import PageHead from "../layout/layout.page-head.astro";
+import { useCasesCopy } from "./use-cases.copy.ts";
+import { useCaseSlugs } from "./use-cases.data.ts";
+
+const locale = localeOf(Astro.url);
+const copy = useCasesCopy[locale];
+---
+<Layout locale={locale} seo={{ ...copy.seo, route: "use-cases" }}>
+  <PageHead title={copy.title} lead={copy.lead} />
+  <section class="pb-24">
+    <div class="mk-wrap">
+      <ul class="border-t border-ink">
+        {useCaseSlugs.map((slug) => (
+          <li class="grid gap-2 border-b border-line py-6 md:grid-cols-[18rem_1fr_auto] md:items-baseline md:gap-8">
+            <h2 class="text-lg font-semibold tracking-[-0.01em] text-ink">{copy.cases[slug].name}</h2>
+            <p class="text-ink-muted">{copy.cases[slug].lead}</p>
+            <a href={localePath(locale, `use-cases/${slug}`)} class="font-medium whitespace-nowrap text-accent-ink underline-offset-4 hover:underline">{copy.open}<span class="sr-only"> · {copy.cases[slug].name}</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBand title={copy.cta.title} body={copy.cta.body} primary={{ label: copy.cta.primary, href: localePath(locale, "install") }} secondary={{ label: copy.cta.secondary, contactSales: "use-cases", interest: "self-hosted-enterprise" }} />
+</Layout>

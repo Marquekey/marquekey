@@ -1,0 +1,37 @@
+{
+  "id": "valid-test-mode",
+  "description": "The same chain in test mode, with keys of its own",
+  "input": {
+    "bundle": "mkb1~eyJhbGciOiJFZERTQSIsInR5cCI6Imlzc3Vlcitqd3QiLCJraWQiOiI5OHJzcTFyUl9WOFhNVkw3WTM1QmtUQWp1dzZqTXBOZmNJM0hGTlUzcGtVIn0.eyJpc3MiOiI5OHJzcTFyUl9WOFhNVkw3WTM1QmtUQWp1dzZqTXBOZmNJM0hGTlUzcGtVIiwic3ViIjoiaXNzXzAxSkM0QjhUMlE2VjlXM1g1WTdaMUEyQjNDIiwiYXVkIjoicHJvZF9icmFuZF92ZWN0b3JzIiwibW9kIjoidGVzdCIsImNuZiI6eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiIzMUhLVUVUZlo5Z3B3dWVSQmZPb2lEZmNuWWlmTks0SkdiNGlweGExbjlrIn19LCJpYXQiOjE3OTE0NDY0MDAsIm5iZiI6MTc5MTM2MDAwMCwiZXhwIjoxODg2OTE4NDAwLCJncmFjZSI6MCwiY2FwIjpbImJyYW5kLnNpZ24iXSwiZmVhdHVyZXMiOltdLCJsaW1pdHMiOnt9LCJtZGwiOjk1NDcyMDAwLCJtYWMiOjF9.hEndpXYafgXkCy8BoV20lW-OFKE-6Zy0JocwnWku3KwIfgXAaGFsFUKQFcyLUzT6e7-3rty0gu0Z8gHeq4XdDQ~eyJhbGciOiJFZERTQSIsInR5cCI6ImJyYW5kK2p3dCIsImtpZCI6Imlzc18wMUpDNEI4VDJRNlY5VzNYNVk3WjFBMkIzQyJ9.eyJpc3MiOiJpc3NfMDFKQzRCOFQyUTZWOVczWDVZN1oxQTJCM0MiLCJhdWQiOiJwcm9kX2JyYW5kX3ZlY3RvcnMiLCJtb2QiOiJ0ZXN0Iiwic3ViIjoiZGJyXzAxSkM0QzFIN00zTjhQNFI2UzBUMlY1VzlYIiwidmVyIjozLCJpYXQiOjE3OTIyMjQwMDAsIm5iZiI6MTc5MjEzNzYwMCwiZXhwIjoxODIzODQ2NDAwLCJicmFuZCI6eyJuYW1lIjoiUmVzZWxsZXIgT25lIiwicmF0aW8iOjEuNSwidGhlbWUiOnsicHJpbWFyeSI6IiMxZDRlZDgifX0sImFzc2V0cyI6W3sia2luZCI6ImxvZ28iLCJwYXRoIjoibG9nby5wbmciLCJzaGEyNTYiOiI0YTBjOGViMjBhMGIwNGQwNTljYWJjMjUxODNlOTU2YjUzNTMzOGMwZGZhNWIxMDM4MThiNGJiZWNkNmY3NjIxIn0seyJraW5kIjoiZmF2aWNvbiIsInBhdGgiOiJmYXZpY29uLmljbyIsInNoYTI1NiI6IjFjNzY4YTE3NjhkYWM4YWYwNTNkNGUxYzQwZTYyMzY3OTkwMThiYWNjYTNhYTlmOGM3NDY4YWViMTE4NDI4ZDMifV19.n10qAP54HYyr-QLI_CTTYyDV9rD-v8JH6gI329PwOjGZ5ljfOBYL3Xgr0QSfqShDnZyFg1jchQGEkvAMldKLBg",
+    "product": "prod_brand_vectors",
+    "roots": [
+      "mk_pub_test_-nXjaZLgZpiDNlO6V1HA1u0eROn4oYZh84fg8lkOs-Q"
+    ],
+    "now": 1792310400,
+    "revokedIssuers": [],
+    "revocations": {},
+    "assets": {
+      "logo.png": "YnJhbmQgdmVjdG9yIGFzc2V0OiBsb2dv",
+      "favicon.ico": "YnJhbmQgdmVjdG9yIGFzc2V0OiBmYXZpY29u"
+    }
+  },
+  "expected": {
+    "verifier": {
+      "result": "valid",
+      "warnings": []
+    },
+    "sdk": {
+      "result": "valid",
+      "sub": "dbr_01JC4C1H7M3N8P4R6S0T2V5W9X",
+      "ver": 3,
+      "brand": {
+        "name": "Reseller One",
+        "ratio": 1.5,
+        "theme": {
+          "primary": "#1d4ed8"
+        }
+      },
+      "assets": 2
+    }
+  }
+}

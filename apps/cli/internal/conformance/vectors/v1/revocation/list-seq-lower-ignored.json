@@ -1,0 +1,36 @@
+{
+  "id": "revocation/list-seq-lower-ignored",
+  "kind": "revocation",
+  "description": "List with a lower seq than the stored one of its root keeps the stored one",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InJldm9jYXRpb24rand0Iiwia2lkIjoianh6d2VISTdzcmVrUHZjcm9NZC1CMVZieENJZWdGdm9GYl9yQmd2dG5LQSJ9.eyJpc3MiOiJqeHp3ZUhJN3NyZWtQdmNyb01kLUIxVmJ4Q0llZ0Z2b0ZiX3JCZ3Z0bktBIiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImlhdCI6MTc5MjMxMDQwMCwic2VxIjo1LCJyZXZva2VkIjpbeyJraWQiOiJpc3NfMDFKQjdRMk00WDhaM0Q1RjZHN0g4SjlLME0iLCJhdCI6MTc5MjMxMDQwMH1dfQ.3KiVXDhL6Ug6bzVsq3T1sGMTw7NdEvAcPZRgBmUnB3eTrNLmxyE6xDWsnooUed7VDeqtDSeSZWcTShW2fL93DQ",
+    "roots": [
+      "mk_pub_live_JnghRIpi-_2aKdwB1HRizwANZntc8QdBkhDy5TvDiVE"
+    ],
+    "product": "prod_vectors",
+    "mod": "live",
+    "state": {
+      "revocations": {
+        "jxzweHI7srekPvcroMd-B1VbxCIegFvoFb_rBgvtnKA": {
+          "seq": 10,
+          "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InJldm9jYXRpb24rand0Iiwia2lkIjoianh6d2VISTdzcmVrUHZjcm9NZC1CMVZieENJZWdGdm9GYl9yQmd2dG5LQSJ9.eyJpc3MiOiJqeHp3ZUhJN3NyZWtQdmNyb01kLUIxVmJ4Q0llZ0Z2b0ZiX3JCZ3Z0bktBIiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImlhdCI6MTc5MjMxMDQwMCwic2VxIjoxMCwicmV2b2tlZCI6W3sia2lkIjoiaXNzXzAxSkI3UTJNNFg4WjNENUY2RzdIOEo5SzBOIiwiYXQiOjE3OTIzMTA0MDB9XX0.h-WzlXHP27QNH4MSCkO22ivsHzyG3rjGf3lZyJbfyrSgETpbkwOFCNHZVMSwmNiXmGmKWxrCclT6WdTZzsheAQ"
+        }
+      }
+    }
+  },
+  "expected": {
+    "result": "ok",
+    "revoked": [
+      "iss_01JB7Q2M4X8Z3D5F6G7H8J9K0N"
+    ],
+    "warnings": [],
+    "state": {
+      "revocations": {
+        "jxzweHI7srekPvcroMd-B1VbxCIegFvoFb_rBgvtnKA": {
+          "seq": 10,
+          "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InJldm9jYXRpb24rand0Iiwia2lkIjoianh6d2VISTdzcmVrUHZjcm9NZC1CMVZieENJZWdGdm9GYl9yQmd2dG5LQSJ9.eyJpc3MiOiJqeHp3ZUhJN3NyZWtQdmNyb01kLUIxVmJ4Q0llZ0Z2b0ZiX3JCZ3Z0bktBIiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImlhdCI6MTc5MjMxMDQwMCwic2VxIjoxMCwicmV2b2tlZCI6W3sia2lkIjoiaXNzXzAxSkI3UTJNNFg4WjNENUY2RzdIOEo5SzBOIiwiYXQiOjE3OTIzMTA0MDB9XX0.h-WzlXHP27QNH4MSCkO22ivsHzyG3rjGf3lZyJbfyrSgETpbkwOFCNHZVMSwmNiXmGmKWxrCclT6WdTZzsheAQ"
+        }
+      }
+    }
+  }
+}

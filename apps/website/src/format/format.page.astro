@@ -1,0 +1,105 @@
+---
+import { localeOf } from "../infra/i18n.ts";
+import { siteConfig } from "../infra/site.config.ts";
+import Layout from "../layout/layout.base.astro";
+import PageHead from "../layout/layout.page-head.astro";
+import { formatCopy } from "./format.copy.ts";
+import { playgroundChoices } from "./format.vectors.ts";
+
+const locale = localeOf(Astro.url);
+const copy = formatCopy[locale];
+const play = copy.playground;
+const row = "grid gap-1 border-b border-line py-3 sm:grid-cols-[10rem_1fr] sm:gap-4";
+---
+<Layout locale={locale} seo={{ ...copy.seo, route: "format" }}>
+  <PageHead title={copy.title} lead={copy.lead} />
+
+  <section aria-labelledby="how-title" class="pb-20">
+    <div class="mk-wrap">
+      <h2 id="how-title" class="mk-title max-w-[24ch] text-ink">{copy.how.title}</h2>
+      <p class="mk-lead mt-4 max-w-2xl text-ink-muted">{copy.how.lead}</p>
+      <ol class="mt-10 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-3">
+        {copy.how.steps.map((step, index) => (
+          <li class="bg-surface px-6 py-7">
+            <p class="font-mono text-sm text-accent-ink">{index + 1}</p>
+            <h3 class="mt-2 text-lg font-semibold text-ink">{step.name}</h3>
+            <p class="mt-2 leading-relaxed text-ink-muted">{step.body}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-6 max-w-3xl text-ink-muted">{copy.how.bundle}</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title" class="border-t border-line py-20">
+    <div class="mk-wrap">
+      <h2 id="why-title" class="mk-title text-ink">{copy.why.title}</h2>
+      <ul class="mt-8 grid max-w-3xl gap-3 text-ink-muted">
+        {copy.why.items.map((item) => <li class="flex gap-2.5"><span class="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent"></span>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="playground" aria-labelledby="playground-title" class="border-t border-line py-20" data-playground>
+    <div class="mk-wrap">
+      <h2 id="playground-title" class="mk-title text-ink">{play.title}</h2>
+      <p class="mk-lead mt-4 max-w-2xl text-ink-muted">{play.lead}</p>
+      <noscript><p class="mt-6 text-ink-muted">{play.noScript}</p></noscript>
+      <form class="mt-8 flex flex-wrap items-end gap-3" data-playground-form hidden>
+        <label class="grid gap-1.5 text-sm font-medium text-ink">
+          {play.choose}
+          <select name="vector" class="h-12 min-w-72 rounded-md border border-control bg-surface px-3 text-base font-normal text-ink">
+            {playgroundChoices.map((choice) => <option value={choice.key}>{play.choices[choice.key]}</option>)}
+          </select>
+        </label>
+        <button type="submit" class="inline-flex h-12 items-center rounded-md bg-accent px-5 font-medium text-on-accent transition duration-150 hover:brightness-110 active:scale-[0.98]">{play.run}</button>
+      </form>
+      <p class="mt-3 text-sm text-ink-muted">{play.privacy}</p>
+      <div class="mt-8 max-w-4xl rounded-xl border border-line-strong bg-surface p-6" data-playground-output>
+        <p class="sr-only" role="status" aria-live="polite" data-verdict data-label={play.result}></p>
+        <p data-out="waiting" class="text-ink-muted" data-failed={play.failed}>{play.waiting}</p>
+        <dl data-out="details" hidden>
+          <div class={row}><dt class="text-sm text-ink-muted">{play.result}</dt><dd class="font-mono font-semibold text-ink" data-field="result"></dd></div>
+          <div class={row} data-row="reason"><dt class="text-sm text-ink-muted">{play.reason}</dt><dd class="font-mono text-ink" data-field="reason"></dd></div>
+          <div class={row} data-row="code"><dt class="text-sm text-ink-muted">{play.code}</dt><dd class="font-mono text-ink" data-field="code"></dd></div>
+          <div class={row} data-row="features"><dt class="text-sm text-ink-muted">{play.features}</dt><dd class="font-mono text-ink" data-field="features"></dd></div>
+          <div class={row} data-row="limits"><dt class="text-sm text-ink-muted">{play.limits}</dt><dd class="font-mono text-ink" data-field="limits"></dd></div>
+          <div class={row} data-row="plan"><dt class="text-sm text-ink-muted">{play.plan}</dt><dd class="font-mono text-ink" data-field="plan"></dd></div>
+          <div class={row} data-row="exp"><dt class="text-sm text-ink-muted">{play.expires}</dt><dd class="font-mono text-ink" data-field="exp"></dd></div>
+          <div class={row} data-row="graceUntil"><dt class="text-sm text-ink-muted">{play.graceUntil}</dt><dd class="font-mono text-ink" data-field="graceUntil"></dd></div>
+          <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="text-sm text-ink-muted">{play.verifiedAt}</dt><dd class="font-mono text-ink" data-field="now"></dd></div>
+        </dl>
+        <div data-out="decoded" hidden class="mt-4 grid gap-4 lg:grid-cols-2">
+          <div class="min-w-0"><h3 class="text-sm font-semibold text-ink">{play.certificate}</h3><pre class="mt-2 max-h-80 overflow-auto rounded-md bg-code-bg p-4 font-mono text-xs leading-relaxed text-code-ink" tabindex="0" data-field="certificate"></pre></div>
+          <div class="min-w-0"><h3 class="text-sm font-semibold text-ink">{play.license}</h3><pre class="mt-2 max-h-80 overflow-auto rounded-md bg-code-bg p-4 font-mono text-xs leading-relaxed text-code-ink" tabindex="0" data-field="license"></pre></div>
+        </div>
+      </div>
+      <p hidden data-none={play.none}></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="licenses-title" class="border-t border-line py-20">
+    <div class="mk-wrap grid gap-12 lg:grid-cols-2">
+      <div>
+        <h2 id="licenses-title" class="mk-title text-ink">{copy.licenses.title}</h2>
+        <ul class="mt-6 border-t border-ink">
+          {copy.licenses.items.map((item) => (
+            <li class="grid gap-1 border-b border-line py-4 sm:grid-cols-[1fr_auto] sm:gap-6"><span class="text-ink">{item.name}</span><span class="font-mono text-sm text-ink-muted">{item.license}</span></li>
+          ))}
+        </ul>
+        <p class="mt-4 text-sm text-ink-muted">{copy.licenses.note}</p>
+      </div>
+      <div>
+        <h2 class="mk-title text-ink">{copy.links.title}</h2>
+        <ul class="mt-6 grid gap-3">
+          <li><a class="font-medium text-accent-ink underline-offset-4 hover:underline" href={siteConfig.formatSpecUrl}>{copy.links.spec}</a></li>
+          <li><a class="font-medium text-accent-ink underline-offset-4 hover:underline" href={siteConfig.formatVectorsUrl}>{copy.links.vectors}</a></li>
+          <li><a class="font-medium text-accent-ink underline-offset-4 hover:underline" href={siteConfig.formatConformanceUrl}>{copy.links.conformance}</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>
+<script>
+  import "./format.client.ts";
+</script>

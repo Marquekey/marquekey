@@ -1,0 +1,4 @@
+go test fuzz v1
+string("c22")
+int64(38)
+bool(false)

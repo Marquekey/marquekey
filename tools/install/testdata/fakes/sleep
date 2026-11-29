@@ -1,0 +1,3 @@
+#!/bin/sh
+[ ! -f /state/real-sleep ] || exec /bin/sleep "$@"
+exit 0

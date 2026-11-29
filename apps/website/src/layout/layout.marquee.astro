@@ -1,0 +1,18 @@
+---
+type Props = { rows: readonly (readonly string[])[]; class?: string; tone?: "ink" | "code" };
+
+const { rows, class: className, tone = "ink" } = Astro.props;
+---
+<div aria-hidden="true" class:list={["mk-marquee pointer-events-none select-none overflow-hidden", className]} data-tone={tone}>
+  {rows.map((items, index) => (
+    <div class="mk-marquee-row" data-lane={String(index % 4)}>
+      <div class="mk-marquee-track">
+        {[0, 1].map(() => (
+          <div class="mk-marquee-group">
+            {items.map((item) => <span class="mk-marquee-item">{item}</span>)}
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>

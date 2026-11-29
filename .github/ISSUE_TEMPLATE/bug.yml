@@ -1,0 +1,57 @@
+name: Bug
+description: Something does not do what the documentation says.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: A vulnerability does not go here, it goes through SECURITY.md. Do not paste license keys, API keys, secrets or your customers' data.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The server, SDK or CLI version (`marquekey --version`).
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Server
+        - Store Dashboard
+        - Store or portal
+        - TypeScript SDK
+        - Go SDK
+        - Python SDK
+        - CLI
+        - Format
+        - Installer
+        - Cloud
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Installation
+      options:
+        - Self-hosted
+        - Cloud
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error codes
+      render: text

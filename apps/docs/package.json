@@ -1,0 +1,42 @@
+{
+  "name": "@marquekey/docs",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --cwd ../../packages/i18n compile && vite",
+    "build": "bun run --cwd ../api openapi && bun run --cwd ../../packages/i18n extract && bun run --cwd ../../packages/i18n compile && tsc --noEmit && vite build",
+    "build:static": "bun run --cwd ../api openapi && bun run --cwd ../../packages/i18n compile && DOCS_BASE=/ DOCS_OUT=dist-static vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "bun ../../tools/check-untranslated.ts src",
+    "test": "bun run --cwd ../../packages/i18n compile && vite build --logLevel warn && bun tools/check-docs.ts && bun test",
+    "snippets": "bun tools/run-snippets.ts"
+  },
+  "dependencies": {
+    "@lingui/core": "6.9.1",
+    "@lingui/react": "6.9.1",
+    "@marquekey/i18n": "workspace:*",
+    "@marquekey/ui": "workspace:*",
+    "@tanstack/react-query": "5.104.1",
+    "@tanstack/react-router": "1.170.41",
+    "lucide-react": "1.53.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@marquekey/contracts": "workspace:*",
+    "@marquekey/platform": "workspace:*",
+    "@marquekey/sdk": "workspace:*",
+    "@tailwindcss/vite": "4.3.3",
+    "@types/express": "5.0.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "express": "5.1.0",
+    "hono": "4.13.16",
+    "marked": "18.0.14",
+    "tailwindcss": "4.3.3",
+    "vite": "8.3.5"
+  }
+}

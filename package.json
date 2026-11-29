@@ -1,0 +1,45 @@
+{
+  "name": "marquekey",
+  "version": "0.1.0",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "tools"
+  ],
+  "scripts": {
+    "dev:up": "docker compose -f tools/dev/docker-compose.yml up -d --wait",
+    "dev:down": "docker compose -f tools/dev/docker-compose.yml down",
+    "dev": "bun run --filter @marquekey/api dev",
+    "dev:web": "bun run --filter @marquekey/web dev",
+    "dev:docs": "bun run --filter @marquekey/docs dev",
+    "dev:website": "bun run --filter @marquekey/website dev",
+    "db:generate": "bun run --filter @marquekey/db generate",
+    "db:migrate": "bun run --filter @marquekey/db migrate",
+    "db:reset": "bun run --filter @marquekey/db reset",
+    "db:seed": "bun run --filter @marquekey/api seed:dev",
+    "lint": "biome check . && bun tools/check-enterprise.ts && bun tools/check-registries.ts && bun run --filter '*' lint",
+    "format": "biome format --write .",
+    "build": "bun run --filter './apps/*' build",
+    "typecheck": "bun run --filter '*' typecheck",
+    "test": "bun run --filter @marquekey/i18n compile && bun run --filter '*' test",
+    "conformance:format": "bash tools/format-conformance.sh",
+    "differential:format": "bun packages/format/tools/differential.ts"
+  },
+  "patchedDependencies": {
+    "postgres@3.4.9": "patches/postgres@3.4.9.patch"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "@types/bun": "1.4.2",
+    "@types/node": "24.19.1",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@emnapi/core": "1.11.3",
+    "@emnapi/runtime": "1.11.3"
+  }
+}

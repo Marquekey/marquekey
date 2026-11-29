@@ -1,0 +1,505 @@
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      priority:
+        description: Priority of the release for the instances that update to it
+        type: choice
+        options: [standard, security, urgent]
+        default: standard
+      notes:
+        description: Release notes shown in the dashboard of the instances (plain text, up to 4000 characters)
+        type: string
+        default: ""
+      updates_url:
+        description: Origin of the release manifest the installer renders (empty until it is hosted)
+        type: string
+        default: ""
+permissions: { contents: read }
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  server:
+    name: server image, installer and release manifest
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+      packages: write
+    outputs:
+      identity: ${{ steps.identity.outputs.IDENTITY }}
+      issuer: ${{ steps.identity.outputs.ISSUER }}
+    env:
+      TEST_SERVER_IMAGE: ghcr.io/marquekey/server@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    steps:
+      - name: checkout (v4.4.0)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { fetch-depth: 0, persist-credentials: false }
+      - name: the commit is on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then
+            echo "::error::$GITHUB_SHA is not on main: the release environment only serves main"
+            exit 1
+          fi
+      - name: the run is on a release tag
+        run: |
+          if ! [[ "$GITHUB_REF" =~ ^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Run the release on a tag vX.Y.Z, not $GITHUB_REF"
+            exit 1
+          fi
+      - name: validate the inputs
+        env:
+          PRIORITY: ${{ inputs.priority }}
+          NOTES: ${{ inputs.notes }}
+          UPDATES_URL: ${{ inputs.updates_url }}
+        run: |
+          case "$PRIORITY" in
+            standard | security | urgent) ;;
+            *) echo "::error::priority must be standard, security or urgent"; exit 1 ;;
+          esac
+          if [ "${#NOTES}" -gt 4000 ]; then
+            echo "::error::the notes have more than 4000 characters"
+            exit 1
+          fi
+          if [ -n "$UPDATES_URL" ] && ! [[ "$UPDATES_URL" =~ ^https://[A-Za-z0-9.-]+(:[0-9]+)?(/[A-Za-z0-9._-]+)*$ ]]; then
+            echo "::error::updates_url must be an https URL without a trailing /"
+            exit 1
+          fi
+      - name: setup bun (v2.2.0)
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with: { bun-version-file: package.json }
+      - name: setup go (v7.0.0)
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with: { go-version-file: go.work, cache: false }
+      - name: version without the v
+        id: version
+        run: echo "value=${GITHUB_REF_NAME#v}" >>"$GITHUB_OUTPUT"
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - name: refresh the Sigstore trusted root of the server and the CLI
+        run: |
+          go run ./apps/cli/internal/update/refreshroot packages/contracts/sigstore/trusted_root.json
+          cp packages/contracts/sigstore/trusted_root.json apps/cli/internal/update/trusted_root.json
+      - name: signing identity pinned by the installer
+        id: identity
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: bun tools/install/install.render.ts --print-identity --repository "$REPOSITORY" >>"$GITHUB_OUTPUT"
+      - name: install cosign (v4.1.2)
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - name: the previous release manifest, verified
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          ISSUER: ${{ steps.identity.outputs.ISSUER }}
+        run: |
+          folder="$RUNNER_TEMP/previous"
+          mkdir -p "$folder"
+          tags=$(gh api --paginate "repos/$REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
+          for tag in $(printf '%s\n' "$tags" | { grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' || true; } | sort -V -r); do
+            assets=$(gh release view "$tag" --repo "$REPOSITORY" --json assets --jq '.assets[].name')
+            if ! printf '%s\n' "$assets" | grep -qx 'release-manifest.json'; then
+              continue
+            fi
+            gh release download "$tag" --repo "$REPOSITORY" --dir "$folder" --clobber \
+              --pattern release-manifest.json --pattern release-manifest.json.sigstore.json
+            identity=$(bun tools/install/install.render.ts --print-identity --repository "$REPOSITORY" --tag "$tag" |
+              sed -n 's/^IDENTITY=//p')
+            cosign verify-blob --bundle "$folder/release-manifest.json.sigstore.json" \
+              --certificate-identity "$identity" --certificate-oidc-issuer "$ISSUER" "$folder/release-manifest.json"
+            echo "path=$folder/release-manifest.json" >>"$GITHUB_OUTPUT"
+            echo "release-manifest.json of $tag is the previous manifest"
+            exit 0
+          done
+          echo "path=" >>"$GITHUB_OUTPUT"
+          echo "no release has a release-manifest.json: this is the first release"
+      - name: render a dry run of the release
+        env:
+          REPOSITORY: ${{ github.repository }}
+          VERSION: ${{ steps.version.outputs.value }}
+          PRIORITY: ${{ inputs.priority }}
+          NOTES: ${{ inputs.notes }}
+          UPDATES_URL: ${{ inputs.updates_url }}
+          PREVIOUS: ${{ steps.previous.outputs.path }}
+        run: |
+          previous=()
+          [ -z "$PREVIOUS" ] || previous=(--previous-manifest "$PREVIOUS")
+          bun tools/install/install.render.ts --dry-run --version "$VERSION" --server-image "$TEST_SERVER_IMAGE" \
+            --repository "$REPOSITORY" --installer-url https://get.marquekey.com/install.sh \
+            --updates-url "$UPDATES_URL" --priority "$PRIORITY" --notes "$NOTES" "${previous[@]}"
+      - name: setup qemu (v3.6.0)
+        uses: docker/setup-qemu-action@29109295f81e9208d7d86ff1c6c12d2833863392
+      - name: setup buildx (v4.4.1)
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+      - name: build the server image without pushing it (v7.4.0)
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        with:
+          context: .
+          file: apps/api/Dockerfile
+          platforms: linux/amd64
+          push: false
+          load: true
+          build-args: |
+            VERSION=${{ steps.version.outputs.value }}
+            UPDATES_URL=${{ inputs.updates_url }}
+            RELEASE_REPOSITORY=${{ github.repository }}
+          tags: marquekey/server:release-check
+      - name: the release image weighs under its limit, starts and carries no build tools
+        run: sh tools/image/check-image.sh marquekey/server:release-check
+      - name: login to GHCR (v4.7.0)
+        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: nothing of this version is published yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          bash tools/release/check-unpublished.sh "ghcr.io/marquekey/server:$VERSION" "ghcr.io/marquekey/root:$VERSION"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx install.sh; then
+            echo "::error::The release $TAG already has install.sh: a signed release is never replaced; cut a new version"
+            exit 1
+          fi
+      - name: build and push to GHCR with SBOM and provenance (v7.4.0)
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        with:
+          context: .
+          file: apps/api/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          sbom: true
+          provenance: mode=max
+          build-args: |
+            VERSION=${{ steps.version.outputs.value }}
+            UPDATES_URL=${{ inputs.updates_url }}
+            RELEASE_REPOSITORY=${{ github.repository }}
+          tags: |
+            ghcr.io/marquekey/server:${{ steps.version.outputs.value }}
+      - name: the pushed digest holds one image for every platform
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          [[ $DIGEST =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "::error::The push reported no digest: '$DIGEST'"; exit 1; }
+          index=$(docker buildx imagetools inspect --raw "ghcr.io/marquekey/server@${DIGEST}")
+          for platform in linux/amd64 linux/arm64; do
+            manifest=$(jq -r --arg os "${platform%/*}" --arg arch "${platform#*/}" \
+              '[.manifests[] | select(.platform.os == $os and .platform.architecture == $arch)]
+                | if length == 1 then .[0].digest else "" end' <<<"$index")
+            [[ $manifest =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "::error::${DIGEST} has no single $platform image"; exit 1; }
+          done
+      - name: sign the image by digest, keyless, accepted with the pinned identity and rejected with another
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+          IDENTITY: ${{ steps.identity.outputs.IDENTITY }}
+          ISSUER: ${{ steps.identity.outputs.ISSUER }}
+        run: |
+          bash tools/release/sign-image.sh --identity "$IDENTITY" --issuer "$ISSUER" --platforms linux/amd64,linux/arm64 \
+            --exact-identity "https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@$GITHUB_REF" \
+            --reject "https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@refs/heads/main" \
+            --reject "https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@$GITHUB_REF-rc" \
+            --reject "https://github.com/$GITHUB_REPOSITORY/.github/workflows/tests.yml@$GITHUB_REF" \
+            "ghcr.io/marquekey/server@${DIGEST}"
+      - name: render the installer pinned to the signed digest and the release manifest
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+          REPOSITORY: ${{ github.repository }}
+          VERSION: ${{ steps.version.outputs.value }}
+          PRIORITY: ${{ inputs.priority }}
+          NOTES: ${{ inputs.notes }}
+          UPDATES_URL: ${{ inputs.updates_url }}
+          PREVIOUS: ${{ steps.previous.outputs.path }}
+        run: |
+          previous=()
+          [ -z "$PREVIOUS" ] || previous=(--previous-manifest "$PREVIOUS")
+          bun tools/install/install.render.ts --version "$VERSION" --server-image "ghcr.io/marquekey/server@${DIGEST}" \
+            --repository "$REPOSITORY" --installer-url https://get.marquekey.com/install.sh \
+            --updates-url "$UPDATES_URL" --priority "$PRIORITY" --notes "$NOTES" "${previous[@]}" --out dist
+      - name: sign the installers and the manifest keyless and verify them with the identity of the tag
+        env:
+          REPOSITORY: ${{ github.repository }}
+          VERSION: ${{ steps.version.outputs.value }}
+          ISSUER: ${{ steps.identity.outputs.ISSUER }}
+        run: |
+          identity=$(bun tools/install/install.render.ts --print-identity --repository "$REPOSITORY" --tag "v$VERSION" |
+            sed -n 's/^IDENTITY=//p')
+          cosign sign-blob --yes --bundle dist/install.sh.bundle dist/install.sh
+          cosign verify-blob --bundle dist/install.sh.bundle --certificate-identity "$identity" \
+            --certificate-oidc-issuer "$ISSUER" dist/install.sh
+          signed=("dist/$VERSION/install.sh")
+          [ ! -f dist/release-manifest.json ] || signed+=(dist/release-manifest.json)
+          for file in "${signed[@]}"; do
+            cosign sign-blob --yes --new-bundle-format --bundle "$file.sigstore.json" "$file"
+            cosign verify-blob --bundle "$file.sigstore.json" --certificate-identity "$identity" \
+              --certificate-oidc-issuer "$ISSUER" "$file"
+          done
+      - name: attach the installers, the manifest and their signatures to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          cp "dist/$VERSION/install.sh.sigstore.json" dist/install.sh.sigstore.json
+          assets=(dist/install.sh dist/install.sh.bundle dist/install.sh.sigstore.json)
+          [ ! -f dist/release-manifest.json ] || assets+=(dist/release-manifest.json dist/release-manifest.json.sigstore.json)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${assets[@]}"
+          else
+            gh release create "$TAG" "${assets[@]}" --verify-tag --title "$TAG" --notes "Marquekey $TAG"
+          fi
+  root:
+    name: root app image on GHCR
+    needs: [server]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
+    env:
+      IDENTITY: ${{ needs.server.outputs.identity }}
+      ISSUER: ${{ needs.server.outputs.issuer }}
+    steps:
+      - name: checkout (v4.4.0)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { fetch-depth: 0, persist-credentials: false }
+      - name: the commit is on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then
+            echo "::error::$GITHUB_SHA is not on main: the release environment only serves main"
+            exit 1
+          fi
+      - name: version without the v
+        id: version
+        run: echo "value=${GITHUB_REF_NAME#v}" >>"$GITHUB_OUTPUT"
+      - name: install cosign (v4.1.2)
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - name: setup qemu (v3.6.0)
+        uses: docker/setup-qemu-action@29109295f81e9208d7d86ff1c6c12d2833863392
+      - name: setup buildx (v4.4.1)
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+      - name: login to GHCR (v4.7.0)
+        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: the root image of this version is not published yet
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: bash tools/release/check-unpublished.sh "ghcr.io/marquekey/root:$VERSION"
+      - name: build and push to GHCR with SBOM and provenance (v7.4.0)
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        with:
+          context: .
+          file: apps/root/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          sbom: true
+          provenance: mode=max
+          build-args: VERSION=${{ steps.version.outputs.value }}
+          tags: |
+            ghcr.io/marquekey/root:${{ steps.version.outputs.value }}
+      - name: sign the image by digest, keyless, accepted with the pinned identity and rejected with another
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          [[ $DIGEST =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "::error::The push reported no digest: '$DIGEST'"; exit 1; }
+          bash tools/release/sign-image.sh --identity "$IDENTITY" --issuer "$ISSUER" --platforms linux/amd64,linux/arm64 \
+            --exact-identity "https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@$GITHUB_REF" \
+            --reject "https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@refs/heads/main" \
+            --reject "https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@$GITHUB_REF-rc" \
+            --reject "https://github.com/$GITHUB_REPOSITORY/.github/workflows/tests.yml@$GITHUB_REF" \
+            "ghcr.io/marquekey/root@${DIGEST}"
+  relay:
+    name: relay binaries, checksums and signatures
+    needs: [server]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      IDENTITY: ${{ needs.server.outputs.identity }}
+      ISSUER: ${{ needs.server.outputs.issuer }}
+    steps:
+      - name: checkout (v4.4.0)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { fetch-depth: 0, persist-credentials: false }
+      - name: the commit is on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then
+            echo "::error::$GITHUB_SHA is not on main: the release environment only serves main"
+            exit 1
+          fi
+      - name: setup go (v7.0.0)
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with: { go-version-file: go.work, cache: false }
+      - name: install cosign (v4.1.2)
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - name: build the binaries and compute SHA-256
+        working-directory: apps/relay
+        env:
+          CGO_ENABLED: "0"
+          GOWORK: "off"
+        run: |
+          mkdir -p ../../dist/relay
+          for target in linux/amd64 linux/arm64; do
+            GOOS="${target%/*}" GOARCH="${target#*/}" go build -trimpath -ldflags="-s -w" \
+              -o "../../dist/relay/marquekey-relay_${target%/*}_${target#*/}" .
+          done
+          cd ../../dist/relay && sha256sum marquekey-relay_* >SHA256SUMS
+      - name: no relay asset of this release exists yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          existing=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' |
+            { grep -E '^(marquekey-relay_|SHA256SUMS)' || true; })
+          if [ -n "$existing" ]; then
+            echo "::error::The release $TAG already has relay assets (${existing//$'\n'/ }): signed assets are never replaced; delete an incomplete set by hand or cut a new version"
+            exit 1
+          fi
+      - name: sign the binaries and the checksums keyless, and verify them with the exact identity of the tag
+        working-directory: dist/relay
+        run: |
+          exact="https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@$GITHUB_REF"
+          [[ $exact =~ $IDENTITY ]] || { echo "::error::$exact does not match the identity the installer pins"; exit 1; }
+          bash ../../tools/release/sign-blob.sh --identity "$exact" --issuer "$ISSUER" marquekey-relay_* SHA256SUMS
+      - name: attach the binaries, the checksums and the signatures to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" dist/relay/marquekey-relay_*
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" dist/relay/SHA256SUMS dist/relay/SHA256SUMS.sigstore.json
+  site:
+    name: website image, deployed on the hosting panel
+    needs: [server]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      packages: write
+    env:
+      REGISTRY: ghcr.io/marquekey
+      SITE_ORIGIN: https://marquekey.com
+      INSTALLER_ORIGIN: https://get.marquekey.com
+      PANEL_URL: ${{ vars.PANEL_URL }}
+    steps:
+      - name: checkout (v4.4.0)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { fetch-depth: 0, persist-credentials: false }
+      - name: the commit is on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then
+            echo "::error::$GITHUB_SHA is not on main: the release environment only serves main"
+            exit 1
+          fi
+      - name: version without the v
+        id: version
+        run: echo "value=${GITHUB_REF_NAME#v}" >>"$GITHUB_OUTPUT"
+      - name: the site key of Turnstile is set
+        env:
+          TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+        run: |
+          if [ -z "$TURNSTILE_SITE_KEY" ]; then
+            echo "::warning::The repository variable TURNSTILE_SITE_KEY is empty: the sales dialog ships without Turnstile"
+          fi
+      - name: launch day of the site is set
+        id: launch
+        env:
+          LAUNCH_DATE: ${{ vars.MARQUEKEY_LAUNCH_DATE }}
+        run: |
+          if ! [[ "$LAUNCH_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "::error::The repository variable MARQUEKEY_LAUNCH_DATE must be the launch day as YYYY-MM-DD"
+            exit 1
+          fi
+          echo "date=$LAUNCH_DATE" >>"$GITHUB_OUTPUT"
+      - name: setup bun (v2.2.0)
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with: { bun-version-file: package.json }
+      - name: the release checks of the site pass with cloud open
+        env:
+          PUBLIC_CLOUD_OPEN: "1"
+          PUBLIC_LAUNCH_DATE: ${{ steps.launch.outputs.date }}
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+        run: |
+          bun install --frozen-lockfile --filter @marquekey/website
+          bun run --filter @marquekey/website build
+          bun run --filter @marquekey/website check:release
+      - name: setup qemu (v3.6.0)
+        uses: docker/setup-qemu-action@29109295f81e9208d7d86ff1c6c12d2833863392
+      - name: setup buildx (v4.4.1)
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+      - name: login to GHCR (v4.7.0)
+        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: build and push website (v7.4.0)
+        id: website
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        with:
+          context: .
+          file: apps/website/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          build-args: |
+            PUBLIC_TURNSTILE_SITE_KEY=${{ vars.TURNSTILE_SITE_KEY }}
+            PUBLIC_CLOUD_OPEN=1
+            PUBLIC_LAUNCH_DATE=${{ steps.launch.outputs.date }}
+          tags: ghcr.io/marquekey/website:${{ steps.version.outputs.value }}
+      - name: move website:live
+        env:
+          WEBSITE_DIGEST: ${{ steps.website.outputs.digest }}
+        run: |
+          [[ $WEBSITE_DIGEST =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "::error::The push reported no digest: '$WEBSITE_DIGEST'"; exit 1; }
+          docker buildx imagetools create -t "$REGISTRY/website:live" "$REGISTRY/website@$WEBSITE_DIGEST"
+      - name: deploy the website and check its CSP
+        env:
+          DEPLOY_HOOK_WEBSITE: ${{ secrets.DEPLOY_HOOK_WEBSITE }}
+        run: |
+          if [ -z "$PANEL_URL" ] || [ -z "$DEPLOY_HOOK_WEBSITE" ]; then
+            echo "::notice::website is live in the registry but not deployed; set the variable PANEL_URL and the secret DEPLOY_HOOK_WEBSITE"
+            exit 0
+          fi
+          [[ $PANEL_URL == https://* ]] || { echo "::error::The variable PANEL_URL must start with https://, got $PANEL_URL"; exit 1; }
+          status=$(curl -sS -o "$RUNNER_TEMP/hook.json" -w '%{http_code}' -X POST -H "Authorization: Bearer $DEPLOY_HOOK_WEBSITE" \
+            -H "Content-Type: application/json" -d '{}' "${PANEL_URL%/}/webhooks/v1/deploy" || true)
+          case "$status" in
+            2??) ;;
+            *)
+              echo "::error::The deploy hook of the website answered '$status': $(cat "$RUNNER_TEMP/hook.json" 2>/dev/null). Deploy it from the panel"
+              exit 1
+              ;;
+          esac
+          for _ in $(seq 1 18); do
+            if curl -sS -D - -o /dev/null "$SITE_ORIGIN/" | grep -qi '^content-security-policy:.*challenges\.cloudflare\.com'; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$SITE_ORIGIN does not answer with the CSP of the sales dialog after 3 minutes: check the website in the panel"
+          exit 1
+      - name: the installer host redirects to the installer of this release
+        env:
+          DEPLOY_HOOK_WEBSITE: ${{ secrets.DEPLOY_HOOK_WEBSITE }}
+        run: |
+          if [ -z "$PANEL_URL" ] || [ -z "$DEPLOY_HOOK_WEBSITE" ]; then
+            exit 0
+          fi
+          expected="https://github.com/$GITHUB_REPOSITORY/releases/latest/download/install.sh"
+          location=$(curl -sS -o /dev/null -w '%{redirect_url}' "$INSTALLER_ORIGIN/" || true)
+          if [ "$location" != "$expected" ]; then
+            echo "::error::$INSTALLER_ORIGIN/ redirects to '$location', not $expected: add the route of the installer host to the website app in the panel"
+            exit 1
+          fi

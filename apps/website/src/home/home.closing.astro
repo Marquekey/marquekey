@@ -1,0 +1,44 @@
+---
+import Marquee from "../layout/layout.marquee.astro";
+import { localeOf } from "../infra/i18n.ts";
+import { homeCopy } from "./home.copy.ts";
+
+const copy = homeCopy[localeOf(Astro.url)].closing;
+---
+<section id="get-started" class="relative overflow-hidden border-t border-line bg-surface py-24 lg:py-32">
+  <Marquee rows={copy.keys} class="absolute inset-x-0 top-8" />
+  <div class="mk-wrap relative">
+    <h2 class="mk-title max-w-[18ch] text-ink">{copy.title}</h2>
+    <div class="mt-14 grid gap-6 lg:grid-cols-2">
+      <div class="flex min-w-0 flex-col rounded-xl border border-line-strong bg-paper p-6 sm:p-8">
+        <h3 class="text-xl font-semibold tracking-[-0.015em] text-ink">{copy.selfHosted.title}</h3>
+        <p class="mt-2 leading-relaxed text-ink-muted">{copy.selfHosted.body}</p>
+        <div class="mt-auto pt-8">
+          <div class="flex items-center gap-2 rounded-lg bg-code-bg py-2 pl-4 pr-2 text-code-ink">
+            <code class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[0.875rem]"><span class="select-none text-code-muted">$ </span>{copy.selfHosted.command}</code>
+            <button
+              type="button"
+              data-copy={copy.selfHosted.command}
+              data-copied-label={copy.copied}
+              class="h-9 shrink-0 rounded-md px-3 text-sm text-code-muted transition-colors hover:bg-white/10 hover:text-code-ink"
+            >
+              {copy.copy}
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="flex min-w-0 flex-col rounded-xl border border-line-strong bg-paper p-6 sm:p-8">
+        <h3 class="text-xl font-semibold tracking-[-0.015em] text-ink">{copy.cloud.title}</h3>
+        <p class="mt-2 leading-relaxed text-ink-muted">{copy.cloud.body}</p>
+        <div class="mt-auto pt-8">
+          <a href={copy.cloud.href} class="inline-flex h-12 items-center rounded-md bg-accent px-5 font-medium text-on-accent transition duration-150 hover:brightness-110 active:scale-[0.98]">
+            {copy.cloud.action}
+          </a>
+        </div>
+      </div>
+    </div>
+    <p class="mt-8 text-[0.9375rem] text-ink-muted">
+      {copy.tryPrefix} <code class="rounded bg-surface-sunk px-1.5 py-0.5 font-mono text-[0.875rem] text-ink">{copy.tryCommand}</code>
+    </p>
+  </div>
+</section>

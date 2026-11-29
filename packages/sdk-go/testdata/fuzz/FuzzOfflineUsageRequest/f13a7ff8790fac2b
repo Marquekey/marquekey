@@ -1,0 +1,4 @@
+go test fuzz v1
+string("\xf3\x8f\xbc\xdd")
+int64(169)
+bool(true)

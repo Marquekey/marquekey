@@ -1,0 +1,5 @@
+import { definePrefixes } from "../entries.ts";
+
+export const ID_PREFIXES = definePrefixes("05", {
+  domainCertificate: "crt_",
+});

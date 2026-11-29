@@ -1,0 +1,112 @@
+[
+  {
+    "title": "Start here",
+    "pages": [
+      "quickstarts/overview",
+      "quickstarts/typescript",
+      "quickstarts/hono",
+      "quickstarts/express",
+      "quickstarts/nextjs",
+      "quickstarts/electron",
+      "quickstarts/typescript-cli",
+      "quickstarts/react",
+      "quickstarts/go",
+      "quickstarts/go-cli"
+    ]
+  },
+  {
+    "title": "Concepts",
+    "pages": [
+      "guides/test-and-live",
+      "guides/catalog-and-codegen",
+      "guides/offline-and-air-gapped",
+      "guides/grace-and-server-outages",
+      "guides/limits-and-activations",
+      "guides/restore-and-takeover",
+      "guides/webhooks-and-listen",
+      "guides/whitelabel-messages",
+      "guides/simple-mode-and-chain",
+      "guides/issuer-rotation-and-revocation",
+      "guides/kms-and-hsm",
+      "guides/floating-licenses",
+      "guides/air-gapped-relay",
+      "guides/resellers-own-server",
+      "guides/self-hosted"
+    ]
+  },
+  {
+    "title": "Selling",
+    "pages": [
+      "selling/sale-modes",
+      "selling/url-contract",
+      "selling/stripe",
+      "selling/domains-and-tls",
+      "selling/email-templates",
+      "selling/trials",
+      "selling/activation-links"
+    ]
+  },
+  {
+    "title": "Payment sources",
+    "pages": ["payments/sell-with-paddle-lemon-squeezy-polar"]
+  },
+  {
+    "title": "Downloads and updates",
+    "pages": ["downloads/gate-downloads", "downloads/auto-update", "downloads/registry-recipe"]
+  },
+  {
+    "title": "Usage-based billing",
+    "pages": ["usage-billing/overview", "usage-billing/report-usage"]
+  },
+  {
+    "title": "Self-hosting",
+    "pages": ["self-hosting/install", "self-hosting/ha"]
+  },
+  {
+    "title": "Security",
+    "pages": ["security/leaked-credential", "security/compromised-account"]
+  },
+  {
+    "title": "Legal",
+    "pages": ["legal/third-party-licenses"]
+  },
+  {
+    "title": "API",
+    "pages": ["api/introduction"]
+  },
+  {
+    "title": "Command line",
+    "pages": [
+      "cli/getting-started",
+      "cli/install-and-update",
+      "cli/completion",
+      "cli/environment-variables",
+      "cli/api-commands",
+      "cli/scripting-and-ci",
+      "cli/privacy",
+      "cli/reference"
+    ]
+  },
+  {
+    "title": "MCP",
+    "pages": [
+      "mcp/getting-started",
+      "mcp/connect-clients",
+      "mcp/confirmations",
+      "mcp/sales-and-payments",
+      "mcp/reference"
+    ]
+  },
+  {
+    "title": "SDK reference",
+    "pages": ["reference/sdk-typescript", "reference/sdk-go"]
+  },
+  {
+    "title": "Error codes",
+    "pages": ["errors/overview", "errors/api-errors", "errors/sdk-errors", "errors/cli-errors"]
+  },
+  {
+    "title": "Format",
+    "pages": ["format/overview", "format/spec", "format/vectors", "format/conformance", "sdks", "sdks/list-your-sdk"]
+  }
+]

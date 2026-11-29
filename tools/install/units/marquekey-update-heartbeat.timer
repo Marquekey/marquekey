@@ -1,0 +1,10 @@
+[Unit]
+Description=Tell the Marquekey server that its update unit is alive
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=1h
+Unit=marquekey-update-heartbeat.service
+
+[Install]
+WantedBy=timers.target

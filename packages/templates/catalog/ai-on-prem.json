@@ -1,0 +1,41 @@
+{
+  "id": "ai-on-prem",
+  "names": {
+    "en": "AI on-prem with usage limits",
+    "es": "IA on-prem con límites de uso",
+    "pt-BR": "IA on-prem com limites de uso"
+  },
+  "descriptions": {
+    "en": "A model server that runs in the customer infrastructure, limited by GPUs and daily requests, with allowed models and regions.",
+    "es": "Un servidor de modelos que corre en la infraestructura del cliente, limitado por GPUs y solicitudes diarias, con modelos y regiones permitidos.",
+    "pt-BR": "Um servidor de modelos que roda na infraestrutura do cliente, limitado por GPUs e solicitações diárias, com modelos e regiões permitidos."
+  },
+  "catalog": {
+    "v": 1,
+    "features": [
+      { "code": "inference", "labels": { "en": "Inference", "es": "Inferencia", "pt-BR": "Inferência" } },
+      { "code": "fine_tuning", "labels": { "en": "Fine-tuning", "es": "Ajuste fino", "pt-BR": "Ajuste fino" } }
+    ],
+    "limits": [
+      { "code": "gpus", "unit": "gpus", "labels": { "en": "GPUs", "es": "GPUs", "pt-BR": "GPUs" } },
+      {
+        "code": "requests_per_day",
+        "unit": "requests",
+        "labels": { "en": "Requests per day", "es": "Solicitudes por día", "pt-BR": "Solicitações por dia" }
+      }
+    ],
+    "metadataSchema": {
+      "type": "object",
+      "properties": {
+        "models": { "type": "array", "items": { "type": "string", "maxLength": 100 } },
+        "regions": { "type": "string", "enum": ["us", "eu", "latam", "apac"] }
+      }
+    }
+  },
+  "suggestedPlan": {
+    "code": "pro",
+    "names": { "en": "Pro", "es": "Pro", "pt-BR": "Pro" },
+    "features": ["inference", "fine_tuning"],
+    "limits": { "gpus": 4, "requests_per_day": 100000 }
+  }
+}

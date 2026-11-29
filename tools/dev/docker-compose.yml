@@ -1,0 +1,50 @@
+name: marquekey-dev
+services:
+  postgres:
+    image: postgres:18-alpine@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5
+    shm_size: 1gb
+    command: ["postgres", "-c", "max_connections=400", "-c", "max_locks_per_transaction=256"]
+    environment:
+      POSTGRES_USER: marquekey
+      POSTGRES_PASSWORD: marquekey
+      POSTGRES_DB: marquekey
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: [pgdata:/var/lib/postgresql, ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U marquekey"]
+      interval: 2s
+      retries: 30
+  postgres16:
+    image: postgres:16-alpine@sha256:81e77a4833487b8132fe4b00bedd39dc3f74b8641e387f19312a48f7de218c2e
+    shm_size: 1gb
+    profiles: [pg16]
+    environment:
+      POSTGRES_USER: marquekey
+      POSTGRES_PASSWORD: marquekey
+      POSTGRES_DB: marquekey
+    ports: ["127.0.0.1:55433:5432"]
+    volumes: [pg16data:/var/lib/postgresql/data, ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U marquekey"]
+      interval: 2s
+      retries: 30
+  mailpit:
+    image: axllent/mailpit:v1.31.4@sha256:b68349e3a014b90c5610bfb26b2ae36f3892d7b8cf25ee140c6c71c98d2fcf48
+    ports: ["127.0.0.1:18025:8025", "127.0.0.1:11025:1025"]
+  pebble:
+    profiles: [edge]
+    image: ghcr.io/letsencrypt/pebble:2.10.0@sha256:68cf1ec8a8db96f64244d5f559c448bc8e54f2934e0dd53a414eabffda7a6f22
+    command: ["-config", "test/config/pebble-config.json", "-dnsserver", "pebble-challtestsrv:8053"]
+    environment:
+      PEBBLE_VA_NOSLEEP: "1"
+      PEBBLE_VA_ALWAYS_VALID: "0"
+    depends_on: [pebble-challtestsrv]
+    ports: ["127.0.0.1:14000:14000"]
+  pebble-challtestsrv:
+    profiles: [edge]
+    image: ghcr.io/letsencrypt/pebble-challtestsrv:2.10.0@sha256:df85447c39114cd2b3da971e751682ad2db19a996034b47d5392cd4a0f43406a
+    command: ["-http01", "", "-https01", "", "-tlsalpn01", ""]
+    ports: ["127.0.0.1:18055:8055"]
+volumes:
+  pgdata:
+  pg16data:

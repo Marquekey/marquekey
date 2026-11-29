@@ -1,0 +1,28 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "lib": ["ES2024", "DOM"],
+    "customConditions": [],
+    "rootDir": "src",
+    "outDir": "dist",
+    "paths": {
+      "@marquekey/contracts/instance": ["../contracts/dist/instance/index.d.ts"],
+      "@marquekey/contracts/*": ["../contracts/dist/*.d.ts"],
+      "@marquekey/format/*": ["../format/dist/*.d.ts"]
+    },
+    "jsx": "react-jsx"
+  },
+  "files": [
+    "src/index.ts",
+    "src/index.dev-root.ts",
+    "src/messages/index.ts",
+    "src/testing/index.ts",
+    "src/hono/index.ts",
+    "src/express/index.ts",
+    "src/dev/index.ts",
+    "src/react/index.ts",
+    "src/ui/index.ts",
+    "src/ui/handler.ts"
+  ]
+}

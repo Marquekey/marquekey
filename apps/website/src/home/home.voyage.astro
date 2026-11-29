@@ -1,0 +1,50 @@
+---
+import { localeOf } from "../infra/i18n.ts";
+import { homeCopy } from "./home.copy.ts";
+
+const copy = homeCopy[localeOf(Astro.url)].how;
+const ports = [
+  { x: 167, label: copy.ports[0] },
+  { x: 500, label: copy.ports[1] },
+  { x: 833, label: copy.ports[2] },
+];
+const route = "M167 70 C260 30 400 70 500 70 C593 30 733 70 833 70";
+---
+<figure class="relative hidden md:block" aria-label={copy.voyageSummary}>
+  <svg viewBox="0 0 1000 140" class="block w-full overflow-visible" aria-hidden="true" data-voyage-chart>
+    <g stroke="var(--line)" stroke-width="1" fill="none">
+      <path d="M0 22H1000M0 118H1000" stroke-dasharray="2 6" />
+      <path d="M333 0V140M667 0V140" stroke-dasharray="2 6" />
+    </g>
+    <g transform="translate(955 32)" stroke="var(--line-strong)" fill="none" stroke-width="1">
+      <circle r="20" />
+      <circle r="13" stroke-dasharray="1.5 3" />
+      <path d="M0 -26V26M-26 0H26" />
+      <path d="M0 -20 4 0 0 20 -4 0Z" fill="var(--line-strong)" stroke="none" />
+      <text y="-30" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--ink-muted)" stroke="none">N</text>
+    </g>
+    <path id="mk-route" d={route} fill="none" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="1 7" stroke-linecap="round" />
+    <path d={route} fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" data-voyage-wake>
+      <animate attributeName="stroke-dashoffset" begin="indefinite" dur="7s" fill="freeze" values="1;1;0.5;0.5;0" keyTimes="0;0.08;0.46;0.58;1" calcMode="linear" />
+    </path>
+    {ports.map((port, index) => (
+      <g transform={`translate(${port.x} 70)`} class="mk-port" data-port-marker={String(index + 1)}>
+        <circle r="9" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5" />
+        <circle r="3.5" fill="var(--ink)" />
+        <text y="32" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--ink-muted)">{port.label}</text>
+      </g>
+    ))}
+    <g data-voyage-ship transform="translate(167 70)">
+      <g transform="translate(0 -9) scale(1.35)">
+        <path d="M-17 3H17L11 12H-11Z" fill="var(--ink)" />
+        <path d="M0 3V-25" stroke="var(--ink)" stroke-width="1.6" />
+        <path d="M2 -23V0H17Z" fill="var(--accent)" />
+        <path d="M-2 -18V0H-13Z" fill="var(--ink-muted)" />
+        <path d="M0 -25 7 -22.5 0 -20Z" fill="var(--accent)" />
+      </g>
+      <animateMotion begin="indefinite" dur="7s" fill="freeze" keyPoints="0;0;0.5;0.5;1" keyTimes="0;0.08;0.46;0.58;1" calcMode="linear" rotate="auto">
+        <mpath href="#mk-route" />
+      </animateMotion>
+    </g>
+  </svg>
+</figure>

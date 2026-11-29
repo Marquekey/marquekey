@@ -1,0 +1,50 @@
+---
+import interUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import "../infra/infra.styles.css";
+import ContactSales from "../contact-sales/contact-sales.dialog.astro";
+import { type LocaleCode, localeByCode } from "../infra/i18n.ts";
+import SeoHead from "../infra/seo.head.astro";
+import type { PageSeo } from "../infra/seo.ts";
+import { layoutCopy } from "./layout.copy.ts";
+import Footer from "./layout.footer.astro";
+import Header from "./layout.header.astro";
+
+type Props = { seo: Omit<PageSeo, "locale">; locale?: LocaleCode };
+
+const { seo, locale = "en" } = Astro.props;
+const copy = layoutCopy[locale];
+const page = { ...seo, locale };
+const htmlLang = localeByCode(locale).htmlLang;
+---
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f4f6f9" />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/favicon.v1.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <SeoHead {...page} />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
+    >
+      {copy.skipToContent}
+    </a>
+    <Header locale={locale} route={seo.route} available={seo.available} />
+    <main id="main" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer locale={locale} route={seo.route} available={seo.available} />
+    <ContactSales locale={locale} />
+    <script>
+      import "./layout.client.ts";
+    </script>
+  </body>
+</html>

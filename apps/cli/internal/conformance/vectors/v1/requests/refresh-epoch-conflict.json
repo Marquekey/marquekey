@@ -1,0 +1,21 @@
+{
+  "id": "requests/refresh-epoch-conflict",
+  "kind": "request",
+  "description": "Refresh without takeover whose epoch differs from the stored one",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InJlZnJlc2gtcmVxdWVzdCtqd3QiLCJraWQiOiJsa2JRRjhEV1M0OGFvemt4bmktamt2cTN6ZVgxUnBFclJOUjBRSVYxb3RnIn0.eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJXODgycTV4eHU2Yk1xVkxGVWxjajIyTnJlSHctVmNWbWtDNGR6dGhkRUZrIn0sImF1ZCI6InByb2RfdmVjdG9ycyIsIm5vbmNlIjoiY1pvTUhJeWx0bG5OdGhFTFRNajg0dyIsImlhdCI6MTc5MjMxMDQwMCwic3ViIjoibGljXzAxSkI3UjFOOEMiLCJlcG9jaCI6Mn0.SW8ambpcdHHa4Utq5gYQm1Lxm_4KnqxDdiyIV8FH8sHenAQ1xWBv92NxMe9ce-pl9EN6nhNkA7cPWLpJE5ipDg",
+    "typ": "refresh-request+jwt",
+    "channel": "network",
+    "product": "prod_vectors",
+    "mod": "live",
+    "now": 1792310460,
+    "activation": {
+      "epoch": 3,
+      "lastIat": 1792224000
+    }
+  },
+  "expected": {
+    "result": "error",
+    "code": "epoch_conflict"
+  }
+}

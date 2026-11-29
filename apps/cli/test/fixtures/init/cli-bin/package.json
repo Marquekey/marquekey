@@ -1,0 +1,10 @@
+{
+  "name": "cli-bin",
+  "type": "module",
+  "bin": {
+    "cli-bin": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc"
+  }
+}

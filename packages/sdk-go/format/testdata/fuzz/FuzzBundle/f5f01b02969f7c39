@@ -1,0 +1,3 @@
+go test fuzz v1
+string("mkb1~eyJ0X00iOiA0A000A00..~0")
+uint16(78)

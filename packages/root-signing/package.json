@@ -1,0 +1,19 @@
+{
+  "name": "@marquekey/root-signing",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "true",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test src"
+  },
+  "dependencies": {
+    "@marquekey/format": "workspace:*",
+    "@marquekey/platform": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

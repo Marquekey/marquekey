@@ -1,0 +1,56 @@
+---
+import Blog from "../blog/blog.page.astro";
+import BlogPost from "../blog/blog.post.astro";
+import Brand from "../brand/brand.page.astro";
+import Changelog from "../changelog/changelog.page.astro";
+import Cloud from "../cloud/cloud.page.astro";
+import Compare from "../compare/compare.page.astro";
+import CompareEntry from "../compare/compare.entry.astro";
+import Contact from "../contact/contact.page.astro";
+import Enterprise from "../enterprise/enterprise.page.astro";
+import Format from "../format/format.page.astro";
+import HowItWorks from "../how-it-works/how-it-works.page.astro";
+import { localePath } from "../infra/i18n.ts";
+import type { PageKey } from "../infra/routes.ts";
+import { dynamicRoutes } from "../infra/routes.ts";
+import Install from "../install/install.page.astro";
+import Legal from "../legal/legal.page.astro";
+import OpenSource from "../open-source/open-source.page.astro";
+import Pricing from "../pricing/pricing.page.astro";
+import Product from "../product/product.page.astro";
+import ProductArea from "../product/product.area.astro";
+import Security from "../security/security.page.astro";
+import UseCase from "../use-cases/use-cases.entry.astro";
+import UseCases from "../use-cases/use-cases.page.astro";
+
+export function getStaticPaths() {
+  return dynamicRoutes().flatMap((item) =>
+    item.locales.map((code) => ({
+      params: { path: localePath(code, item.route).slice(1) },
+      props: { page: item.page, slug: item.slug ?? "" },
+    })),
+  );
+}
+
+const { page, slug } = Astro.props as { page: PageKey; slug: string };
+---
+{page === "pricing" && <Pricing />}
+{page === "format" && <Format />}
+{page === "compare" && <Compare />}
+{page === "compare-entry" && <CompareEntry slug={slug} />}
+{page === "security" && <Security />}
+{page === "legal" && <Legal slug={slug as "terms" | "privacy" | "cookies"} />}
+{page === "blog" && <Blog />}
+{page === "blog-post" && <BlogPost slug={slug} />}
+{page === "changelog" && <Changelog />}
+{page === "how-it-works" && <HowItWorks />}
+{page === "install" && <Install />}
+{page === "product" && <Product />}
+{page === "product-area" && <ProductArea area={slug as never} />}
+{page === "use-cases" && <UseCases />}
+{page === "use-case" && <UseCase slug={slug as never} />}
+{page === "enterprise" && <Enterprise />}
+{page === "cloud" && <Cloud />}
+{page === "open-source" && <OpenSource />}
+{page === "contact" && <Contact />}
+{page === "brand" && <Brand />}

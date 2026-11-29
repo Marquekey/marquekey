@@ -1,0 +1,10 @@
+id: python-marquekey
+name: marquekey (Python)
+language: python
+repository: https://github.com/marquekey/marquekey
+license: Apache-2.0
+maintainers: [marquekey]
+version: 0.1.0
+scope: verify
+artifacts: true
+official: true

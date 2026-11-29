@@ -1,0 +1,4 @@
+go test fuzz v1
+string("z107")
+int64(49)
+bool(false)

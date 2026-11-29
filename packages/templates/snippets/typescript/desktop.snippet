@@ -1,0 +1,9 @@
+import { Marquekey } from "@marquekey/sdk";
+import { app, ipcMain } from "electron";
+
+const license = await Marquekey.load({
+  product: {{product}}, publicKey: {{publicKey}}, server: {{server}},
+  storage: Marquekey.fileStorage(app.getPath("userData")),
+});
+await license.activate({{licenseKey}});
+ipcMain.handle("license:has", (_event, feature: string) => license.has(feature));

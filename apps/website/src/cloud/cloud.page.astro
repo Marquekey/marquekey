@@ -1,0 +1,40 @@
+---
+import { localeOf, localePath } from "../infra/i18n.ts";
+import { siteConfig } from "../infra/site.config.ts";
+import Layout from "../layout/layout.base.astro";
+import PageHead from "../layout/layout.page-head.astro";
+import { cloudCopy } from "./cloud.copy.ts";
+import { cloudOpen } from "./cloud.state.ts";
+
+const locale = localeOf(Astro.url);
+const copy = cloudCopy[locale];
+const primary =
+  "inline-flex h-12 items-center rounded-md bg-accent px-5 font-medium text-on-accent transition duration-150 hover:brightness-110";
+const secondary =
+  "inline-flex h-12 items-center rounded-md border border-control bg-surface px-5 font-medium text-ink transition-colors duration-150 hover:bg-paper";
+---
+<Layout locale={locale} seo={{ ...copy.seo, route: siteConfig.cloudRoute, noindex: !cloudOpen }}>
+  {cloudOpen ? (
+    <>
+      <PageHead title={copy.title} lead={copy.body}>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={siteConfig.cloudSignupUrl} class={primary}>{copy.signup}</a>
+          <a href={siteConfig.cloudLoginUrl} class={secondary}>{copy.login}</a>
+          <a href={`${localePath(locale, "pricing")}#cloud`} class="inline-flex h-12 items-center px-3 font-medium text-accent-ink underline underline-offset-4">{copy.pricing}</a>
+        </div>
+      </PageHead>
+      <section class="mk-wrap pb-24">
+        <ul class="grid max-w-3xl gap-3 text-ink-muted">
+          {copy.points.map((point) => <li class="flex gap-2.5"><span class="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent"></span>{point}</li>)}
+        </ul>
+      </section>
+    </>
+  ) : (
+    <PageHead title={copy.closed.title} lead={copy.closed.body}>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={localePath(locale, "install")} class={primary}>{copy.closed.selfHost}</a>
+        <a href={`${localePath(locale, "pricing")}#cloud`} class={secondary}>{copy.closed.pricing}</a>
+      </div>
+    </PageHead>
+  )}
+</Layout>

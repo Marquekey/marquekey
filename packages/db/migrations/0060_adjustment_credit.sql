@@ -1,0 +1,2 @@
+ALTER TABLE "usage_invoice_items" DROP CONSTRAINT "usage_invoice_items_kind_known";--> statement-breakpoint
+ALTER TABLE "usage_invoice_items" ADD CONSTRAINT "usage_invoice_items_kind_known" CHECK ("usage_invoice_items"."kind" in ('renewal_draft', 'separate_invoice', 'final', 'prepaid_adjustment', 'adjustment_credit'));

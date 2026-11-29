@@ -1,0 +1,1 @@
+ALTER TABLE "notification_events" ADD COLUMN "fanout_attempts" integer DEFAULT 0 NOT NULL;

@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("{\"changed\":false,\"reason\":\"payment\",\"renewAfter\":\"2026-10-17T00:00:00Z\",\"serverStatus\":\"su\x95pended\",\"serverTime\":\"2026-10-16T00:00:00Z\"}")

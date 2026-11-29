@@ -1,0 +1,1 @@
+ALTER TABLE "stripe_connections" ADD COLUMN "billing_portal_configuration_id" text;

@@ -1,0 +1,4 @@
+go test fuzz v1
+string("a0000000C00002000B")
+int64(9007199254741065)
+bool(true)

@@ -1,0 +1,4 @@
+go test fuzz v1
+string("䏼䏼")
+int64(50)
+bool(false)

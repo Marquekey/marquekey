@@ -1,0 +1,17 @@
+{
+  "id": "requests/trial-request-return-url-query",
+  "kind": "request",
+  "description": "Trial request with a returnUrl that carries a query",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InRyaWFsLXJlcXVlc3Qrand0Iiwia2lkIjoibGtiUUY4RFdTNDhhb3preG5pLWprdnEzemVYMVJwRXJSTlIwUUlWMW90ZyJ9.eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJXODgycTV4eHU2Yk1xVkxGVWxjajIyTnJlSHctVmNWbWtDNGR6dGhkRUZrIn0sImF1ZCI6InByb2RfdmVjdG9ycyIsImVwb2NoIjowLCJub25jZSI6InF2NlhEQ1BpbUg1SU9FLU9RQTJmSEEiLCJpYXQiOjE3OTIzMTA0MDAsInJldHVyblVybCI6Imh0dHBzOi8vYXBwLmV4YW1wbGUuY29tL3RyaWFsP25leHQ9MSJ9.f_FZE6Ia_L1nJGLH1bxTpc8FU9cefKpv7kK5LeTItubBV3iu0J9FQSowNx_PcVV86Cg95cI5A5s5sPii8OjZDA",
+    "typ": "trial-request+jwt",
+    "channel": "network",
+    "product": "prod_vectors",
+    "mod": "live",
+    "now": 1792310460
+  },
+  "expected": {
+    "result": "error",
+    "code": "malformed"
+  }
+}

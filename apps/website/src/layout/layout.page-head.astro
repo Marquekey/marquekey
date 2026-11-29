@@ -1,0 +1,11 @@
+---
+type Props = { title: string; lead?: string | undefined; eyebrow?: string | undefined };
+
+const { title, lead, eyebrow } = Astro.props;
+---
+<section class="mk-wrap pb-12 pt-20 lg:pb-16 lg:pt-28">
+  {eyebrow && <p class="mb-5 text-sm font-medium text-accent-ink">{eyebrow}</p>}
+  <h1 class="mk-display max-w-[20ch] text-ink">{title}</h1>
+  {lead && <p class="mk-lead mt-6 max-w-2xl text-ink-muted">{lead}</p>}
+  <slot />
+</section>

@@ -1,0 +1,530 @@
+{
+  "version": "brand-v1",
+  "vectors": [
+    {
+      "id": "asset-altered",
+      "file": "asset-altered.json",
+      "expected": {
+        "verifier": {
+          "result": "valid",
+          "warnings": []
+        },
+        "sdk": {
+          "result": "error",
+          "code": "artifact_integrity_failed"
+        }
+      }
+    },
+    {
+      "id": "asset-duplicate-path",
+      "file": "asset-duplicate-path.json",
+      "expected": {
+        "verifier": {
+          "result": "error",
+          "code": "malformed"
+        },
+        "sdk": {
+          "result": "error",
+          "code": "invalid_document",
+          "cause": "malformed"
+        }
+      }
+    },
+    {
+      "id": "asset-missing",
+      "file": "asset-missing.json",
+      "expected": {
+        "verifier": {
+          "result": "valid",
+          "warnings": []
+        },
+        "sdk": {
+          "result": "error",
+          "code": "artifact_integrity_failed"
+        }
+      }
+    },
+    {
+      "id": "asset-path-parent",
+      "file": "asset-path-parent.json",
+      "expected": {
+        "verifier": {
+          "result": "error",
+          "code": "malformed"
+        },
+        "sdk": {
+          "result": "error",
+          "code": "invalid_document",
+          "cause": "malformed"
+        }
+      }
+    },
+    {
+      "id": "asset-sha256-uppercase",
+      "file": "asset-sha256-uppercase.json",
+      "expected": {
+        "verifier": {
+          "result": "error",
+          "code": "malformed"
+        },
+        "sdk": {
+          "result": "error",
+          "code": "invalid_document",
+          "cause": "malformed"
+        }
+      }
+    },
+    {
+      "id": "asset-unsigned",
+      "file": "asset-unsigned.json",
+      "expected": {
+        "verifier": {
+          "result": "valid",
+          "warnings": []
+        },
+        "sdk": {
+          "result": "error",
+          "code": "artifact_integrity_failed"
+        }
+      }
+    },
+    {
+      "id": "brand-not-object",
+      "file": "brand-not-object.json",
+      "expected": {
+        "verifier": {
+          "result": "error",
+          "code": "malformed"
+        },
+        "sdk": {
+          "result": "error",
+          "code": "invalid_document",
+          "cause": "malformed"
+        }
+      }
+    },
+    {
+      "id": "exp-after-certificate",
+      "file": "exp-after-certificate.json",
+      "expected": {
+        "verifier": {
+          "result": "error",
+          "code": "issuer_ceiling_exceeded"
+        },
+        "sdk": {
+          "result": "error",
+          "code": "invalid_document",
+          "cause": "issuer_ceiling_exceeded"
+        }
+      }
+    },
+    {
+      "id": "expired",
+      "file": "expired.json",
+      "expected": {
+        "verifier": {
+          "result": "expired",
+          "reason": "document_expired",
+          "warnings": []
+        },
+        "sdk": {
+          "result": "error",
+          "code": "license_expired"
+        }
+      }
+    },
+    {
+      "id": "forged-root",
+      "file": "forged-root.json",
+      "expected": {
+        "verifier": {
+          "result": "error",
+          "code": "bad_signature"
+        },
+        "sdk": {
+          "result": "error",
+          "code": "invalid_document",
+          "cause": "bad_signature"
+        }
+      }
+    },
+    {
+      "id": "issuer-expired",
+      "file": "issuer-expired.json",
+      "expected": {
+        "verifier": {
+          "result": "expired",
+          "reason": "issuer_expired",
+          "warnings": []
+        },
+        "sdk": {
+          "result": "error",
+          "code": "license_expired"
+        }
+      }
+    },
+    {
+      "id": "issuer-without-brand-sign",
+      "file": "issuer-without-brand-sign.json",
+      "expected": {
+        "verifier": {
+          "result": "error",
+          "code": "issuer_capability_missing"
+        },
+        "sdk": {
+          "result": "error",
+          "code": "invalid_document",
+          "cause": "issuer_capability_missing"
+        }
+      }
+    },
+    {
+      "id": "leaf-altered",
+      "file": "leaf-altered.json",
+      "expected": {
+        "verifier": {
+          "result": "error",
+          "code": "bad_signature"
+        },
+        "sdk": {
+          "result": "error",
+          "code": "invalid_document",
+          "cause": "bad_signature"
+        }
+      }
+    },
+    {
+      "id": "leaf-other-typ",
+      "file": "leaf-other-typ.json",
+      "expected": {
+        "verifier": {
+          "result": "error",
+          "code": "typ_mismatch"
+        },
+        "sdk": {
+          "result": "error",
+          "code": "invalid_document",
+          "cause": "typ_mismatch"
+        }
+      }
+    },
+    {
+      "id": "mode-mismatch",
+      "file": "mode-mismatch.json",
+      "expected": {
+        "verifier": {
+          "result": "error",
+          "code": "mode_mismatch"
+        },
+        "sdk": {
+          "result": "error",
+          "code": "mode_mismatch"
+        }
+      }
+    },
+    {
+      "id": "not-yet-valid",
+      "file": "not-yet-valid.json",
+      "expected": {
+        "verifier": {
+          "result": "error",
+          "code": "not_yet_valid"
+        },
+        "sdk": {
+          "result": "error",
+          "code": "not_yet_valid"
+        }
+      }
+    },
+    {
+      "id": "other-root",
+      "file": "other-root.json",
+      "expected": {
+        "verifier": {
+          "result": "error",
+          "code": "unknown_root"
+        },
+        "sdk": {
+          "result": "error",
+          "code": "invalid_document",
+          "cause": "unknown_root"
+        }
+      }
+    },
+    {
+      "id": "revocation-older-loses",
+      "file": "revocation-older-loses.json",
+      "expected": {
+        "verifier": {
+          "result": "valid",
+          "warnings": []
+        },
+        "sdk": {
+          "result": "valid",
+          "sub": "dbr_01JC4C1H7M3N8P4R6S0T2V5W9X",
+          "ver": 3,
+          "brand": {
+            "name": "Reseller One",
+            "ratio": 1.5,
+            "theme": {
+              "primary": "#1d4ed8"
+            }
+          },
+          "assets": 2
+        }
+      }
+    },
+    {
+      "id": "revocation-second-trusted-root",
+      "file": "revocation-second-trusted-root.json",
+      "expected": {
+        "verifier": {
+          "result": "expired",
+          "reason": "issuer_revoked",
+          "warnings": []
+        },
+        "sdk": {
+          "result": "error",
+          "code": "revoked_issuer"
+        }
+      }
+    },
+    {
+      "id": "revocation-tampered",
+      "file": "revocation-tampered.json",
+      "expected": {
+        "verifier": {
+          "result": "valid",
+          "warnings": [
+            "revocation_ignored"
+          ]
+        },
+        "sdk": {
+          "result": "valid",
+          "sub": "dbr_01JC4C1H7M3N8P4R6S0T2V5W9X",
+          "ver": 3,
+          "brand": {
+            "name": "Reseller One",
+            "ratio": 1.5,
+            "theme": {
+              "primary": "#1d4ed8"
+            }
+          },
+          "assets": 2
+        }
+      }
+    },
+    {
+      "id": "revocation-untrusted-root",
+      "file": "revocation-untrusted-root.json",
+      "expected": {
+        "verifier": {
+          "result": "valid",
+          "warnings": []
+        },
+        "sdk": {
+          "result": "valid",
+          "sub": "dbr_01JC4C1H7M3N8P4R6S0T2V5W9X",
+          "ver": 3,
+          "brand": {
+            "name": "Reseller One",
+            "ratio": 1.5,
+            "theme": {
+              "primary": "#1d4ed8"
+            }
+          },
+          "assets": 2
+        }
+      }
+    },
+    {
+      "id": "revoked-in-bundle",
+      "file": "revoked-in-bundle.json",
+      "expected": {
+        "verifier": {
+          "result": "expired",
+          "reason": "issuer_revoked",
+          "warnings": []
+        },
+        "sdk": {
+          "result": "error",
+          "code": "revoked_issuer"
+        }
+      }
+    },
+    {
+      "id": "revoked-static",
+      "file": "revoked-static.json",
+      "expected": {
+        "verifier": {
+          "result": "expired",
+          "reason": "issuer_revoked",
+          "warnings": []
+        },
+        "sdk": {
+          "result": "error",
+          "code": "revoked_issuer"
+        }
+      }
+    },
+    {
+      "id": "revoked-stored",
+      "file": "revoked-stored.json",
+      "expected": {
+        "verifier": {
+          "result": "expired",
+          "reason": "issuer_revoked",
+          "warnings": []
+        },
+        "sdk": {
+          "result": "error",
+          "code": "revoked_issuer"
+        }
+      }
+    },
+    {
+      "id": "valid",
+      "file": "valid.json",
+      "expected": {
+        "verifier": {
+          "result": "valid",
+          "warnings": []
+        },
+        "sdk": {
+          "result": "valid",
+          "sub": "dbr_01JC4C1H7M3N8P4R6S0T2V5W9X",
+          "ver": 3,
+          "brand": {
+            "name": "Reseller One",
+            "ratio": 1.5,
+            "theme": {
+              "primary": "#1d4ed8"
+            }
+          },
+          "assets": 2
+        }
+      }
+    },
+    {
+      "id": "valid-last-second",
+      "file": "valid-last-second.json",
+      "expected": {
+        "verifier": {
+          "result": "valid",
+          "warnings": []
+        },
+        "sdk": {
+          "result": "valid",
+          "sub": "dbr_01JC4C1H7M3N8P4R6S0T2V5W9X",
+          "ver": 3,
+          "brand": {
+            "name": "Reseller One",
+            "ratio": 1.5,
+            "theme": {
+              "primary": "#1d4ed8"
+            }
+          },
+          "assets": 2
+        }
+      }
+    },
+    {
+      "id": "valid-no-assets",
+      "file": "valid-no-assets.json",
+      "expected": {
+        "verifier": {
+          "result": "valid",
+          "warnings": []
+        },
+        "sdk": {
+          "result": "valid",
+          "sub": "dbr_01JC4C1H7M3N8P4R6S0T2V5W9X",
+          "ver": 3,
+          "brand": {
+            "name": "Reseller One",
+            "ratio": 1.5,
+            "theme": {
+              "primary": "#1d4ed8"
+            }
+          },
+          "assets": 0
+        }
+      }
+    },
+    {
+      "id": "valid-second-root",
+      "file": "valid-second-root.json",
+      "expected": {
+        "verifier": {
+          "result": "valid",
+          "warnings": []
+        },
+        "sdk": {
+          "result": "valid",
+          "sub": "dbr_01JC4C1H7M3N8P4R6S0T2V5W9X",
+          "ver": 3,
+          "brand": {
+            "name": "Reseller One",
+            "ratio": 1.5,
+            "theme": {
+              "primary": "#1d4ed8"
+            }
+          },
+          "assets": 2
+        }
+      }
+    },
+    {
+      "id": "valid-test-mode",
+      "file": "valid-test-mode.json",
+      "expected": {
+        "verifier": {
+          "result": "valid",
+          "warnings": []
+        },
+        "sdk": {
+          "result": "valid",
+          "sub": "dbr_01JC4C1H7M3N8P4R6S0T2V5W9X",
+          "ver": 3,
+          "brand": {
+            "name": "Reseller One",
+            "ratio": 1.5,
+            "theme": {
+              "primary": "#1d4ed8"
+            }
+          },
+          "assets": 2
+        }
+      }
+    },
+    {
+      "id": "ver-zero",
+      "file": "ver-zero.json",
+      "expected": {
+        "verifier": {
+          "result": "error",
+          "code": "malformed"
+        },
+        "sdk": {
+          "result": "error",
+          "code": "invalid_document",
+          "cause": "malformed"
+        }
+      }
+    },
+    {
+      "id": "wrong-audience",
+      "file": "wrong-audience.json",
+      "expected": {
+        "verifier": {
+          "result": "error",
+          "code": "wrong_audience"
+        },
+        "sdk": {
+          "result": "error",
+          "code": "unknown_product"
+        }
+      }
+    }
+  ]
+}

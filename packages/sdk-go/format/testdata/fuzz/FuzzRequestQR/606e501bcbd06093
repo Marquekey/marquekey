@@ -1,0 +1,2 @@
+go test fuzz v1
+string("MKQ1:000000\xac\x86\xea0\xe3")

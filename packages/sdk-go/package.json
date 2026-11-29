@@ -1,0 +1,9 @@
+{
+  "name": "@marquekey/sdk-go",
+  "version": "0.1.0",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": true,
+  "scripts": {
+    "lint": "test -z \"$(gofmt -l .)\" || { gofmt -l .; exit 1; }"
+  }
+}

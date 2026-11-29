@@ -1,0 +1,140 @@
+{
+  "asOf": "2026-11-02",
+  "currency": "usd",
+  "note": "List prices per unit of infrastructure, loaded by hand from the public pages of the providers on the asOf date. They are not invoices: the operator reviews them and replaces them with the ones in its contracts. Every amount is in US cents.",
+  "daysPerMonth": 30,
+  "workload": {
+    "refreshesPerActiveLicensePerDay": {
+      "value": 1,
+      "unit": "refreshes",
+      "source": "spec 05, 5.14: daily refresh"
+    },
+    "heartbeatsPerActiveLicensePerDay": {
+      "value": 1,
+      "unit": "heartbeats",
+      "source": "spec 05, 5.14: heartbeat every 24 hours"
+    },
+    "newActivationsRatePerDay": {
+      "value": 0.05,
+      "unit": "fraction of active licenses",
+      "source": "spec 05, 5.14: 5% new activations per day"
+    }
+  },
+  "sizing": {
+    "targetCpuUtilization": {
+      "value": 0.4,
+      "unit": "fraction",
+      "source": "capacity assumption: 60% headroom for peaks and deploys"
+    },
+    "replicas": {
+      "value": 2,
+      "unit": "copies",
+      "source": "spec 05, 5.12: api and worker in high availability with two copies"
+    },
+    "postgresCpuToApiCpuRatio": {
+      "value": 1,
+      "unit": "ratio",
+      "source": "assumption: the CPU of Postgres is not measured by the simulator (shared database); it is taken equal to the api CPU until it is measured in staging"
+    },
+    "memoryGbPerVcpu": {
+      "value": 4,
+      "unit": "GB",
+      "source": "memory per vCPU of the instance classes used as reference"
+    },
+    "walRetentionDays": {
+      "value": 7,
+      "unit": "days",
+      "source": "spec 05, 5.12: PITR with 7 days of archived WAL"
+    },
+    "dataRetentionDays": {
+      "value": 365,
+      "unit": "days",
+      "source": "events.retentionDays of the paid plans in 4.5 (365 in Starter and Growth, 730 in Scale); the lower one is the base"
+    }
+  },
+  "prices": {
+    "computeCentsPerVcpuMonth": {
+      "value": 700,
+      "unit": "cents per vCPU-month",
+      "source": "Hetzner Cloud CCX13, 2 dedicated vCPU and 8 GB, about 12.49 EUR per month (https://www.hetzner.com/cloud), rounded to USD per vCPU"
+    },
+    "postgresStorageCentsPerGbMonth": {
+      "value": 13,
+      "unit": "cents per GB-month",
+      "source": "Amazon RDS for PostgreSQL, gp3 storage, region eu-central-1, 0.133 USD per GB-month (https://aws.amazon.com/rds/postgresql/pricing/)"
+    },
+    "postgresIoCentsPerMillion": {
+      "value": 20,
+      "unit": "cents per million I/O",
+      "source": "Amazon Aurora PostgreSQL, 0.20 USD per million I/O requests (https://aws.amazon.com/rds/aurora/pricing/); an upper bound for a gp3 volume that includes IOPS"
+    },
+    "backupStorageCentsPerGbMonth": {
+      "value": 2.3,
+      "unit": "cents per GB-month",
+      "source": "Amazon S3 Standard, 0.023 USD per GB-month (https://aws.amazon.com/s3/pricing/)"
+    },
+    "egressCentsPerGb": {
+      "value": 9,
+      "unit": "cents per GB",
+      "source": "Amazon EC2, data transfer out to the Internet, 0.09 USD per GB (https://aws.amazon.com/ec2/pricing/on-demand/)"
+    },
+    "emailCentsPerThousand": {
+      "value": 10,
+      "unit": "cents per 1000 emails",
+      "source": "Amazon SES, 0.10 USD per 1,000 emails (https://aws.amazon.com/ses/pricing/)"
+    },
+    "tlsCentsPerCertificateMonth": {
+      "value": 0,
+      "unit": "cents per certificate-month",
+      "source": "Let's Encrypt issues at no cost (https://letsencrypt.org/)"
+    }
+  },
+  "unmeasured": {
+    "emailsPerActiveLicensePerMonth": {
+      "value": 0.05,
+      "unit": "emails",
+      "source": "assumption: the simulator sends no emails; one expiry or usage notice for every 20 active licenses per month"
+    },
+    "customDomainsPerPlan": {
+      "dev": {
+        "value": 0,
+        "unit": "domains",
+        "source": "spec 05, 4.5"
+      },
+      "starter": {
+        "value": 2,
+        "unit": "domains",
+        "source": "spec 05, 4.5"
+      },
+      "growth": {
+        "value": 10,
+        "unit": "domains",
+        "source": "spec 05, 4.5"
+      },
+      "scale": {
+        "value": 50,
+        "unit": "domains",
+        "source": "spec 05, 4.5"
+      }
+    }
+  },
+  "stripe": {
+    "percentFee": {
+      "value": 0.029,
+      "unit": "fraction of the charge",
+      "source": "Stripe, United States cards, 2.9% (https://stripe.com/pricing)"
+    },
+    "fixedCents": {
+      "value": 30,
+      "unit": "cents per charge",
+      "source": "Stripe, United States cards, 30 cents (https://stripe.com/pricing)"
+    }
+  },
+  "marginRule": {
+    "minMultiple": {
+      "value": 5,
+      "unit": "times",
+      "source": "spec 05, 5.14: the price is at least 5 times the measured cost of the cap of active licenses"
+    }
+  }
+}

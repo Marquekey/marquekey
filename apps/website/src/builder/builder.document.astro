@@ -1,0 +1,14 @@
+---
+type Props = { slot?: string; class?: string };
+
+const { slot, class: className } = Astro.props;
+---
+<div class:list={["mk-doc", className]} data-doc-slot={slot} aria-hidden="true">
+  <span class="mk-doc-head"></span>
+  <span class="mk-doc-typ">license+jwt</span>
+  <span class="mk-doc-bar w-[82%]"></span>
+  <span class="mk-doc-bar w-[64%]"></span>
+  <span class="mk-doc-bar w-[74%]"></span>
+  <span class="mk-doc-bar w-[48%]"></span>
+  <span class="mk-doc-seal"></span>
+</div>

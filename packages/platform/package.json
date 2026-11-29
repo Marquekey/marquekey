@@ -1,0 +1,19 @@
+{
+  "name": "@marquekey/platform",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "lint": "true",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test src"
+  },
+  "dependencies": {
+    "@marquekey/contracts": "workspace:*",
+    "@marquekey/i18n": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

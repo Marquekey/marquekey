@@ -1,0 +1,2 @@
+ALTER TABLE "brand_domains" ADD COLUMN "grace_until" timestamp with time zone;--> statement-breakpoint
+ALTER TABLE "brand_domains" ADD CONSTRAINT "brand_domains_grace" CHECK (("brand_domains"."status" = 'failing') = ("brand_domains"."grace_until" is not null));

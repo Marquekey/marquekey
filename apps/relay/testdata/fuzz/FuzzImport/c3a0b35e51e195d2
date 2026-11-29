@@ -1,0 +1,2 @@
+go test fuzz v1
+string("{\"requ<<<<<<<<<\"{H}\",\"ok\":true,\"bundle\":\"{B}\",\"code\":\"\",\"activationId\":\"act_01JB7Q2M4X8Z3D5F6G7H8J9K0M\"}\n")

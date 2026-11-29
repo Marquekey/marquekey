@@ -1,0 +1,457 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-30 06:36-0400\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#. placeholder {0}: Math.round(value)
+#: ../ui/src/format.ts
+msgid "{0, plural, one {# byte} other {# bytes}}"
+msgstr "{0, plural, one {# byte} other {# bytes}}"
+
+#. placeholder {0}: candidate.name
+#: ../ui/src/dropzone.tsx
+msgid "{0} is not an accepted file. Accepted: {extensions}"
+msgstr "{0} is not an accepted file. Accepted: {extensions}"
+
+#. placeholder {0}: dayOf(day)
+#. placeholder {1}: formatNumber(value)
+#: ../ui/src/usage-bars.tsx
+msgid "{0}: {1}, over what is covered"
+msgstr "{0}: {1}, over what is covered"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "{feature} is an Enterprise feature"
+msgstr "{feature} is an Enterprise feature"
+
+#: ../../apps/docs/src/docs/docs.page.tsx
+msgid "{title} | Marquekey"
+msgstr "{title} | Marquekey"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "© Marquekey"
+msgstr "© Marquekey"
+
+#: ../ui/src/license-badges.tsx
+msgid "Active"
+msgstr "Active"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Add a license to use it on this instance."
+msgstr "Add a license to use it on this instance."
+
+#: ../../apps/docs/src/docs/docs.sections.ts
+msgid "API"
+msgstr "API"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Ask the owner of this instance to add it."
+msgstr "Ask the owner of this instance to add it."
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Back to the documentation"
+msgstr "Back to the documentation"
+
+#: ../../apps/docs/src/docs/docs.page.tsx
+msgid "Breadcrumb"
+msgstr "Breadcrumb"
+
+#: ../ui/src/confirm-dialog.tsx
+#: ../ui/src/dialog.tsx
+msgid "Cancel"
+msgstr "Cancel"
+
+#: ../ui/src/select.tsx
+msgid "Choose an option"
+msgstr "Choose an option"
+
+#: ../../apps/docs/src/docs/docs.sections.ts
+msgid "CLI"
+msgstr "CLI"
+
+#: ../ui/src/dialog.tsx
+#: ../ui/src/sheet.tsx
+msgid "Close"
+msgstr "Close"
+
+#: ../ui/src/activation-link.tsx
+msgid "Code:"
+msgstr "Code:"
+
+#: ../ui/src/color-scheme.tsx
+msgid "Color mode"
+msgstr "Color mode"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Contact sales"
+msgstr "Contact sales"
+
+#: ../ui/src/copy-button.tsx
+msgid "Copied"
+msgstr "Copied"
+
+#: ../ui/src/copy-button.tsx
+msgid "Copy"
+msgstr "Copy"
+
+#: ../ui/src/activation-link.tsx
+msgid "Copy code"
+msgstr "Copy code"
+
+#: ../ui/src/activation-link.tsx
+msgid "Copy link"
+msgstr "Copy link"
+
+#: ../ui/src/form.tsx
+msgid "Could not reach the server. Check your connection and try again."
+msgstr "Could not reach the server. Check your connection and try again."
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Ctrl K"
+msgstr "Ctrl K"
+
+#: ../ui/src/color-scheme.tsx
+msgid "Dark"
+msgstr "Dark"
+
+#. placeholder {0}: formatNumber(included)
+#: ../ui/src/usage-bars.tsx
+msgid "Dashed line: {0} included"
+msgstr "Dashed line: {0} included"
+
+#. placeholder {0}: formatNumber(covered)
+#: ../ui/src/usage-bars.tsx
+msgid "Dashed line: {0} included and prepaid"
+msgstr "Dashed line: {0} included and prepaid"
+
+#: ../ui/src/usage-bars.tsx
+msgid "Day"
+msgstr "Day"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Docs"
+msgstr "Docs"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Documentation"
+msgstr "Documentation"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Documentation sections"
+msgstr "Documentation sections"
+
+#. placeholder {0}: formatDate(end)
+#: ../ui/src/license-badges.tsx
+msgid "Ends on {0}"
+msgstr "Ends on {0}"
+
+#: ../../apps/docs/src/docs/docs.sections.ts
+msgid "Errors"
+msgstr "Errors"
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "ESC"
+msgstr "ESC"
+
+#: ../ui/src/license-badges.tsx
+msgid "Expired"
+msgstr "Expired"
+
+#. placeholder {0}: formatDate(license.contractEndsAt)
+#: ../ui/src/license-badges.tsx
+msgid "Expired on {0}"
+msgstr "Expired on {0}"
+
+#: ../../apps/docs/src/docs/docs.sections.ts
+msgid "Format"
+msgstr "Format"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Go to license"
+msgstr "Go to license"
+
+#: ../../apps/docs/src/docs/docs.sections.ts
+msgid "Guides"
+msgstr "Guides"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Language"
+msgstr "Language"
+
+#: ../ui/src/color-scheme.tsx
+msgid "Light"
+msgstr "Light"
+
+#: ../ui/src/mode-switch.tsx
+msgid "Live"
+msgstr "Live"
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "Loading the search index…"
+msgstr "Loading the search index…"
+
+#: ../ui/src/page-state.tsx
+#: ../ui/src/table.tsx
+msgid "Loading…"
+msgstr "Loading…"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Manage what exists"
+msgstr "Manage what exists"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Marquekey"
+msgstr "Marquekey"
+
+#: ../../apps/docs/src/docs/docs.sections.ts
+msgid "MCP"
+msgstr "MCP"
+
+#: ../ui/src/mode-switch.tsx
+msgid "Mode"
+msgstr "Mode"
+
+#: ../ui/src/format.ts
+msgid "never"
+msgstr "never"
+
+#: ../ui/src/usage-bars.tsx
+msgid "No"
+msgstr "No"
+
+#: ../ui/src/license-badges.tsx
+msgid "No expiry date"
+msgstr "No expiry date"
+
+#: ../ui/src/select.tsx
+msgid "No matching options"
+msgstr "No matching options"
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "No results for \"{trimmedQuery}\""
+msgstr "No results for \"{trimmedQuery}\""
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Not available on this platform."
+msgstr "Not available on this platform."
+
+#: ../ui/src/store-client.ts
+msgid "Not available right now"
+msgstr "Not available right now"
+
+#: ../../apps/docs/src/docs/docs.page.tsx
+msgid "On this page"
+msgstr "On this page"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Open navigation"
+msgstr "Open navigation"
+
+#: ../ui/src/activation-link.tsx
+msgid "Open the link on the machine, or type the code on the license screen of the product. It works once and until {expiresAt}, and it is shown only now."
+msgstr "Open the link on the machine, or type the code on the license screen of the product. It works once and until {expiresAt}, and it is shown only now."
+
+#: ../ui/src/usage-bars.tsx
+msgid "Over what is covered"
+msgstr "Over what is covered"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Page not found"
+msgstr "Page not found"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Page not found | Marquekey"
+msgstr "Page not found | Marquekey"
+
+#: ../ui/src/passkeys.ts
+msgid "Passkeys need a domain name over a secure connection."
+msgstr "Passkeys need a domain name over a secure connection."
+
+#. placeholder {0}: formatNumber(peakValue)
+#: ../ui/src/usage-bars.tsx
+msgid "Peak {0}"
+msgstr "Peak {0}"
+
+#: ../ui/src/license-badges.tsx
+msgid "Perpetual license"
+msgstr "Perpetual license"
+
+#: ../../apps/docs/src/docs/docs.sections.ts
+msgid "Quickstarts"
+msgstr "Quickstarts"
+
+#: ../ui/src/dropzone.tsx
+msgid "Remove file"
+msgstr "Remove file"
+
+#. placeholder {0}: formatDate(end)
+#: ../ui/src/license-badges.tsx
+msgid "Renews on {0}"
+msgstr "Renews on {0}"
+
+#: ../ui/src/form.tsx
+msgid "Request failed with status {status}"
+msgstr "Request failed with status {status}"
+
+#: ../ui/src/license-badges.tsx
+msgid "Revoked"
+msgstr "Revoked"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Search docs"
+msgstr "Search docs"
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "Search guides and API endpoints"
+msgstr "Search guides and API endpoints"
+
+#: ../ui/src/select.tsx
+msgid "Search options"
+msgstr "Search options"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "Search the documentation"
+msgstr "Search the documentation"
+
+#: ../ui/src/select.tsx
+msgid "Search…"
+msgstr "Search…"
+
+#: ../ui/src/skip-link.tsx
+msgid "Skip to content"
+msgstr "Skip to content"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Start free trial"
+msgstr "Start free trial"
+
+#: ../ui/src/license-badges.tsx
+msgid "Suspended"
+msgstr "Suspended"
+
+#: ../ui/src/color-scheme.tsx
+msgid "System"
+msgstr "System"
+
+#: ../ui/src/mode-switch.tsx
+msgid "Test"
+msgstr "Test"
+
+#: ../ui/src/copy-button.tsx
+msgid "The browser did not allow copying. Select the text and copy it."
+msgstr "The browser did not allow copying. Select the text and copy it."
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+#: ../../apps/docs/src/docs/docs.page.tsx
+msgid "The documentation could not load. Reload the page to try again."
+msgstr "The documentation could not load. Reload the page to try again."
+
+#: ../../apps/docs/src/docs/docs.page.tsx
+msgid "The page could not load"
+msgstr "The page could not load"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "The page you are looking for does not exist or was moved."
+msgstr "The page you are looking for does not exist or was moved."
+
+#: ../ui/src/passkeys.ts
+msgid "The passkey request failed."
+msgstr "The passkey request failed."
+
+#: ../ui/src/passkeys.ts
+msgid "The passkey request was cancelled or timed out."
+msgstr "The passkey request was cancelled or timed out."
+
+#: ../ui/src/passkeys.ts
+msgid "The passkey request was cancelled."
+msgstr "The passkey request was cancelled."
+
+#: ../ui/src/store-client.ts
+msgid "The request failed (status {status}). Try again in a moment."
+msgstr "The request failed (status {status}). Try again in a moment."
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "The search could not load."
+msgstr "The search could not load."
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Third-party licenses"
+msgstr "Third-party licenses"
+
+#: ../ui/src/passkeys.ts
+msgid "This authenticator already has a passkey for your account."
+msgstr "This authenticator already has a passkey for your account."
+
+#: ../ui/src/passkeys.ts
+msgid "This browser does not support passkeys."
+msgstr "This browser does not support passkeys."
+
+#: ../../apps/docs/src/docs/docs.page.tsx
+msgid "This translation may be out of date. <0>Read the English version.</0>"
+msgstr "This translation may be out of date. <0>Read the English version.</0>"
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "to navigate"
+msgstr "to navigate"
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "to open"
+msgstr "to open"
+
+#: ../../apps/docs/src/docs/docs.page.tsx
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "Try again"
+msgstr "Try again"
+
+#: ../ui/src/form.tsx
+msgid "Try again in {minutes, plural, one {# minute} other {# minutes}}."
+msgstr "Try again in {minutes, plural, one {# minute} other {# minutes}}."
+
+#: ../ui/src/form.tsx
+msgid "Try again in {seconds, plural, one {# second} other {# seconds}}."
+msgstr "Try again in {seconds, plural, one {# second} other {# seconds}}."
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "Try fewer words or part of an endpoint path."
+msgstr "Try fewer words or part of an endpoint path."
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "Type to search the guides and the API endpoints."
+msgstr "Type to search the guides and the API endpoints."
+
+#: ../ui/src/usage-bars.tsx
+msgid "Units"
+msgstr "Units"
+
+#: ../ui/src/format.ts
+msgid "unknown"
+msgstr "unknown"
+
+#: ../ui/src/format.ts
+msgid "unlimited"
+msgstr "unlimited"
+
+#. placeholder {0}: formatDate(license.contractEndsAt)
+#: ../ui/src/license-badges.tsx
+msgid "Valid until {0}"
+msgstr "Valid until {0}"
+
+#: ../ui/src/store-client.ts
+msgid "We could not reach the server. Check your connection and try again."
+msgstr "We could not reach the server. Check your connection and try again."
+
+#: ../ui/src/usage-bars.tsx
+msgid "Yes"
+msgstr "Yes"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Your license doesn't include it."
+msgstr "Your license doesn't include it."
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Your license expired. Your settings are saved and come back with the license."
+msgstr "Your license expired. Your settings are saved and come back with the license."

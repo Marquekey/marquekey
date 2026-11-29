@@ -1,0 +1,1120 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-28 12:50-0400\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#. placeholder {0}: Math.round(value)
+#: ../ui/src/format.ts
+msgid "{0, plural, one {# byte} other {# bytes}}"
+msgstr "{0, plural, one {# byte} other {# bytes}}"
+
+#. placeholder {0}: data.calculator?.features.length ?? 0
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "{0, plural, one {# feature to choose from} other {# features to choose from}}"
+msgstr "{0, plural, one {# feature to choose from} other {# features to choose from}}"
+
+#. placeholder {0}: license.maxActivations
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "{0, plural, one {# instance} other {# instances}}"
+msgstr "{0, plural, one {# instance} other {# instances}}"
+
+#. placeholder {0}: candidate.name
+#: ../ui/src/dropzone.tsx
+msgid "{0} is not an accepted file. Accepted: {extensions}"
+msgstr "{0} is not an accepted file. Accepted: {extensions}"
+
+#. placeholder {0}: formatMoney(data.supportPerMonth ?? 0, catalog.currency)
+#: ../../apps/store/src/buy/buy.summary.tsx
+msgid "{0} per month"
+msgstr "{0} per month"
+
+#. placeholder {0}: dayOf(day)
+#. placeholder {1}: formatNumber(value)
+#: ../ui/src/usage-bars.tsx
+msgid "{0}: {1}, over what is covered"
+msgstr "{0}: {1}, over what is covered"
+
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "{billing}, paid once for the period"
+msgstr "{billing}, paid once for the period"
+
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "{billing}, renews until you cancel"
+msgstr "{billing}, renews until you cancel"
+
+#: ../../apps/store/src/trials/trials.page.tsx
+msgid "{days, plural, one {# day} other {# days}}"
+msgstr "{days, plural, one {# day} other {# days}}"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "{feature} is an Enterprise feature"
+msgstr "{feature} is an Enterprise feature"
+
+#: ../../apps/store/src/buy/buy.summary.tsx
+msgid "{perMonth} per instance, per month"
+msgstr "{perMonth} per instance, per month"
+
+#: ../../apps/store/src/buy/buy.summary.tsx
+msgid "{perMonth} per month"
+msgstr "{perMonth} per month"
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+msgid "{price} per month"
+msgstr "{price} per month"
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+msgid "{price} per unit, once"
+msgstr "{price} per unit, once"
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+msgid "{price} per unit, per month"
+msgstr "{price} per unit, per month"
+
+#: ../../apps/store/src/orders/orders.activation.tsx
+msgid "Activate a machine"
+msgstr "Activate a machine"
+
+#: ../../apps/store/src/orders/orders.activation.tsx
+msgid "Activate this instance"
+msgstr "Activate this instance"
+
+#: ../ui/src/license-badges.tsx
+msgid "Active"
+msgstr "Active"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Add a license to use it on this instance."
+msgstr "Add a license to use it on this instance."
+
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "Already paid. The license key goes to the email this link was sent to."
+msgstr "Already paid. The license key goes to the email this link was sent to."
+
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "Amount"
+msgstr "Amount"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Ask the owner of this instance to add it."
+msgstr "Ask the owner of this instance to add it."
+
+#. placeholder {0}: back.host
+#: ../../apps/store/src/trials/trials.page.tsx
+msgid "Back to <0>{0}</0>"
+msgstr "Back to <0>{0}</0>"
+
+#: ../../apps/store/src/buy/buy.page.tsx
+#: ../../apps/store/src/orders/orders.page.tsx
+msgid "Back to plans"
+msgstr "Back to plans"
+
+#: ../../apps/store/src/contact/contact.page.tsx
+msgid "Back to the plans"
+msgstr "Back to the plans"
+
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "Become a reseller"
+msgstr "Become a reseller"
+
+#. placeholder {0}: plan.name
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "Become a reseller: {0}"
+msgstr "Become a reseller: {0}"
+
+#. placeholder {0}: period.months
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "Billed every {0} months: {total}"
+msgstr "Billed every {0} months: {total}"
+
+#. placeholder {0}: period.months
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "Billed every {0} months: {total} per instance"
+msgstr "Billed every {0} months: {total} per instance"
+
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "Billed monthly: {total}"
+msgstr "Billed monthly: {total}"
+
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "Billed monthly: {total} per instance"
+msgstr "Billed monthly: {total} per instance"
+
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "Billed yearly: {total}"
+msgstr "Billed yearly: {total}"
+
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "Billed yearly: {total} per instance"
+msgstr "Billed yearly: {total} per instance"
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "Billing"
+msgstr "Billing"
+
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "Billing period"
+msgstr "Billing period"
+
+#: ../../apps/store/src/buy/buy.page.tsx
+#: ../../apps/store/src/buy/buy.sections.tsx
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "Build your own"
+msgstr "Build your own"
+
+#: ../../apps/store/src/catalog/catalog.provider.tsx
+msgid "Buy"
+msgstr "Buy"
+
+#. placeholder {0}: catalog.product.name
+#. placeholder {0}: plan.name
+#: ../../apps/store/src/buy/buy.page.tsx
+#: ../../apps/store/src/catalog/catalog.provider.tsx
+msgid "Buy {0}"
+msgstr "Buy {0}"
+
+#: ../../apps/store/src/buy/buy.page.tsx
+msgid "Buying for"
+msgstr "Buying for"
+
+#: ../../apps/store/src/buy/buy.page.tsx
+msgid "Buying online is not available"
+msgstr "Buying online is not available"
+
+#: ../ui/src/confirm-dialog.tsx
+#: ../ui/src/dialog.tsx
+msgid "Cancel"
+msgstr "Cancel"
+
+#: ../../apps/store/src/infra/unavailable.tsx
+msgid "Check the address, or go back to the store."
+msgstr "Check the address, or go back to the store."
+
+#: ../../apps/store/src/auth/auth.sign-in.page.tsx
+msgid "Checking your link…"
+msgstr "Checking your link…"
+
+#: ../../apps/store/src/home/home.page.tsx
+msgid "Choose a product"
+msgstr "Choose a product"
+
+#: ../ui/src/select.tsx
+msgid "Choose an option"
+msgstr "Choose an option"
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+msgid "Choose at least one feature."
+msgstr "Choose at least one feature."
+
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "Choose how many instances you need and how often you pay."
+msgstr "Choose how many instances you need and how often you pay."
+
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "Choose plan"
+msgstr "Choose plan"
+
+#. placeholder {0}: plan.name
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "Choose plan: {0}"
+msgstr "Choose plan: {0}"
+
+#: ../ui/src/dialog.tsx
+#: ../ui/src/sheet.tsx
+msgid "Close"
+msgstr "Close"
+
+#: ../ui/src/activation-link.tsx
+msgid "Code:"
+msgstr "Code:"
+
+#: ../ui/src/color-scheme.tsx
+msgid "Color mode"
+msgstr "Color mode"
+
+#: ../../apps/store/src/contact/contact.page.tsx
+msgid "Company (optional)"
+msgstr "Company (optional)"
+
+#: ../../apps/store/src/account/account.complete.page.tsx
+#: ../../apps/store/src/infra/company-picker.tsx
+msgid "Company name"
+msgstr "Company name"
+
+#: ../../apps/store/src/account/account.complete.page.tsx
+msgid "Complete your account"
+msgstr "Complete your account"
+
+#: ../../apps/store/src/contact/contact.page.tsx
+#: ../../apps/store/src/infra/unavailable.tsx
+#: ../ui/src/enterprise-lock.tsx
+msgid "Contact sales"
+msgstr "Contact sales"
+
+#: ../../apps/store/src/contact/contact.page.tsx
+msgid "Contact sales is not available"
+msgstr "Contact sales is not available"
+
+#: ../../apps/store/src/buy/buy.page.tsx
+msgid "Contact the team and they will set up your license."
+msgstr "Contact the team and they will set up your license."
+
+#: ../../apps/store/src/buy/buy.page.tsx
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "Contact the team to get a quote."
+msgstr "Contact the team to get a quote."
+
+#: ../../apps/store/src/infra/unavailable.tsx
+msgid "Contact us"
+msgstr "Contact us"
+
+#: ../../apps/store/src/account/account.complete.page.tsx
+msgid "Continue"
+msgstr "Continue"
+
+#: ../../apps/store/src/buy/buy.page.tsx
+msgid "Continue to payment"
+msgstr "Continue to payment"
+
+#: ../../apps/store/src/auth/auth.sign-in.page.tsx
+msgid "Continue with GitHub"
+msgstr "Continue with GitHub"
+
+#: ../../apps/store/src/auth/auth.sign-in.page.tsx
+msgid "Continue with Google"
+msgstr "Continue with Google"
+
+#: ../ui/src/copy-button.tsx
+msgid "Copied"
+msgstr "Copied"
+
+#: ../ui/src/copy-button.tsx
+msgid "Copy"
+msgstr "Copy"
+
+#: ../ui/src/activation-link.tsx
+msgid "Copy code"
+msgstr "Copy code"
+
+#: ../ui/src/activation-link.tsx
+msgid "Copy link"
+msgstr "Copy link"
+
+#: ../ui/src/form.tsx
+msgid "Could not reach the server. Check your connection and try again."
+msgstr "Could not reach the server. Check your connection and try again."
+
+#: ../../apps/store/src/orders/orders.activation.tsx
+msgid "Create a single use link to activate a machine without typing the license key."
+msgstr "Create a single use link to activate a machine without typing the license key."
+
+#: ../../apps/store/src/orders/orders.activation.tsx
+msgid "Create activation link"
+msgstr "Create activation link"
+
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "Custom pricing"
+msgstr "Custom pricing"
+
+#: ../ui/src/color-scheme.tsx
+msgid "Dark"
+msgstr "Dark"
+
+#. placeholder {0}: formatNumber(included)
+#: ../ui/src/usage-bars.tsx
+msgid "Dashed line: {0} included"
+msgstr "Dashed line: {0} included"
+
+#. placeholder {0}: formatNumber(covered)
+#: ../ui/src/usage-bars.tsx
+msgid "Dashed line: {0} included and prepaid"
+msgstr "Dashed line: {0} included and prepaid"
+
+#: ../ui/src/usage-bars.tsx
+msgid "Day"
+msgstr "Day"
+
+#: ../../apps/store/src/auth/auth.sign-in.page.tsx
+msgid "Email"
+msgstr "Email"
+
+#. placeholder {0}: brand.supportEmail
+#: ../../apps/store/src/infra/unavailable.tsx
+msgid "Email {0}"
+msgstr "Email {0}"
+
+#: ../../apps/store/src/auth/auth.sign-in.page.tsx
+msgid "Email me a sign-in link"
+msgstr "Email me a sign-in link"
+
+#. placeholder {0}: formatDate(end)
+#: ../ui/src/license-badges.tsx
+msgid "Ends on {0}"
+msgstr "Ends on {0}"
+
+#: ../../apps/store/src/account/account.complete.page.tsx
+msgid "Enter your company name"
+msgstr "Enter your company name"
+
+#: ../../apps/store/src/account/account.complete.page.tsx
+msgid "Enter your name"
+msgstr "Enter your name"
+
+#: ../../apps/store/src/infra/intervals.ts
+msgid "Every 3 months"
+msgstr "Every 3 months"
+
+#: ../../apps/store/src/infra/intervals.ts
+msgid "Every 6 months"
+msgstr "Every 6 months"
+
+#: ../ui/src/license-badges.tsx
+msgid "Expired"
+msgstr "Expired"
+
+#. placeholder {0}: formatDate(license.contractEndsAt)
+#: ../ui/src/license-badges.tsx
+msgid "Expired on {0}"
+msgstr "Expired on {0}"
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+msgid "Extras"
+msgstr "Extras"
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+msgid "Features"
+msgstr "Features"
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+msgid "Fewer {label}"
+msgstr "Fewer {label}"
+
+#: ../../apps/store/src/auth/auth.sign-in.page.tsx
+msgid "Finishing your sign-in…"
+msgstr "Finishing your sign-in…"
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+msgid "Free"
+msgstr "Free"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Go to license"
+msgstr "Go to license"
+
+#: ../../apps/store/src/trials/trials.page.tsx
+msgid "Go to my licenses"
+msgstr "Go to my licenses"
+
+#: ../../apps/store/src/orders/orders.page.tsx
+msgid "Go to My licenses"
+msgstr "Go to My licenses"
+
+#: ../../apps/store/src/orders/orders.page.tsx
+msgid "Go to your resale page"
+msgstr "Go to your resale page"
+
+#: ../../apps/store/src/auth/auth.sign-in.page.tsx
+msgid "If the address can receive mail, a sign-in link is on its way. It expires soon."
+msgstr "If the address can receive mail, a sign-in link is on its way. It expires soon."
+
+#: ../../apps/store/src/orders/orders.page.tsx
+msgid "If you paid, your license will show in My licenses in a few minutes and its key arrives by email."
+msgstr "If you paid, your license will show in My licenses in a few minutes and its key arrives by email."
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+msgid "Included"
+msgstr "Included"
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+msgid "instances"
+msgstr "instances"
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+#: ../../apps/store/src/buy/buy.summary.tsx
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "Instances"
+msgstr "Instances"
+
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "Invoices"
+msgstr "Invoices"
+
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "It expired, was canceled or replaced by a newer one. Contact us for a new link."
+msgstr "It expired, was canceled or replaced by a newer one. Contact us for a new link."
+
+#. placeholder {0}: formatDate(trial.endsAt)
+#: ../../apps/store/src/trials/trials.page.tsx
+msgid "It runs until {0}. We sent the license key to your email."
+msgstr "It runs until {0}. We sent the license key to your email."
+
+#. placeholder {0}: license.keyPrefix
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "Key <0>{0}…</0>"
+msgstr "Key <0>{0}…</0>"
+
+#: ../../apps/store/src/contact/contact.page.tsx
+msgid "Leave this field empty"
+msgstr "Leave this field empty"
+
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "License"
+msgstr "License"
+
+#: ../../apps/store/src/account/account.complete.page.tsx
+msgid "Licenses are issued to your company. You can change these details later."
+msgstr "Licenses are issued to your company. You can change these details later."
+
+#: ../ui/src/color-scheme.tsx
+msgid "Light"
+msgstr "Light"
+
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "Link valid until"
+msgstr "Link valid until"
+
+#: ../ui/src/mode-switch.tsx
+msgid "Live"
+msgstr "Live"
+
+#: ../ui/src/page-state.tsx
+#: ../ui/src/table.tsx
+msgid "Loading…"
+msgstr "Loading…"
+
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "Manage billing"
+msgstr "Manage billing"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Manage what exists"
+msgstr "Manage what exists"
+
+#: ../../apps/store/src/contact/contact.page.tsx
+msgid "Message (optional)"
+msgstr "Message (optional)"
+
+#: ../ui/src/mode-switch.tsx
+msgid "Mode"
+msgstr "Mode"
+
+#: ../../apps/store/src/infra/intervals.ts
+msgid "Monthly"
+msgstr "Monthly"
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+msgid "More {label}"
+msgstr "More {label}"
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+msgid "My instance has no network access"
+msgstr "My instance has no network access"
+
+#: ../../apps/store/src/infra/layout.tsx
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "My licenses"
+msgstr "My licenses"
+
+#: ../ui/src/format.ts
+msgid "never"
+msgstr "never"
+
+#: ../../apps/store/src/infra/company-picker.tsx
+msgid "New company"
+msgstr "New company"
+
+#: ../ui/src/usage-bars.tsx
+msgid "No"
+msgstr "No"
+
+#: ../ui/src/license-badges.tsx
+msgid "No expiry date"
+msgstr "No expiry date"
+
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "No licenses yet"
+msgstr "No licenses yet"
+
+#: ../ui/src/select.tsx
+msgid "No matching options"
+msgstr "No matching options"
+
+#: ../../apps/store/src/auth/auth.sign-in.page.tsx
+msgid "No password. We email you a link that signs you in once."
+msgstr "No password. We email you a link that signs you in once."
+
+#: ../../apps/store/src/buy/buy.page.tsx
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "No plans are on sale yet"
+msgstr "No plans are on sale yet"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Not available on this platform."
+msgstr "Not available on this platform."
+
+#: ../ui/src/store-client.ts
+msgid "Not available right now"
+msgstr "Not available right now"
+
+#: ../../apps/store/src/contact/contact.page.tsx
+msgid "Not sure yet"
+msgstr "Not sure yet"
+
+#: ../../apps/store/src/buy/buy.page.tsx
+msgid "Not you? Use another account"
+msgstr "Not you? Use another account"
+
+#: ../../apps/store/src/orders/orders.page.tsx
+msgid "Nothing was charged for this order."
+msgstr "Nothing was charged for this order."
+
+#: ../../apps/store/src/pay/pay.canceled.page.tsx
+msgid "Nothing was charged. Open the link from your email again to pay, or contact us if it stopped working."
+msgstr "Nothing was charged. Open the link from your email again to pay, or contact us if it stopped working."
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+msgid "One license for each place you install the product."
+msgstr "One license for each place you install the product."
+
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "One payment, no expiry"
+msgstr "One payment, no expiry"
+
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "one-time"
+msgstr "one-time"
+
+#: ../../apps/store/src/infra/intervals.ts
+msgid "One-time"
+msgstr "One-time"
+
+#: ../../apps/store/src/infra/company-picker.tsx
+msgid "Only the companies you manage are listed. For another one, ask one of its managers."
+msgstr "Only the companies you manage are listed. For another one, ask one of its managers."
+
+#: ../ui/src/activation-link.tsx
+msgid "Open the link on the machine, or type the code on the license screen of the product. It works once and until {expiresAt}, and it is shown only now."
+msgstr "Open the link on the machine, or type the code on the license screen of the product. It works once and until {expiresAt}, and it is shown only now."
+
+#. placeholder {0}: formatMoney(plan.perpetualAmount, currency)
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "or {0} once"
+msgstr "or {0} once"
+
+#: ../ui/src/usage-bars.tsx
+msgid "Over what is covered"
+msgstr "Over what is covered"
+
+#: ../ui/src/passkeys.ts
+msgid "Passkeys need a domain name over a secure connection."
+msgstr "Passkeys need a domain name over a secure connection."
+
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "Pay {amount}"
+msgstr "Pay {amount}"
+
+#. placeholder {0}: data.product.name
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "Payment for {0}"
+msgstr "Payment for {0}"
+
+#. placeholder {0}: formatNumber(peakValue)
+#: ../ui/src/usage-bars.tsx
+msgid "Peak {0}"
+msgstr "Peak {0}"
+
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "per instance, per month"
+msgstr "per instance, per month"
+
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "per month"
+msgstr "per month"
+
+#: ../ui/src/license-badges.tsx
+msgid "Perpetual license"
+msgstr "Perpetual license"
+
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "Pick only the features you need and pay for those."
+msgstr "Pick only the features you need and pay for those."
+
+#: ../../apps/store/src/home/home.page.tsx
+msgid "Pick what you want to buy."
+msgstr "Pick what you want to buy."
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "Plan"
+msgstr "Plan"
+
+#: ../../apps/store/src/contact/contact.page.tsx
+msgid "Plan you are interested in (optional)"
+msgstr "Plan you are interested in (optional)"
+
+#: ../../apps/store/src/infra/unavailable.tsx
+msgid "Purchases are not available at the moment. Existing licenses keep working."
+msgstr "Purchases are not available at the moment. Existing licenses keep working."
+
+#. placeholder {0}: data.customerName
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "Quote for <0>{0}</0>"
+msgstr "Quote for <0>{0}</0>"
+
+#: ../ui/src/dropzone.tsx
+msgid "Remove file"
+msgstr "Remove file"
+
+#: ../../apps/store/src/buy/buy.summary.tsx
+msgid "Renews every {months} months until you cancel."
+msgstr "Renews every {months} months until you cancel."
+
+#: ../../apps/store/src/buy/buy.summary.tsx
+msgid "Renews every month until you cancel."
+msgstr "Renews every month until you cancel."
+
+#. placeholder {0}: formatDate(end)
+#: ../ui/src/license-badges.tsx
+msgid "Renews on {0}"
+msgstr "Renews on {0}"
+
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "Renews your current license"
+msgstr "Renews your current license"
+
+#: ../../apps/store/src/auth/auth.sign-in.page.tsx
+msgid "Request a new link"
+msgstr "Request a new link"
+
+#: ../ui/src/form.tsx
+msgid "Request failed with status {status}"
+msgstr "Request failed with status {status}"
+
+#: ../ui/src/license-badges.tsx
+msgid "Revoked"
+msgstr "Revoked"
+
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "Rotate and email"
+msgstr "Rotate and email"
+
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "Rotate and email a new key"
+msgstr "Rotate and email a new key"
+
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "Rotate and email a new key?"
+msgstr "Rotate and email a new key?"
+
+#. placeholder {0}: entry.discountPercent
+#. placeholder {0}: period.discountPercent
+#: ../../apps/store/src/catalog/catalog.page.tsx
+msgid "Save {0}%"
+msgstr "Save {0}%"
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+msgid "Save {discount}%"
+msgstr "Save {discount}%"
+
+#: ../ui/src/select.tsx
+msgid "Search options"
+msgstr "Search options"
+
+#: ../ui/src/select.tsx
+msgid "Search…"
+msgstr "Search…"
+
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "See the plans"
+msgstr "See the plans"
+
+#: ../../apps/store/src/contact/contact.page.tsx
+msgid "Send message"
+msgstr "Send message"
+
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "Show more"
+msgstr "Show more"
+
+#: ../../apps/store/src/auth/auth.sign-in.page.tsx
+#: ../../apps/store/src/infra/layout.tsx
+msgid "Sign in"
+msgstr "Sign in"
+
+#: ../../apps/store/src/auth/auth.sign-in.page.tsx
+msgid "Sign in to buy"
+msgstr "Sign in to buy"
+
+#: ../../apps/store/src/buy/buy.page.tsx
+#: ../../apps/store/src/catalog/catalog.provider.tsx
+msgid "Sign in to continue"
+msgstr "Sign in to continue"
+
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "Sign in to pay"
+msgstr "Sign in to pay"
+
+#: ../../apps/store/src/trials/trials.page.tsx
+msgid "Sign in to start the trial"
+msgstr "Sign in to start the trial"
+
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "Sign in with another address"
+msgstr "Sign in with another address"
+
+#: ../../apps/store/src/infra/layout.tsx
+msgid "Sign out"
+msgstr "Sign out"
+
+#: ../../apps/store/src/buy/buy.page.tsx
+msgid "Signed in as <0>{email}</0>"
+msgstr "Signed in as <0>{email}</0>"
+
+#: ../../apps/store/src/auth/auth.sign-in.page.tsx
+msgid "Signing you in"
+msgstr "Signing you in"
+
+#: ../ui/src/skip-link.tsx
+msgid "Skip to content"
+msgstr "Skip to content"
+
+#: ../../apps/store/src/infra/unavailable.tsx
+msgid "Something went wrong"
+msgstr "Something went wrong"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Start free trial"
+msgstr "Start free trial"
+
+#: ../../apps/store/src/trials/trials.page.tsx
+msgid "Start trial"
+msgstr "Start trial"
+
+#. placeholder {0}: account.email
+#: ../../apps/store/src/trials/trials.page.tsx
+msgid "Starting as <0>{0}</0>"
+msgstr "Starting as <0>{0}</0>"
+
+#: ../../apps/store/src/home/home.page.tsx
+#: ../../apps/store/src/infra/layout.tsx
+msgid "Store"
+msgstr "Store"
+
+#: ../../apps/store/src/infra/layout.tsx
+msgid "Store home"
+msgstr "Store home"
+
+#: ../../apps/store/src/buy/buy.page.tsx
+msgid "Summary"
+msgstr "Summary"
+
+#: ../../apps/store/src/buy/buy.sections.tsx
+#: ../../apps/store/src/buy/buy.summary.tsx
+msgid "Support"
+msgstr "Support"
+
+#: ../ui/src/license-badges.tsx
+msgid "Suspended"
+msgstr "Suspended"
+
+#: ../ui/src/color-scheme.tsx
+msgid "System"
+msgstr "System"
+
+#: ../../apps/store/src/contact/contact.page.tsx
+msgid "Tell us what you need and the team will write back."
+msgstr "Tell us what you need and the team will write back."
+
+#: ../../apps/store/src/contact/contact.page.tsx
+msgid "Tell us what you need for {productName} and the team will write back."
+msgstr "Tell us what you need for {productName} and the team will write back."
+
+#: ../ui/src/mode-switch.tsx
+msgid "Test"
+msgstr "Test"
+
+#: ../../apps/store/src/infra/layout.tsx
+msgid "Test mode: no real charges"
+msgstr "Test mode: no real charges"
+
+#. placeholder {0}: form.email
+#: ../../apps/store/src/contact/contact.page.tsx
+msgid "Thanks. We received your message and will reply to {0}."
+msgstr "Thanks. We received your message and will reply to {0}."
+
+#: ../../apps/store/src/orders/orders.page.tsx
+msgid "The amount of this order went back to your payment method."
+msgstr "The amount of this order went back to your payment method."
+
+#: ../ui/src/copy-button.tsx
+msgid "The browser did not allow copying. Select the text and copy it."
+msgstr "The browser did not allow copying. Select the text and copy it."
+
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "The last payment failed: {failure}"
+msgstr "The last payment failed: {failure}"
+
+#: ../ui/src/passkeys.ts
+msgid "The passkey request failed."
+msgstr "The passkey request failed."
+
+#: ../ui/src/passkeys.ts
+msgid "The passkey request was cancelled or timed out."
+msgstr "The passkey request was cancelled or timed out."
+
+#: ../ui/src/passkeys.ts
+msgid "The passkey request was cancelled."
+msgstr "The passkey request was cancelled."
+
+#: ../../apps/store/src/orders/orders.page.tsx
+#: ../../apps/store/src/pay/pay.canceled.page.tsx
+msgid "The payment was not completed"
+msgstr "The payment was not completed"
+
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "The previous key stops activating new instances. Instances already running keep working."
+msgstr "The previous key stops activating new instances. Instances already running keep working."
+
+#: ../ui/src/store-client.ts
+msgid "The request failed (status {status}). Try again in a moment."
+msgstr "The request failed (status {status}). Try again in a moment."
+
+#: ../../apps/store/src/infra/unavailable.tsx
+msgid "The store is closed right now"
+msgstr "The store is closed right now"
+
+#: ../../apps/store/src/trials/trials.page.tsx
+msgid "The trial is for the instance at <0>{instanceHost}</0>. It turns on there by itself once you start it."
+msgstr "The trial is for the instance at <0>{instanceHost}</0>. It turns on there by itself once you start it."
+
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "They will show up here soon. The license key was also sent to your email."
+msgstr "They will show up here soon. The license key was also sent to your email."
+
+#: ../../apps/store/src/trials/trials.page.tsx
+msgid "This account, company or instance already had a trial of this product."
+msgstr "This account, company or instance already had a trial of this product."
+
+#: ../ui/src/passkeys.ts
+msgid "This authenticator already has a passkey for your account."
+msgstr "This authenticator already has a passkey for your account."
+
+#: ../ui/src/passkeys.ts
+msgid "This browser does not support passkeys."
+msgstr "This browser does not support passkeys."
+
+#: ../../apps/store/src/orders/orders.activation.tsx
+msgid "This license is for the instance that sent you here. Create a single use link and open it on that machine, or paste the key from your email in it."
+msgstr "This license is for the instance that sent you here. Create a single use link and open it on that machine, or paste the key from your email in it."
+
+#: ../../apps/store/src/buy/buy.page.tsx
+msgid "This license will be for the instance that sent you here."
+msgstr "This license will be for the instance that sent you here."
+
+#: ../../apps/store/src/trials/trials.page.tsx
+msgid "This link expired. Start the trial again from the product."
+msgstr "This link expired. Start the trial again from the product."
+
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "This link is no longer available"
+msgstr "This link is no longer available"
+
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "This link is no longer available."
+msgstr "This link is no longer available."
+
+#. placeholder {0}: view.recipient
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "This link was sent to <0>{0}</0>, not to the address you signed in with."
+msgstr "This link was sent to <0>{0}</0>, not to the address you signed in with."
+
+#. placeholder {0}: view.recipient
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "This link was sent to <0>{0}</0>. Sign in with that address to pay."
+msgstr "This link was sent to <0>{0}</0>. Sign in with that address to pay."
+
+#: ../../apps/store/src/trials/trials.page.tsx
+msgid "This product does not offer a trial right now."
+msgstr "This product does not offer a trial right now."
+
+#: ../../apps/store/src/buy/buy.page.tsx
+msgid "This purchase upgrades your existing license. It keeps its key and its activations."
+msgstr "This purchase upgrades your existing license. It keeps its key and its activations."
+
+#: ../../apps/store/src/orders/orders.page.tsx
+msgid "This takes a few seconds. You can keep this page open."
+msgstr "This takes a few seconds. You can keep this page open."
+
+#: ../../apps/store/src/contact/contact.page.tsx
+msgid "This team is not taking requests here right now."
+msgstr "This team is not taking requests here right now."
+
+#: ../../apps/store/src/auth/auth.sign-in.page.tsx
+msgid "Too many attempts. Try again in a few minutes."
+msgstr "Too many attempts. Try again in a few minutes."
+
+#: ../../apps/store/src/contact/contact.page.tsx
+msgid "Too many requests from this address. Try again in an hour."
+msgstr "Too many requests from this address. Try again in an hour."
+
+#: ../../apps/store/src/auth/auth.sign-in.page.tsx
+msgid "Too many sign-in attempts. Try again later."
+msgstr "Too many sign-in attempts. Try again later."
+
+#: ../../apps/store/src/buy/buy.summary.tsx
+msgid "Total today"
+msgstr "Total today"
+
+#: ../../apps/store/src/trials/trials.page.tsx
+msgid "Trial for"
+msgstr "Trial for"
+
+#: ../../apps/store/src/trials/trials.page.tsx
+msgid "Trials are not available"
+msgstr "Trials are not available"
+
+#: ../../apps/store/src/trials/trials.page.tsx
+msgid "Try {product} for {length}"
+msgstr "Try {product} for {length}"
+
+#: ../ui/src/form.tsx
+msgid "Try again in {minutes, plural, one {# minute} other {# minutes}}."
+msgstr "Try again in {minutes, plural, one {# minute} other {# minutes}}."
+
+#: ../ui/src/form.tsx
+msgid "Try again in {seconds, plural, one {# second} other {# seconds}}."
+msgstr "Try again in {seconds, plural, one {# second} other {# seconds}}."
+
+#: ../ui/src/usage-bars.tsx
+msgid "Units"
+msgstr "Units"
+
+#: ../ui/src/format.ts
+msgid "unknown"
+msgstr "unknown"
+
+#: ../ui/src/format.ts
+msgid "unlimited"
+msgstr "unlimited"
+
+#. placeholder {0}: formatDate(license.contractEndsAt)
+#: ../ui/src/license-badges.tsx
+msgid "Valid until {0}"
+msgstr "Valid until {0}"
+
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "View invoice"
+msgstr "View invoice"
+
+#: ../../apps/store/src/orders/orders.page.tsx
+msgid "Waiting for the payment"
+msgstr "Waiting for the payment"
+
+#: ../../apps/store/src/orders/orders.page.tsx
+msgid "We are checking your order"
+msgstr "We are checking your order"
+
+#: ../../apps/store/src/infra/unavailable.tsx
+msgid "We could not find this page"
+msgstr "We could not find this page"
+
+#: ../../apps/store/src/auth/auth.sign-in.page.tsx
+msgid "We could not finish the sign-in with that account. Try again or use the email link."
+msgstr "We could not finish the sign-in with that account. Try again or use the email link."
+
+#: ../ui/src/store-client.ts
+msgid "We could not reach the server. Check your connection and try again."
+msgstr "We could not reach the server. Check your connection and try again."
+
+#: ../../apps/store/src/auth/auth.sign-in.page.tsx
+msgid "We could not sign you in with that account. The sign-in was cancelled, expired or was not accepted. Try again or use the email link."
+msgstr "We could not sign you in with that account. The sign-in was cancelled, expired or was not accepted. Try again or use the email link."
+
+#: ../../apps/store/src/orders/orders.page.tsx
+msgid "We have not received the payment yet"
+msgstr "We have not received the payment yet"
+
+#: ../../apps/store/src/orders/orders.page.tsx
+msgid "We received your payment and need to review the order. We will contact you by email."
+msgstr "We received your payment and need to review the order. We will contact you by email."
+
+#: ../../apps/store/src/orders/orders.page.tsx
+msgid "We received your payment of {paid}. The license key is on its way to your email."
+msgstr "We received your payment of {paid}. The license key is on its way to your email."
+
+#: ../../apps/store/src/orders/orders.page.tsx
+msgid "We received your payment of {paid}. The next steps are on their way to your email."
+msgstr "We received your payment of {paid}. The next steps are on their way to your email."
+
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "We sent a new license key to your email. The previous key no longer activates new instances."
+msgstr "We sent a new license key to your email. The previous key no longer activates new instances."
+
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "When you buy a plan, its license appears here."
+msgstr "When you buy a plan, its license appears here."
+
+#: ../../apps/store/src/contact/contact.page.tsx
+msgid "Work email"
+msgstr "Work email"
+
+#: ../../apps/store/src/infra/intervals.ts
+msgid "Yearly"
+msgstr "Yearly"
+
+#: ../ui/src/usage-bars.tsx
+msgid "Yes"
+msgstr "Yes"
+
+#: ../../apps/store/src/orders/orders.page.tsx
+msgid "You can resell this product"
+msgstr "You can resell this product"
+
+#: ../../apps/store/src/pay/pay.page.tsx
+msgid "You finish the payment on a secure checkout page and come back here."
+msgstr "You finish the payment on a secure checkout page and come back here."
+
+#: ../../apps/store/src/trials/trials.page.tsx
+msgid "You get a license key by email to activate the product."
+msgstr "You get a license key by email to activate the product."
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Your license doesn't include it."
+msgstr "Your license doesn't include it."
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Your license expired. Your settings are saved and come back with the license."
+msgstr "Your license expired. Your settings are saved and come back with the license."
+
+#: ../../apps/store/src/orders/orders.page.tsx
+msgid "Your license is ready"
+msgstr "Your license is ready"
+
+#: ../../apps/store/src/licenses/licenses.page.tsx
+msgid "Your licenses are not available here yet"
+msgstr "Your licenses are not available here yet"
+
+#: ../../apps/store/src/account/account.complete.page.tsx
+#: ../../apps/store/src/contact/contact.page.tsx
+msgid "Your name"
+msgstr "Your name"
+
+#: ../../apps/store/src/orders/orders.page.tsx
+msgid "Your order"
+msgstr "Your order"
+
+#: ../../apps/store/src/orders/orders.page.tsx
+msgid "Your payment was refunded"
+msgstr "Your payment was refunded"
+
+#: ../../apps/store/src/auth/auth.sign-in.page.tsx
+msgid "Your sign-in did not finish. Sign in again."
+msgstr "Your sign-in did not finish. Sign in again."
+
+#: ../../apps/store/src/trials/trials.page.tsx
+msgid "Your trial is ready"
+msgstr "Your trial is ready"

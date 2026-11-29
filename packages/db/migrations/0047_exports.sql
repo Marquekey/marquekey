@@ -1,0 +1,4 @@
+ALTER TABLE "data_exports" ADD COLUMN "key_enc" text;--> statement-breakpoint
+CREATE UNIQUE INDEX "data_exports_one_running" ON "data_exports" USING btree ("vendor_id") WHERE "data_exports"."status" in ('pending', 'running');--> statement-breakpoint
+ALTER TABLE "data_exports" ADD CONSTRAINT "data_exports_key_enc_format" CHECK ("data_exports"."key_enc" ~ '^(v1|v2\.[0-9]+)\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$');--> statement-breakpoint
+ALTER TABLE "data_exports" ADD CONSTRAINT "data_exports_key_while_pending" CHECK ("data_exports"."key_enc" is null or "data_exports"."status" in ('pending', 'running'));

@@ -1,0 +1,38 @@
+---
+import type { LocaleCode } from "../infra/i18n.ts";
+import { layoutCopy, layoutLinks } from "./layout.copy.ts";
+import Language from "./layout.language.astro";
+import Logo from "./layout.logo.astro";
+
+type Props = { locale: LocaleCode; route: string; available?: readonly LocaleCode[] | undefined };
+
+const { locale, route, available } = Astro.props;
+const layout = layoutCopy[locale];
+const copy = layout.footer;
+const links = layoutLinks(locale);
+---
+<footer class="border-t border-line">
+  <div class="mk-wrap grid gap-12 py-14 md:grid-cols-[1.4fr_repeat(4,1fr)]">
+    <div class="max-w-xs">
+      <a href={links.home} aria-label={layout.brandLabel} class="flex items-center gap-2 text-ink">
+        <Logo size={24} />
+        <span class="font-[650] tracking-[-0.02em]">marquekey</span>
+      </a>
+      <p class="mt-4 text-sm leading-relaxed text-ink-muted">{copy.tagline}</p>
+    </div>
+    {links.columns.map((column) => (
+      <div>
+        <h2 class="text-sm font-semibold text-ink">{column.title}</h2>
+        <ul class="mt-4 grid gap-2.5">
+          {column.links.map((link) => (
+            <li><a href={link.href} data-contact-sales={link.contactSales} class="text-sm text-ink-muted transition-colors hover:text-ink">{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <div class="mk-wrap flex flex-col gap-4 border-t border-line py-6 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+    <p>{copy.license}</p>
+    <Language locale={locale} route={route} available={available} id="footer" />
+  </div>
+</footer>

@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+@import "../layout/layout.marquee.css";
+
+:root {
+  color-scheme: light;
+  --paper: #f4f6f9;
+  --surface: #ffffff;
+  --surface-sunk: #eaeef3;
+  --ink: #121417;
+  --ink-muted: #4f5662;
+  --line: #d9dfe7;
+  --line-strong: #b9c2ce;
+  --control: #7a8595;
+  --accent: #2f6fd8;
+  --accent-ink: #2259b8;
+  --accent-soft: #e3ecfb;
+  --on-accent: #ffffff;
+  --ok: #1f7a4d;
+  --ok-soft: #e0f1e8;
+  --warn: #8a5a00;
+  --code-bg: #121417;
+  --code-ink: #e6e9ee;
+  --code-muted: #8f98a6;
+  --code-key: #8fb4f2;
+  --code-string: #9fd8b4;
+  --code-line: #262a31;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-sunk: var(--surface-sunk);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-control: var(--control);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-code-bg: var(--code-bg);
+  --color-code-ink: var(--code-ink);
+  --color-code-muted: var(--code-muted);
+  --color-code-key: var(--code-key);
+  --color-code-string: var(--code-string);
+  --color-code-line: var(--code-line);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  html:has(#contact-sales[open]) {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility mk-display {
+  font-size: clamp(2.6rem, 1.5rem + 4.6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.042em;
+  font-weight: 680;
+  text-wrap: balance;
+}
+
+@utility mk-title {
+  font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.032em;
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+@utility mk-lead {
+  font-size: clamp(1.075rem, 1rem + 0.35vw, 1.3rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+@utility mk-wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 82rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}

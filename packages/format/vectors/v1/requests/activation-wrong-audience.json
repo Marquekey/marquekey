@@ -1,0 +1,17 @@
+{
+  "id": "requests/activation-wrong-audience",
+  "kind": "request",
+  "description": "Activation request for another product",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFjdGl2YXRpb24tcmVxdWVzdCtqd3QiLCJraWQiOiJsa2JRRjhEV1M0OGFvemt4bmktamt2cTN6ZVgxUnBFclJOUjBRSVYxb3RnIn0.eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJXODgycTV4eHU2Yk1xVkxGVWxjajIyTnJlSHctVmNWbWtDNGR6dGhkRUZrIn0sImF1ZCI6InByb2RfdmVjdG9ycyIsIm5vbmNlIjoiQnBQQkdiNjVGZ0Z2d2UwVDZfTFM0USIsImlhdCI6MTc5MjMxMDQwMCwibW9kIjoibGl2ZSIsImxraCI6ImVQTXlOOXNEZ0JoM3hmX3BuanVySUtCQm5WT2ZJRnVjZDNpNDYyaldmcVEiLCJlcG9jaCI6MX0.Nk3ZLkB2x7IbMO2lLox5Ps00hLyeROdXxPEYIUimojGPMwFU5czGXrmp8q-OZis3rdz_O1miqOQEqNB9IW31Dg",
+    "typ": "activation-request+jwt",
+    "channel": "network",
+    "product": "prod_vectors_other",
+    "mod": "live",
+    "now": 1792310460
+  },
+  "expected": {
+    "result": "error",
+    "code": "wrong_audience"
+  }
+}

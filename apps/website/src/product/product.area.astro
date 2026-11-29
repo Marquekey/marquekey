@@ -1,0 +1,40 @@
+---
+import { localeOf, localePath } from "../infra/i18n.ts";
+import { siteConfig } from "../infra/site.config.ts";
+import Layout from "../layout/layout.base.astro";
+import CtaBand from "../layout/layout.cta-band.astro";
+import Badge from "../layout/layout.edition-badge.astro";
+import PageHead from "../layout/layout.page-head.astro";
+import type { ProductArea } from "./product.catalog.ts";
+import { entriesOf } from "./product.catalog.ts";
+import { productCopy } from "./product.copy.ts";
+
+type Props = { area: ProductArea };
+
+const { area } = Astro.props;
+const locale = localeOf(Astro.url);
+const copy = productCopy[locale];
+const info = copy.areas[area];
+const entries = entriesOf(area);
+const docsHref = area === "developers" ? siteConfig.sdksUrl : siteConfig.docsUrl;
+---
+<Layout locale={locale} seo={{ title: info.seoTitle, description: info.description, route: `product/${area}` }}>
+  <PageHead title={info.name} lead={info.lead}>
+    <p class="mt-6"><a href={localePath(locale, "product")} class="text-sm font-medium text-accent-ink underline-offset-4 hover:underline">{copy.seo.title.split(" · ")[0]}</a></p>
+  </PageHead>
+  <section aria-labelledby="included-title" class="pb-20">
+    <div class="mk-wrap">
+      <h2 id="included-title" class="mk-title text-ink">{copy.included}</h2>
+      <ul class="mt-8 border-t border-ink">
+        {entries.map((entry) => (
+          <li class="grid gap-2 border-b border-line py-4 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6" data-catalog-id={entry.id}>
+            <p class="text-ink">{entry.label[locale]}</p>
+            <Badge label={copy.editions[entry.edition]} tone={entry.edition} />
+          </li>
+        ))}
+      </ul>
+      <p class="mt-8"><a href={docsHref} class="font-medium text-accent-ink underline-offset-4 hover:underline">{copy.docs}</a></p>
+    </div>
+  </section>
+  <CtaBand title={copy.cta.title} body={copy.cta.body} primary={{ label: copy.cta.primary, href: localePath(locale, "install") }} secondary={{ label: copy.cta.secondary, href: localePath(locale, "pricing") }} />
+</Layout>

@@ -1,0 +1,1 @@
+ALTER TABLE "root_keys" ADD COLUMN "sub_keys" jsonb DEFAULT '{}'::jsonb NOT NULL;

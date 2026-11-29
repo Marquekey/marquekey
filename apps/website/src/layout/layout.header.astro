@@ -1,0 +1,109 @@
+---
+import { type LocaleCode, localePath } from "../infra/i18n.ts";
+import { cloudOpen } from "../cloud/cloud.state.ts";
+import { siteConfig } from "../infra/site.config.ts";
+import { layoutCopy, layoutLinks } from "./layout.copy.ts";
+import Language from "./layout.language.astro";
+import LanguageMenu from "./layout.language-menu.astro";
+import Logo from "./layout.logo.astro";
+
+type Props = { locale: LocaleCode; route: string; available?: readonly LocaleCode[] | undefined };
+
+const { locale, route, available } = Astro.props;
+const copy = layoutCopy[locale];
+const links = layoutLinks(locale);
+const signInHref = cloudOpen ? siteConfig.cloudLoginUrl : localePath(locale, siteConfig.cloudRoute);
+
+const linkClass =
+  "h-10 items-center rounded-md px-3 text-[0.9375rem] text-ink-muted transition-colors duration-150 hover:text-ink";
+---
+<header
+  data-site-header
+  class="sticky top-0 z-40 border-b border-transparent bg-paper/85 backdrop-blur-md transition-colors duration-200 data-[scrolled]:border-line"
+>
+  <div class="mk-wrap flex h-16 items-center gap-2">
+    <a href={links.home} aria-label={copy.brandLabel} class="mr-5 flex items-center gap-2 text-ink">
+      <Logo />
+      <span class="text-[1.1rem] font-[650] tracking-[-0.02em]">marquekey</span>
+    </a>
+
+    <nav aria-label={copy.mainNavigation} class="hidden items-center md:flex">
+      {links.nav.map((item) => <a href={item.href} class={`${linkClass} inline-flex`}>{item.label}</a>)}
+      <a href={links.docs.href} class={`${linkClass} inline-flex`}>{links.docs.label}</a>
+      <a href={links.sponsors.href} class={`${linkClass} inline-flex`}>{links.sponsors.label}</a>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-1">
+      <LanguageMenu locale={locale} route={route} available={available} />
+      <a
+        href={links.repo.href}
+        aria-label={links.repo.label}
+        class="hidden size-10 items-center justify-center rounded-md text-ink-muted transition-colors duration-150 hover:text-ink lg:inline-flex"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1-.07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z" />
+        </svg>
+      </a>
+      <a
+        href={signInHref}
+        class="ml-2 hidden h-10 items-center rounded-md border border-control bg-surface px-4 text-[0.9375rem] font-medium text-ink transition-colors duration-150 hover:bg-paper md:inline-flex"
+      >
+        {copy.signIn}
+      </a>
+      <a
+        href={links.getStarted}
+        class="ml-2 hidden h-10 items-center rounded-md bg-accent px-4 text-[0.9375rem] font-medium text-on-accent transition duration-150 hover:brightness-110 active:scale-[0.98] md:inline-flex"
+      >
+        {copy.getStarted}
+      </a>
+      <button
+        type="button"
+        class="inline-flex size-11 items-center justify-center rounded-md text-ink md:hidden"
+        aria-label={copy.openMenu}
+        aria-haspopup="dialog"
+        data-menu-open
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <dialog
+    data-menu-dialog
+    aria-label={copy.mobileNavigation}
+    class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-paper p-0 text-ink"
+  >
+    <div class="flex h-full flex-col">
+      <div class="flex h-16 shrink-0 items-center justify-between px-4">
+        <span class="flex items-center gap-2 text-[1.1rem] font-[650] tracking-[-0.02em]"><Logo />marquekey</span>
+        <button type="button" class="inline-flex size-11 items-center justify-center rounded-md" aria-label={copy.closeMenu} data-menu-close>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <nav aria-label={copy.mobileNavigation} class="flex-1 overflow-y-auto px-4">
+        <ul class="grid border-t border-line">
+          {[...links.nav, links.docs, links.sponsors, links.repo].map((item) => (
+            <li class="border-b border-line">
+              <a href={item.href} data-menu-link class="flex h-14 items-center text-lg">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="shrink-0 border-t border-line px-4 pt-3">
+        <Language locale={locale} route={route} available={available} id="menu" />
+      </div>
+      <div class="grid shrink-0 gap-3 p-4">
+        <a href={signInHref} data-menu-link class="flex h-12 items-center justify-center rounded-md border border-control bg-surface text-base font-medium text-ink">
+          {copy.signIn}
+        </a>
+        <a href={links.getStarted} data-menu-link class="flex h-12 items-center justify-center rounded-md bg-accent text-base font-medium text-on-accent">
+          {copy.getStarted}
+        </a>
+      </div>
+    </div>
+  </dialog>
+</header>

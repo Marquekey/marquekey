@@ -1,0 +1,5 @@
+go test fuzz v1
+uint16(7)
+uint32(2639)
+uint16(41)
+[]byte("00000000000000")

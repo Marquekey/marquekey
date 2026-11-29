@@ -1,0 +1,177 @@
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+
+@custom-variant dark (&:where([data-color-scheme="dark"], [data-color-scheme="dark"] *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+  --color-test-mode: var(--test-mode);
+  --color-test-mode-foreground: var(--test-mode-foreground);
+  --color-live-mode: var(--live-mode);
+  --color-live-mode-foreground: var(--live-mode-foreground);
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --ease-lift: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius: 0.5rem;
+    --background: #f4f6f9;
+    --foreground: #121417;
+    --card: #ffffff;
+    --card-foreground: #121417;
+    --muted: #eaeef3;
+    --muted-foreground: #4f5662;
+    --primary: #2f6fd8;
+    --primary-foreground: #ffffff;
+    --secondary: #eaeef3;
+    --secondary-foreground: #121417;
+    --accent: #e3ecfb;
+    --accent-foreground: #1b4a9a;
+    --destructive: #c4261d;
+    --destructive-foreground: #ffffff;
+    --warning: #8a5a00;
+    --success: #1f7a4d;
+    --border: #d9dfe7;
+    --input: #7d8797;
+    --ring: #2f6fd8;
+    --link: #2259b8;
+    --dot: rgb(18 20 23 / 0.07);
+    --test-mode: #b87a00;
+    --test-mode-foreground: #140d00;
+    --live-mode: #1f7a4d;
+    --live-mode-foreground: #ffffff;
+  }
+
+  [data-color-scheme="dark"] {
+    color-scheme: dark;
+    --background: #121417;
+    --foreground: #e6e9ee;
+    --card: #181b20;
+    --card-foreground: #e6e9ee;
+    --muted: #1e2228;
+    --muted-foreground: #9aa3b0;
+    --primary: #7aa6ee;
+    --primary-foreground: #0b1018;
+    --secondary: #232831;
+    --secondary-foreground: #e6e9ee;
+    --accent: #1c2a44;
+    --accent-foreground: #b9d0f7;
+    --destructive: #f06a5f;
+    --destructive-foreground: #14090a;
+    --warning: #f0b100;
+    --success: #4cc38a;
+    --border: #272c34;
+    --input: #6b7584;
+    --ring: #8fb4f2;
+    --link: #8fb4f2;
+    --dot: rgb(230 233 238 / 0.06);
+    --test-mode: #f0b100;
+    --test-mode-foreground: #1d1400;
+    --live-mode: #4cc38a;
+    --live-mode-foreground: #06170e;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-padding-top: 4.5rem;
+    scrollbar-gutter: stable;
+  }
+
+  html:has(dialog[open]:modal) {
+    overflow: hidden;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  label,
+  summary {
+    touch-action: manipulation;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  :is(h1, h2, h3) {
+    letter-spacing: -0.02em;
+  }
+
+  dialog::backdrop {
+    background: rgb(10 12 15 / 0.5);
+    backdrop-filter: blur(2px);
+  }
+}
+
+@utility blueprint {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@utility actions-column {
+  &:has(thead th:last-child > .sr-only:only-child) :is(th, td):last-child:not([colspan]) {
+    --actions-background: var(--color-card);
+    position: sticky;
+    right: 0;
+    background-color: var(--actions-background);
+  }
+
+  &:has(thead th:last-child > .sr-only:only-child) :is(th, td):last-child:not([colspan])::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    right: 100%;
+    width: 1rem;
+    pointer-events: none;
+    background-image: linear-gradient(to left, var(--actions-background), transparent);
+  }
+
+  &:has(thead th:last-child > .sr-only:only-child) th:last-child,
+  &:has(thead th:last-child > .sr-only:only-child) tr:has(a, button):hover td:last-child:not([colspan]) {
+    --actions-background: color-mix(in oklab, var(--color-muted) 50%, var(--color-card));
+  }
+}

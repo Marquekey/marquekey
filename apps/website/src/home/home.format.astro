@@ -1,0 +1,51 @@
+---
+import { siteConfig } from "../infra/site.config.ts";
+import Marquee from "../layout/layout.marquee.astro";
+import { localeOf } from "../infra/i18n.ts";
+import { homeCopy } from "./home.copy.ts";
+
+const copy = homeCopy[localeOf(Astro.url)].format;
+const [certificate, license] = copy.parts;
+const part =
+  "inline break-all rounded-sm text-left outline-offset-2 transition-[background-color,color] duration-200 hover:bg-white/10 aria-pressed:bg-white/10";
+---
+<section id="format" class="relative overflow-hidden bg-code-bg py-24 text-code-ink lg:py-32" data-format>
+  <Marquee rows={copy.background} tone="code" class="absolute inset-x-0 bottom-8" />
+  <div class="mk-wrap relative">
+    <div class="max-w-2xl">
+      <h2 class="mk-title text-code-ink">{copy.title}</h2>
+      <p class="mk-lead mt-5 text-code-muted">{copy.lead}</p>
+    </div>
+
+    <div class="mt-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
+      <figure class="rounded-xl border border-code-line bg-code-bg p-5 sm:p-7">
+        <figcaption class="text-sm text-code-muted">{copy.exampleLabel}</figcaption>
+        <p class="mt-4 break-all font-mono text-[0.875rem] leading-7">
+          <span class="text-code-ink">{copy.prefix}</span><span class="text-code-muted">~</span><button type="button" class={`${part} text-code-key`} data-part="certificate" aria-pressed="false">{certificate?.text}</button><span class="text-code-muted">~</span><button type="button" class={`${part} text-code-string`} data-part="license" aria-pressed="true">{license?.text}</button>
+        </p>
+        <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <span class="inline-flex items-center gap-2 text-code-muted"><span class="h-0.5 w-5 bg-code-key"></span>{certificate?.name}</span>
+          <span class="inline-flex items-center gap-2 text-code-muted"><span class="h-0.5 w-5 bg-code-string"></span>{license?.name}</span>
+          <span class="text-code-muted">{copy.pick}</span>
+        </div>
+      </figure>
+      <div class="min-w-0 rounded-xl border border-code-line bg-white/[0.03]">
+        <p class="border-b border-code-line px-5 py-3 text-sm text-code-muted">{copy.decodedLabel} <span class="font-mono text-code-ink" data-format-name>{license?.name}</span></p>
+        <pre tabindex="0" class="mk-decoded overflow-x-auto px-5 py-4 font-mono text-[0.8125rem] leading-6 text-code-ink" data-format-decoded data-certificate={copy.decoded.certificate} data-license={copy.decoded.license}>{copy.decoded.license}</pre>
+      </div>
+    </div>
+
+    <div class="mt-14 grid gap-10 md:grid-cols-3">
+      {copy.points.map((point) => (
+        <div>
+          <h3 class="font-semibold text-code-ink">{point.title}</h3>
+          <p class="mt-2 leading-relaxed text-code-muted">{point.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <a href={siteConfig.formatSpecUrl} class="mt-12 inline-flex h-12 items-center rounded-md border border-code-line px-5 font-medium text-code-ink transition-colors hover:bg-white/5">
+      {copy.link}
+    </a>
+  </div>
+</section>

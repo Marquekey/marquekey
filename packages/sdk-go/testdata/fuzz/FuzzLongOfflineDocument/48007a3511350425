@@ -1,0 +1,5 @@
+go test fuzz v1
+uint16(55)
+uint32(5)
+uint16(19)
+[]byte("008A-1\r\xfa8'\x18\x80\x91$\xa4z\\\xeeZC\x8c 0")

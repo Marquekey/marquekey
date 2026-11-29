@@ -1,0 +1,16 @@
+{
+  "id": "requests/deactivation-valid",
+  "kind": "request",
+  "description": "Deactivation request as a file",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6ImRlYWN0aXZhdGlvbi1yZXF1ZXN0K2p3dCIsImtpZCI6ImxrYlFGOERXUzQ4YW96a3huaS1qa3ZxM3plWDFScEVyUk5SMFFJVjFvdGcifQ.eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJXODgycTV4eHU2Yk1xVkxGVWxjajIyTnJlSHctVmNWbWtDNGR6dGhkRUZrIn0sImF1ZCI6InByb2RfdmVjdG9ycyIsIm5vbmNlIjoiSDZHVndZcTlRWjQ1LVMyWUdaYkJnZyIsImlhdCI6MTc5MjMxMDQwMCwic3ViIjoibGljXzAxSkI3UjFOOEMiLCJlcG9jaCI6Mn0.N2oSuNYTTQGTy5IDVfv8sztqIpvDReIijNgUdJxDXMMedSXo0oe5MWVZ4s-2ENWloQDGIELRnYl5UDgvdSHVAw",
+    "typ": "deactivation-request+jwt",
+    "channel": "file",
+    "product": "prod_vectors",
+    "mod": "live",
+    "now": 1792828800
+  },
+  "expected": {
+    "result": "ok"
+  }
+}

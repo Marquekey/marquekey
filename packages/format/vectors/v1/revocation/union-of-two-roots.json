@@ -1,0 +1,57 @@
+{
+  "id": "revocation/union-of-two-roots",
+  "kind": "bundle",
+  "description": "Stored list of the second root revokes the issuer; the bundled list of the first root revokes another",
+  "input": {
+    "bundle": "mkb1~eyJhbGciOiJFZERTQSIsInR5cCI6Imlzc3Vlcitqd3QiLCJraWQiOiJqeHp3ZUhJN3NyZWtQdmNyb01kLUIxVmJ4Q0llZ0Z2b0ZiX3JCZ3Z0bktBIn0.eyJpc3MiOiJqeHp3ZUhJN3NyZWtQdmNyb01kLUIxVmJ4Q0llZ0Z2b0ZiX3JCZ3Z0bktBIiwic3ViIjoiaXNzXzAxSkI3UTJNNFg4WjNENUY2RzdIOEo5SzBNIiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImNuZiI6eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJJSmRnTnA4U1J2LXp2b2JmY3dpTnR2cTdLU1p0QW1DT2p3OXBsaXJ4LWZnIn19LCJpYXQiOjE3OTE0NDY0MDAsIm5iZiI6MTc5MTM2MDAwMCwiZXhwIjoxODIzODQ2NDAwLCJncmFjZSI6NTE4NDAwMCwiY2FwIjpbImxpY2Vuc2UuaXNzdWUiXSwiZmVhdHVyZXMiOlsiYXVkaXQiLCJyZXBvcnRzLmV4dGVuZGVkIiwic3NvIl0sImxpbWl0cyI6eyJzZWF0cyI6MjAwMCwic2VydmVycyI6MjAwfSwibWRsIjozNDU2MDAwMCwibWFjIjoxMDAwMDAwMDAwLCJuYW1lIjoiVmVjdG9ycyBJc3N1ZXIifQ.KkFlAocQFRIDYAyAzRPWpIfPc9kGlePGqRvwV0sy3Eem3bkUj01h9_LgMA8BPPEdEk3Z8UY-cGlBDXZzV54PDw~eyJhbGciOiJFZERTQSIsInR5cCI6ImxpY2Vuc2Urand0Iiwia2lkIjoiaXNzXzAxSkI3UTJNNFg4WjNENUY2RzdIOEo5SzBNIn0.eyJpc3MiOiJpc3NfMDFKQjdRMk00WDhaM0Q1RjZHN0g4SjlLME0iLCJhdWQiOiJwcm9kX3ZlY3RvcnMiLCJzdWIiOiJsaWNfMDFKQjdSMU44QyIsImp0aSI6ImRvY18wMUpCN1MzVDVWIiwibW9kIjoibGl2ZSIsImNuZiI6eyJqa3QiOiJsa2JRRjhEV1M0OGFvemt4bmktamt2cTN6ZVgxUnBFclJOUjBRSVYxb3RnIn0sImlhdCI6MTc5MjMxMDQwMCwibmJmIjoxNzkyMzEwMTAwLCJleHAiOjE3OTQ5MDI0MDAsImdyYWNlIjoxMjA5NjAwLCJjdGUiOjE4MjM4NDY0MDAsInBsYW4iOiJwbGFuXzAxSkI3UDlaM0QiLCJjdXMiOiJjdXNfMDFKQjdSMEYxUSIsImZlYXR1cmVzIjpbImF1ZGl0Iiwic3NvIl0sImxpbWl0cyI6eyJzZWF0cyI6MjUsInNlcnZlcnMiOjN9LCJ0ZXJtIjp7ImtpbmQiOiJzdWJzY3JpcHRpb24iLCJpbnRlcnZhbCI6IlAxTSJ9LCJzcmMiOiJodHRwczovL2xpY2Vuc2VzLmV4YW1wbGUuY29tIn0.xAqPdUX_S164IxGhzyz3aGMsJA9_LtD8LSGftSWG38GWVro8l-Vddq_RSXQ0Or80113ulhN9Uqv1bODyHcMRBw~eyJhbGciOiJFZERTQSIsInR5cCI6InJldm9jYXRpb24rand0Iiwia2lkIjoianh6d2VISTdzcmVrUHZjcm9NZC1CMVZieENJZWdGdm9GYl9yQmd2dG5LQSJ9.eyJpc3MiOiJqeHp3ZUhJN3NyZWtQdmNyb01kLUIxVmJ4Q0llZ0Z2b0ZiX3JCZ3Z0bktBIiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImlhdCI6MTc5MjMxMDQwMCwic2VxIjo0LCJyZXZva2VkIjpbeyJraWQiOiJpc3NfMDFKQjdRMk00WDhaM0Q1RjZHN0g4SjlLME4iLCJhdCI6MTc5MjMxMDQwMH1dfQ.1RweMxPE2SkNsUmOgMNEK8qut8jSe_gtNItpR03gvgGBcjYc53yUhu7QgviIwpaDDDZYwSpn8qcSjr0HrQ_xAQ",
+    "product": "prod_vectors",
+    "roots": [
+      "mk_pub_live_JnghRIpi-_2aKdwB1HRizwANZntc8QdBkhDy5TvDiVE",
+      "mk_pub_live_EpcIU1-IEWPilDjkvj5VhCPgPLSo6HA_imJO_TAnAP0"
+    ],
+    "instance": "lkbQF8DWS48aozkxni-jkvq3zeX1RpErRNR0QIV1otg",
+    "now": 1792310400,
+    "state": {
+      "maxIat": 0,
+      "revocations": {
+        "-Hg9SCDC4HKwgh8fyxO3lPqY1Jma_OJ2a8PKxGof7G4": {
+          "seq": 3,
+          "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InJldm9jYXRpb24rand0Iiwia2lkIjoiLUhnOVNDREM0SEt3Z2g4Znl4TzNsUHFZMUptYV9PSjJhOFBLeEdvZjdHNCJ9.eyJpc3MiOiItSGc5U0NEQzRIS3dnaDhmeXhPM2xQcVkxSm1hX09KMmE4UEt4R29mN0c0IiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImlhdCI6MTc5MjMxMDQwMCwic2VxIjozLCJyZXZva2VkIjpbeyJraWQiOiJpc3NfMDFKQjdRMk00WDhaM0Q1RjZHN0g4SjlLME0iLCJhdCI6MTc5MjMxMDQwMH1dfQ.HqpiH0_xmsUKYmuZZtXOJgArm0OxPdGFfnqj2vILX8luFGNykJYJ_-TkkHS7uO1Nv_m09GBpBy72Onx5zvo8CQ"
+        }
+      },
+      "maxIatBySub": {},
+      "maxPubByChannelName": {},
+      "recentReqs": []
+    },
+    "leafTyp": "license+jwt",
+    "revokedIssuers": []
+  },
+  "expected": {
+    "result": "expired",
+    "reason": "issuer_revoked",
+    "features": [],
+    "limits": {},
+    "plan": "plan_01JB7P9Z3D",
+    "sub": "lic_01JB7R1N8C",
+    "exp": 1794902400,
+    "graceUntil": 1796112000,
+    "warnings": [],
+    "state": {
+      "maxIat": 0,
+      "revocations": {
+        "-Hg9SCDC4HKwgh8fyxO3lPqY1Jma_OJ2a8PKxGof7G4": {
+          "seq": 3,
+          "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InJldm9jYXRpb24rand0Iiwia2lkIjoiLUhnOVNDREM0SEt3Z2g4Znl4TzNsUHFZMUptYV9PSjJhOFBLeEdvZjdHNCJ9.eyJpc3MiOiItSGc5U0NEQzRIS3dnaDhmeXhPM2xQcVkxSm1hX09KMmE4UEt4R29mN0c0IiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImlhdCI6MTc5MjMxMDQwMCwic2VxIjozLCJyZXZva2VkIjpbeyJraWQiOiJpc3NfMDFKQjdRMk00WDhaM0Q1RjZHN0g4SjlLME0iLCJhdCI6MTc5MjMxMDQwMH1dfQ.HqpiH0_xmsUKYmuZZtXOJgArm0OxPdGFfnqj2vILX8luFGNykJYJ_-TkkHS7uO1Nv_m09GBpBy72Onx5zvo8CQ"
+        },
+        "jxzweHI7srekPvcroMd-B1VbxCIegFvoFb_rBgvtnKA": {
+          "seq": 4,
+          "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InJldm9jYXRpb24rand0Iiwia2lkIjoianh6d2VISTdzcmVrUHZjcm9NZC1CMVZieENJZWdGdm9GYl9yQmd2dG5LQSJ9.eyJpc3MiOiJqeHp3ZUhJN3NyZWtQdmNyb01kLUIxVmJ4Q0llZ0Z2b0ZiX3JCZ3Z0bktBIiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImlhdCI6MTc5MjMxMDQwMCwic2VxIjo0LCJyZXZva2VkIjpbeyJraWQiOiJpc3NfMDFKQjdRMk00WDhaM0Q1RjZHN0g4SjlLME4iLCJhdCI6MTc5MjMxMDQwMH1dfQ.1RweMxPE2SkNsUmOgMNEK8qut8jSe_gtNItpR03gvgGBcjYc53yUhu7QgviIwpaDDDZYwSpn8qcSjr0HrQ_xAQ"
+        }
+      },
+      "maxIatBySub": {},
+      "maxPubByChannelName": {},
+      "recentReqs": [],
+      "maxSeenNow": 1792310400
+    }
+  }
+}

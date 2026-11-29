@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795968099000,
+      "tag": "0000_root",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795968100000,
+      "tag": "0001_root_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795968101000,
+      "tag": "0002_distribution_issuers",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795968102000,
+      "tag": "0003_root_clients_certificates",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795968103000,
+      "tag": "0004_brand_signature_type",
+      "breakpoints": true
+    }
+  ]
+}

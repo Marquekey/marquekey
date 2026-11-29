@@ -1,0 +1,16 @@
+{
+  "id": "blank",
+  "names": { "en": "Blank", "es": "En blanco", "pt-BR": "Em branco" },
+  "descriptions": {
+    "en": "An empty catalog to define your own features and limits.",
+    "es": "Un catálogo vacío para definir tus propias features y límites.",
+    "pt-BR": "Um catálogo vazio para definir seus próprios recursos e limites."
+  },
+  "catalog": { "v": 1, "features": [], "limits": [] },
+  "suggestedPlan": {
+    "code": "pro",
+    "names": { "en": "Pro", "es": "Pro", "pt-BR": "Pro" },
+    "features": [],
+    "limits": {}
+  }
+}

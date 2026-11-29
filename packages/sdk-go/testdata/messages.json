@@ -1,0 +1,114 @@
+[
+  {
+    "locale": null,
+    "feature": "sso",
+    "vendorName": "Acme",
+    "upgradeUrl": "https://acme.test/upgrade",
+    "message": "sso is not included in your Acme plan. Upgrade at https://acme.test/upgrade."
+  },
+  {
+    "locale": null,
+    "feature": "sso",
+    "vendorName": "",
+    "upgradeUrl": "",
+    "message": "sso is not included in your plan. Upgrade at."
+  },
+  {
+    "locale": "en",
+    "feature": "sso",
+    "vendorName": "Acme",
+    "upgradeUrl": "https://acme.test/upgrade",
+    "message": "sso is not included in your Acme plan. Upgrade at https://acme.test/upgrade."
+  },
+  {
+    "locale": "en",
+    "feature": "sso",
+    "vendorName": "",
+    "upgradeUrl": "",
+    "message": "sso is not included in your plan. Upgrade at."
+  },
+  {
+    "locale": "es",
+    "feature": "sso",
+    "vendorName": "Acme",
+    "upgradeUrl": "https://acme.test/upgrade",
+    "message": "sso no está incluido en tu plan de Acme. Mejora tu plan en https://acme.test/upgrade."
+  },
+  {
+    "locale": "es",
+    "feature": "sso",
+    "vendorName": "",
+    "upgradeUrl": "",
+    "message": "sso no está incluido en tu plan de. Mejora tu plan en."
+  },
+  {
+    "locale": "pt-BR",
+    "feature": "sso",
+    "vendorName": "Acme",
+    "upgradeUrl": "https://acme.test/upgrade",
+    "message": "sso não está incluído no seu plano de Acme. Faça upgrade em https://acme.test/upgrade."
+  },
+  {
+    "locale": "pt-BR",
+    "feature": "sso",
+    "vendorName": "",
+    "upgradeUrl": "",
+    "message": "sso não está incluído no seu plano de. Faça upgrade em."
+  },
+  {
+    "locale": "pt",
+    "feature": "sso",
+    "vendorName": "Acme",
+    "upgradeUrl": "https://acme.test/upgrade",
+    "message": "sso não está incluído no seu plano de Acme. Faça upgrade em https://acme.test/upgrade."
+  },
+  {
+    "locale": "pt",
+    "feature": "sso",
+    "vendorName": "",
+    "upgradeUrl": "",
+    "message": "sso não está incluído no seu plano de. Faça upgrade em."
+  },
+  {
+    "locale": "es-MX",
+    "feature": "sso",
+    "vendorName": "Acme",
+    "upgradeUrl": "https://acme.test/upgrade",
+    "message": "sso no está incluido en tu plan de Acme. Mejora tu plan en https://acme.test/upgrade."
+  },
+  {
+    "locale": "es-MX",
+    "feature": "sso",
+    "vendorName": "",
+    "upgradeUrl": "",
+    "message": "sso no está incluido en tu plan de. Mejora tu plan en."
+  },
+  {
+    "locale": "pt_br",
+    "feature": "sso",
+    "vendorName": "Acme",
+    "upgradeUrl": "https://acme.test/upgrade",
+    "message": "sso não está incluído no seu plano de Acme. Faça upgrade em https://acme.test/upgrade."
+  },
+  {
+    "locale": "pt_br",
+    "feature": "sso",
+    "vendorName": "",
+    "upgradeUrl": "",
+    "message": "sso não está incluído no seu plano de. Faça upgrade em."
+  },
+  {
+    "locale": "fr",
+    "feature": "sso",
+    "vendorName": "Acme",
+    "upgradeUrl": "https://acme.test/upgrade",
+    "message": "sso is not included in your Acme plan. Upgrade at https://acme.test/upgrade."
+  },
+  {
+    "locale": "fr",
+    "feature": "sso",
+    "vendorName": "",
+    "upgradeUrl": "",
+    "message": "sso is not included in your plan. Upgrade at."
+  }
+]

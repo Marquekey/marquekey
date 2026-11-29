@@ -1,0 +1,83 @@
+---
+import { localeOf } from "../infra/i18n.ts";
+import { siteConfig } from "../infra/site.config.ts";
+import Layout from "../layout/layout.base.astro";
+import { sponsorCopy } from "./sponsor.copy.ts";
+import { paypalReady, sponsorLinks, sponsorTiers } from "./sponsor.data.ts";
+import Wall from "./sponsor.wall.astro";
+
+const locale = localeOf(Astro.url);
+const content = sponsorCopy[locale];
+const copy = content.page;
+const primaryButton =
+  "inline-flex h-12 items-center justify-center rounded-md bg-accent px-5 font-medium text-on-accent transition duration-150 hover:brightness-110 active:scale-[0.98]";
+const secondaryButton =
+  "inline-flex h-12 items-center justify-center rounded-md border border-control bg-surface px-5 font-medium text-ink transition-colors duration-150 hover:border-ink";
+---
+<Layout locale={locale} seo={{ ...content.seo, route: "sponsors" }}>
+  <section class="mk-wrap pb-16 pt-20 lg:pb-20 lg:pt-28">
+    <h1 class="mk-display max-w-[16ch] text-ink">{copy.title}</h1>
+    <p class="mk-lead mt-6 max-w-2xl text-ink-muted">{copy.lead}</p>
+
+    <div class="mt-12 grid gap-4 border-y border-line py-6 md:grid-cols-[1fr_auto] md:items-center md:gap-10">
+      <div class="max-w-3xl">
+        <h2 class="font-semibold tracking-[-0.01em] text-ink">{copy.boundaryTitle}</h2>
+        <p class="mt-1.5 leading-relaxed text-ink-muted">{copy.boundaryBody}</p>
+      </div>
+      <a href={`mailto:${siteConfig.salesEmail}`} data-contact-sales="sponsors-support" data-contact-sales-interest="self-hosted-enterprise" class="font-medium whitespace-nowrap text-accent-ink underline-offset-4 hover:underline">{copy.boundaryAction}</a>
+    </div>
+  </section>
+
+  <section id="ways" aria-labelledby="ways-title" class="pb-20 lg:pb-28">
+    <div class="mk-wrap">
+      <h2 id="ways-title" class="sr-only">{copy.waysTitle}</h2>
+      <div class="grid gap-6 lg:grid-cols-2">
+        {paypalReady && (
+        <div class="flex min-w-0 flex-col rounded-xl border border-line-strong bg-surface p-6 sm:p-8">
+          <h3 class="text-xl font-semibold tracking-[-0.015em] text-ink">{copy.oneTime.title}</h3>
+          <p class="mt-2 leading-relaxed text-ink-muted">{copy.oneTime.body}</p>
+          <div class="mt-auto pt-8">
+            <a href={sponsorLinks.paypal} class={secondaryButton}>{copy.oneTime.action}</a>
+          </div>
+        </div>
+        )}
+
+        <div class="flex min-w-0 flex-col rounded-xl border border-line-strong bg-surface p-6 sm:p-8">
+          <h3 class="text-xl font-semibold tracking-[-0.015em] text-ink">{copy.monthly.title}</h3>
+          <p class="mt-2 leading-relaxed text-ink-muted">{copy.monthly.body}</p>
+          <div class="mt-auto flex flex-wrap gap-3 pt-8">
+            <a href={sponsorLinks.githubSponsors} class={primaryButton}>{copy.monthly.githubAction}</a>
+            <a href={sponsorLinks.openCollective} class={secondaryButton}>{copy.monthly.openCollectiveAction}</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-20 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div>
+          <h2 class="mk-title text-ink">{copy.tiersTitle}</h2>
+          <p class="mk-lead mt-5 text-ink-muted">{copy.tiersLead}</p>
+        </div>
+        <ol class="border-t border-ink">
+          {sponsorTiers.map((tier) => (
+            <li class="grid gap-1.5 border-b border-line py-5 sm:grid-cols-[12rem_1fr] sm:gap-6">
+              <span class="text-lg font-semibold tracking-[-0.01em] text-ink">{copy.tiers[tier.id].name}</span>
+              <span class="leading-relaxed text-ink-muted sm:pt-0.5">{copy.tiers[tier.id].recognition}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="mt-16 grid gap-6 text-[0.9375rem] leading-relaxed text-ink-muted md:grid-cols-2 md:gap-10">
+        <div>
+          <h3 class="font-semibold text-ink">{copy.anonymousTitle}</h3>
+          <p class="mt-1.5">{copy.anonymousBody}</p>
+        </div>
+        <p class="md:pt-7">
+          {copy.changeBody} <a href={content.contactHref} class="font-medium text-accent-ink underline-offset-4 hover:underline">{sponsorLinks.contactEmail}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Wall />
+</Layout>

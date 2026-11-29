@@ -1,0 +1,16 @@
+{
+  "id": "requests/trial-claim-valid",
+  "kind": "request",
+  "description": "Trial claim over the network",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InRyaWFsLWNsYWltK2p3dCIsImtpZCI6ImxrYlFGOERXUzQ4YW96a3huaS1qa3ZxM3plWDFScEVyUk5SMFFJVjFvdGcifQ.eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJXODgycTV4eHU2Yk1xVkxGVWxjajIyTnJlSHctVmNWbWtDNGR6dGhkRUZrIn0sImF1ZCI6InByb2RfdmVjdG9ycyIsIm5vbmNlIjoiVHpORV9xc1I0NE9yNFZzcXBrc0ttQSIsImlhdCI6MTc5MjMxMDQwMH0.H9ZFSZmQDRNNJDPTCxP04VUuh4uym2f_zjFEeVywCHptY5RlWlPnV6AREgnBssSxGDyegQqVTw2yw-9XSJ7XAA",
+    "typ": "trial-claim+jwt",
+    "channel": "network",
+    "product": "prod_vectors",
+    "mod": "live",
+    "now": 1792310460
+  },
+  "expected": {
+    "result": "ok"
+  }
+}

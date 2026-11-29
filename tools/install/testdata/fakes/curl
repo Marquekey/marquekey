@@ -1,0 +1,17 @@
+#!/bin/sh
+printf 'curl %s\n' "$*" >>/state/calls
+out=""
+url=""
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    -o) out=$2; shift ;;
+    http://* | https://*) url=$1 ;;
+  esac
+  shift
+done
+case "$url" in
+  http://127.0.0.1:4100/readyz) [ -f /state/running/server ] && exit 0; exit 7 ;;
+esac
+path=/state/www/${url#*://}
+[ -f "$path" ] || exit 22
+cp "$path" "$out"

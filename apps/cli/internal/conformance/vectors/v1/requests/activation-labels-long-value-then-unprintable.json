@@ -1,0 +1,17 @@
+{
+  "id": "requests/activation-labels-long-value-then-unprintable",
+  "kind": "request",
+  "description": "Activation request whose labels have a value of 65 characters and then a non-printable value: malformed",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFjdGl2YXRpb24tcmVxdWVzdCtqd3QiLCJraWQiOiJsa2JRRjhEV1M0OGFvemt4bmktamt2cTN6ZVgxUnBFclJOUjBRSVYxb3RnIn0.eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJXODgycTV4eHU2Yk1xVkxGVWxjajIyTnJlSHctVmNWbWtDNGR6dGhkRUZrIn0sImF1ZCI6InByb2RfdmVjdG9ycyIsIm5vbmNlIjoiYlJSVVpoandXWTNXQi0tTEowQm1VZyIsImlhdCI6MTc5MjMxMDQwMCwibW9kIjoibGl2ZSIsImxraCI6ImVQTXlOOXNEZ0JoM3hmX3BuanVySUtCQm5WT2ZJRnVjZDNpNDYyaldmcVEiLCJlcG9jaCI6MSwibGFiZWxzIjp7InJlZ2lvbiI6InZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2Iiwiem9uZSI6ImFcdTAwMDEifX0.1ANGfF8idVjrdtxcsrCGCo01ZLwN68NygmzfiNC22RAt_l0y2nRY-uZdx43fNKGyGzg3fc17wwm5mFVWcM4FDw",
+    "typ": "activation-request+jwt",
+    "channel": "network",
+    "product": "prod_vectors",
+    "mod": "live",
+    "now": 1792310460
+  },
+  "expected": {
+    "result": "error",
+    "code": "malformed"
+  }
+}

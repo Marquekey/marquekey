@@ -1,0 +1,8 @@
+---
+import { localeOf } from "../infra/i18n.ts";
+import Article from "../layout/layout.article.astro";
+import { securityCopy } from "./security.copy.ts";
+
+const locale = localeOf(Astro.url);
+---
+<Article copy={securityCopy[locale]} route="security" locale={locale} />

@@ -1,0 +1,29 @@
+{
+  "name": "@marquekey/cli",
+  "version": "0.1.0",
+  "description": "Marquekey command line",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "bin": {
+    "marquekey": "bin/marquekey.js"
+  },
+  "files": [
+    "bin/marquekey.js",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marquekey/marquekey.git",
+    "directory": "apps/cli/npm"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "optionalDependencies": {
+    "@marquekey/cli-linux-x64": "0.1.0",
+    "@marquekey/cli-linux-arm64": "0.1.0",
+    "@marquekey/cli-darwin-arm64": "0.1.0"
+  }
+}

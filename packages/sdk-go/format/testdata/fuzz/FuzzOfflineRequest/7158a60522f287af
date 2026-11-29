@@ -1,0 +1,3 @@
+go test fuzz v1
+string("A07rr77rr77rr77rr700..")
+uint16(136)

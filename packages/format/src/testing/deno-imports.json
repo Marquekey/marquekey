@@ -1,0 +1,9 @@
+{
+  "imports": {
+    "bun:test": "./bun-test.node.ts",
+    "@marquekey/format/verify": "../verify.ts",
+    "@marquekey/format/sign": "../sign.ts",
+    "@marquekey/format/schemas": "../schemas.ts",
+    "@marquekey/format/verifier-errors": "../verifier-errors.ts"
+  }
+}

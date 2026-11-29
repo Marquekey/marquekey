@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-11-03T01:49:49.656Z",
+  "assumptionsAsOf": "2026-11-02",
+  "scales": [
+    {
+      "licenses": 1000,
+      "days": 2,
+      "isMeasured": true,
+      "estimatedFrom": null,
+      "note": null,
+      "seconds": 84.09538562499999,
+      "rssPeakMb": 335.3447570800781,
+      "perThousand": {
+        "apiCpuSecondsPerDay": 16.497201463414637,
+        "workerCpuSecondsPerDay": 0.014147317073170733,
+        "egressBytesPerDay": 3821463.4146341467,
+        "ioBlocksPerDay": 7498.033477038873,
+        "walBytesPerDay": 12140019.024390245,
+        "dbBaseBytes": 12632064,
+        "dbGrowthBytesPerDay": 4815911.024390244
+      },
+      "operations": {
+        "refreshes": 2050,
+        "heartbeats": 2050,
+        "activations": 100,
+        "refreshResponseBytes": 4971250,
+        "heartbeatResponseBytes": 1580550,
+        "activationResponseBytes": 243400
+      }
+    },
+    {
+      "licenses": 10000,
+      "days": 2,
+      "isMeasured": true,
+      "estimatedFrom": null,
+      "note": null,
+      "seconds": 856.228404208,
+      "rssPeakMb": 666.8762588500977,
+      "perThousand": {
+        "apiCpuSecondsPerDay": 17.336433463414632,
+        "workerCpuSecondsPerDay": 0.003480439024390244,
+        "egressBytesPerDay": 3821463.4146341463,
+        "ioBlocksPerDay": 7542.837973990091,
+        "walBytesPerDay": 17916175.12195122,
+        "dbBaseBytes": 9575099.200000001,
+        "dbGrowthBytesPerDay": 3172426.3804878048
+      },
+      "operations": {
+        "refreshes": 20500,
+        "heartbeats": 20500,
+        "activations": 1000,
+        "refreshResponseBytes": 49712500,
+        "heartbeatResponseBytes": 15805500,
+        "activationResponseBytes": 2434000
+      }
+    },
+    {
+      "licenses": 100000,
+      "days": 2,
+      "isMeasured": false,
+      "estimatedFrom": 10000,
+      "note": "not run: linear from the largest measured scale",
+      "seconds": 0,
+      "rssPeakMb": null,
+      "perThousand": {
+        "apiCpuSecondsPerDay": 17.336433463414632,
+        "workerCpuSecondsPerDay": 0.014147317073170733,
+        "egressBytesPerDay": 3821463.4146341467,
+        "ioBlocksPerDay": 7542.837973990091,
+        "walBytesPerDay": 17916175.12195122,
+        "dbBaseBytes": 12632064,
+        "dbGrowthBytesPerDay": 4815911.024390244
+      },
+      "operations": {
+        "refreshes": 20500,
+        "heartbeats": 20500,
+        "activations": 1000,
+        "refreshResponseBytes": 49712500,
+        "heartbeatResponseBytes": 15805500,
+        "activationResponseBytes": 2434000
+      }
+    }
+  ],
+  "referenceLicenses": 10000,
+  "costPerThousandCents": {
+    "compute": 1.4051452529358623,
+    "postgres": 54.9175935414965,
+    "egress": 1.0317951219512196,
+    "email": 0.5,
+    "tls": 0
+  }
+}

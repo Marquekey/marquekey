@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "branding.v1"
+    },
+    "locale": {
+      "type": "string",
+      "maxLength": 35,
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "colors": {
+      "type": "object",
+      "properties": {
+        "light": {
+          "type": "object",
+          "properties": {
+            "primary": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "accent": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "background": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "foreground": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          },
+          "required": ["primary", "accent", "background", "foreground"]
+        },
+        "dark": {
+          "type": "object",
+          "properties": {
+            "primary": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "accent": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "background": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "foreground": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          },
+          "required": ["primary", "accent", "background", "foreground"]
+        }
+      },
+      "required": ["light", "dark"]
+    },
+    "logos": {
+      "type": "object",
+      "properties": {
+        "light": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dark": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "favicon": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": ["light", "dark", "favicon"]
+    },
+    "links": {
+      "type": "object",
+      "properties": {
+        "storeUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "portalUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supportUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "salesContactUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": ["storeUrl", "portalUrl", "supportUrl", "salesContactUrl"]
+    },
+    "texts": {
+      "type": "object",
+      "properties": {
+        "sdk.expired": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "sdk.grace": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "sdk.featureNotLicensed": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "sdk.instanceLimitReached": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "sdk.unlicensed": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "required": ["sdk.expired", "sdk.grace", "sdk.featureNotLicensed", "sdk.instanceLimitReached", "sdk.unlicensed"]
+    }
+  },
+  "required": ["schema", "locale", "name", "colors", "logos", "links", "texts"]
+}

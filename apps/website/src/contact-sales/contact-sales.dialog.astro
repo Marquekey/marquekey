@@ -1,0 +1,139 @@
+---
+import { INTERESTS, PLANS, SCALE, TEAM_SIZES } from "./contact-sales.fields.ts";
+import type { LocaleCode } from "../infra/i18n.ts";
+import { siteConfig } from "../infra/site.config.ts";
+import { contactSalesCopy } from "./contact-sales.copy.ts";
+import { TEXT_LIMITS } from "./contact-sales.form.ts";
+
+type Props = { locale: LocaleCode };
+
+const { locale } = Astro.props;
+const copy = contactSalesCopy[locale];
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
+
+const labelClass = "block text-sm font-medium text-ink";
+const controlClass =
+  "mt-1.5 block w-full rounded-md border border-line-strong bg-surface px-3 text-[0.9375rem] text-ink transition-colors duration-150 hover:border-ink-muted aria-[invalid=true]:border-warn";
+const errorClass = "mt-1.5 text-sm text-warn empty:hidden";
+
+const selects = [
+  { name: "teamSize", label: copy.teamSize.label, placeholder: copy.teamSize.placeholder, ids: TEAM_SIZES, options: copy.teamSize.options as Record<string, string>, required: true },
+  { name: "scale", label: copy.scale.label, placeholder: copy.scale.placeholder, ids: SCALE.options, options: copy.scale.options as Record<string, string>, required: false },
+];
+const texts = [
+  { name: "email", label: copy.email, type: "email", autocomplete: "email" },
+  { name: "company", label: copy.company, type: "text", autocomplete: "organization" },
+] as const;
+---
+<dialog
+  id="contact-sales"
+  aria-labelledby="contact-sales-title"
+  data-contact-sales-dialog
+  data-turnstile-site-key={siteKey}
+  data-sales-email={siteConfig.salesEmail}
+  class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden border-0 bg-paper p-0 text-ink backdrop:bg-ink/40 sm:m-auto sm:h-fit sm:max-h-[calc(100dvh-3rem)] sm:w-[min(38rem,calc(100vw-3rem))] sm:rounded-xl sm:border sm:border-line sm:shadow-2xl"
+>
+  <div class="flex h-full max-h-[inherit] flex-col">
+    <div class="flex shrink-0 items-start justify-between gap-4 border-b border-line px-4 py-4 sm:px-6">
+      <div>
+        <h2 id="contact-sales-title" class="text-xl font-semibold tracking-[-0.01em] text-ink">{copy.title}</h2>
+        <p class="mt-1 text-[0.9375rem] leading-relaxed text-ink-muted" data-contact-sales-lead>{copy.lead}</p>
+      </div>
+      <button type="button" class="-mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-md text-ink-muted hover:text-ink" aria-label={copy.close} data-contact-sales-close>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6">
+      <form novalidate class="grid gap-5" data-contact-sales-form>
+        <div>
+          <label for="cs-plan" class={labelClass}>{copy.plan.label}<span class="font-normal text-ink-muted"> ({copy.optional})</span></label>
+          <select id="cs-plan" name="plan" aria-describedby="cs-error-plan" class={`${controlClass} h-11`}>
+            <option value="">{copy.plan.placeholder}</option>
+            {PLANS.map((id) => <option value={id}>{copy.plan.options[id]}</option>)}
+          </select>
+          <p id="cs-error-plan" class={errorClass} data-error-for="plan"></p>
+        </div>
+
+        <div>
+          <label for="cs-interest" class={labelClass}>{copy.interest.label}</label>
+          <select id="cs-interest" name="interest" required aria-describedby="cs-error-interest" class={`${controlClass} h-11`}>
+            <option value="">{copy.interest.placeholder}</option>
+            {INTERESTS.map((id) => <option value={id}>{copy.interest.options[id]}</option>)}
+          </select>
+          <p id="cs-error-interest" class={errorClass} data-error-for="interest"></p>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          {[
+            { name: "firstName", label: copy.firstName, autocomplete: "given-name" },
+            { name: "lastName", label: copy.lastName, autocomplete: "family-name" },
+          ].map((field) => (
+            <div>
+              <label for={`cs-${field.name}`} class={labelClass}>{field.label}</label>
+              <input id={`cs-${field.name}`} name={field.name} type="text" required autocomplete={field.autocomplete} maxlength={TEXT_LIMITS[field.name as "firstName"]} aria-describedby={`cs-error-${field.name}`} class={`${controlClass} h-11`} />
+              <p id={`cs-error-${field.name}`} class={errorClass} data-error-for={field.name}></p>
+            </div>
+          ))}
+        </div>
+
+        {texts.map((field) => (
+          <div>
+            <label for={`cs-${field.name}`} class={labelClass}>{field.label}</label>
+            <input id={`cs-${field.name}`} name={field.name} type={field.type} required autocomplete={field.autocomplete} maxlength={TEXT_LIMITS[field.name as "email"]} aria-describedby={`cs-error-${field.name}`} class={`${controlClass} h-11`} />
+            <p id={`cs-error-${field.name}`} class={errorClass} data-error-for={field.name}></p>
+          </div>
+        ))}
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          {selects.map((field) => (
+            <div>
+              <label for={`cs-${field.name}`} class={labelClass}>
+                {field.label}
+                {!field.required && <span class="font-normal text-ink-muted"> ({copy.optional})</span>}
+              </label>
+              <select id={`cs-${field.name}`} name={field.name} required={field.required} aria-describedby={`cs-error-${field.name}`} class={`${controlClass} h-11`}>
+                <option value="">{field.placeholder}</option>
+                {field.ids.map((id) => <option value={id}>{field.options[id]}</option>)}
+              </select>
+              <p id={`cs-error-${field.name}`} class={errorClass} data-error-for={field.name}></p>
+            </div>
+          ))}
+        </div>
+
+        <div>
+          <label for="cs-message" class={labelClass}>{copy.message}</label>
+          <textarea id="cs-message" name="message" required rows="5" maxlength={TEXT_LIMITS.message} aria-describedby="cs-error-message" class={`${controlClass} py-2.5 leading-relaxed`}></textarea>
+          <p id="cs-error-message" class={errorClass} data-error-for="message"></p>
+        </div>
+
+        <div aria-hidden="true" class="absolute -left-[9999px] size-px overflow-hidden">
+          <label for="cs-website">{copy.honeypot}</label>
+          <input id="cs-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="min-h-[65px] empty:min-h-0" data-turnstile></div>
+
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <button type="submit" class="inline-flex h-11 items-center justify-center rounded-md bg-accent px-5 text-[0.9375rem] font-medium text-on-accent transition hover:brightness-110 active:scale-[0.98] disabled:cursor-wait disabled:opacity-70 motion-reduce:transition-none motion-reduce:active:scale-100" data-contact-sales-submit>
+            {copy.submit}
+          </button>
+          <p role="status" aria-live="polite" class="text-sm text-ink-muted" data-contact-sales-status></p>
+        </div>
+      </form>
+
+      <div hidden tabindex="-1" class="py-6 outline-none" data-contact-sales-success>
+        <p class="text-lg font-semibold text-ink" data-contact-sales-success-title></p>
+        <p class="mt-2 leading-relaxed text-ink-muted" data-contact-sales-success-body></p>
+        <button type="button" class="mt-6 inline-flex h-11 items-center rounded-md border border-line-strong bg-surface px-5 text-[0.9375rem] font-medium text-ink hover:border-ink" data-contact-sales-close>
+          {copy.close}
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script>
+  import "./contact-sales.client.ts";
+</script>

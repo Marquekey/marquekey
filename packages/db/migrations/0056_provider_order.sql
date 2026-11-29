@@ -1,0 +1,2 @@
+ALTER TABLE "orders" DROP CONSTRAINT "orders_provider_id_external_purchase_ref";--> statement-breakpoint
+ALTER TABLE "orders" ADD CONSTRAINT "orders_external_purchase_ref_provider" CHECK ("orders"."external_purchase_ref" is null or "orders"."provider_id" is not null);

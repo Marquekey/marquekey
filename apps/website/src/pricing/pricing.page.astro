@@ -1,0 +1,186 @@
+---
+import { localeByCode, localeOf, localePath } from "../infra/i18n.ts";
+import { siteConfig } from "../infra/site.config.ts";
+import Layout from "../layout/layout.base.astro";
+import CtaBand from "../layout/layout.cta-band.astro";
+import PageHead from "../layout/layout.page-head.astro";
+import { cloudOpen } from "../cloud/cloud.state.ts";
+import { entryById } from "../product/product.catalog.ts";
+import { pricingCopy } from "./pricing.copy.ts";
+import { cloudCoverage, comparedCapabilities, planCapabilities, pricing } from "./pricing.data.ts";
+
+const locale = localeOf(Astro.url);
+const copy = pricingCopy[locale];
+const numbers = new Intl.NumberFormat(localeByCode(locale).numbers);
+const cloudHref = cloudOpen ? siteConfig.cloudSignupUrl : localePath(locale, siteConfig.cloudRoute);
+const compared = comparedCapabilities();
+const caps = (key: "team" | "business" | "custom") => new Set(planCapabilities(key));
+const matrix = { team: caps("team"), business: caps("business"), custom: caps("custom") };
+const cloudPlanName = (key: string) => copy.cloud.plans[key as keyof typeof copy.cloud.plans];
+const jsonLd = [
+  {
+    "@type": "FAQPage",
+    mainEntity: copy.faq.items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  },
+  { "@type": "SoftwareApplication", name: "marquekey", applicationCategory: "DeveloperApplication", operatingSystem: "Linux" },
+];
+const cardClass = "flex min-w-0 flex-col rounded-xl border border-line-strong bg-surface p-6";
+const buttonClass =
+  "inline-flex h-11 items-center justify-center rounded-md border border-control bg-surface px-4 font-medium text-ink transition-colors duration-150 hover:border-ink";
+---
+<Layout locale={locale} seo={{ ...copy.seo, route: "pricing", jsonLd }}>
+  <PageHead title={copy.title} lead={copy.lead} />
+
+  <nav aria-label={copy.tabs.label} class="mk-wrap flex gap-2 pb-10">
+    <a href="#self-hosted" class="inline-flex h-10 items-center rounded-md border border-control bg-surface px-4 text-[0.9375rem] font-medium text-ink hover:border-ink">{copy.tabs.selfHosted}</a>
+    <a href="#cloud" class="inline-flex h-10 items-center rounded-md border border-control bg-surface px-4 text-[0.9375rem] font-medium text-ink hover:border-ink">{copy.tabs.cloud}</a>
+  </nav>
+
+  <section id="self-hosted" aria-labelledby="self-hosted-title" class="pb-20">
+    <div class="mk-wrap">
+      <h2 id="self-hosted-title" class="mk-title text-ink">{copy.selfHosted.title}</h2>
+      <p class="mk-lead mt-4 max-w-2xl text-ink-muted">{copy.selfHosted.lead}</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        {pricing.selfHosted.map((plan) => {
+          const info = copy.selfHosted.plans[plan.key];
+          const own = plan.features;
+          return (
+            <article class={cardClass} data-plan={plan.key}>
+              <h3 class="text-xl font-semibold tracking-[-0.015em] text-ink">{info.name}</h3>
+              <p class="mt-1 text-sm text-ink-muted">{info.audience}</p>
+              <p class="mt-6 text-2xl font-semibold tracking-[-0.02em] text-ink" data-price={plan.free ? "free" : "sales"}>{plan.free ? copy.free : copy.quote}</p>
+              {plan.free || plan.key === "custom" ? null : <p class="text-sm text-ink-muted">{copy.perInstance}</p>}
+              <p class="mt-3 text-sm text-ink-muted">{copy.support[plan.support]}</p>
+              <p class="mt-6 text-[0.9375rem] leading-relaxed text-ink-muted">{info.includes}</p>
+              {own.length > 0 && (
+                <ul class="mt-3 grid gap-2 text-[0.9375rem] text-ink">
+                  {own.map((id) => (
+                    <li class="flex gap-2.5"><span class="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent"></span>{entryById(id).label[locale]}</li>
+                  ))}
+                  {plan.key === "custom" && <li class="flex gap-2.5"><span class="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent"></span>{copy.selfHosted.plans.custom.extra}</li>}
+                </ul>
+              )}
+              <div class="mt-auto pt-8">
+                {plan.key === "community" ? (
+                  <a href={localePath(locale, "install")} class={buttonClass}>{copy.selfHosted.plans.community.action}</a>
+                ) : (
+                  <a href={`mailto:${siteConfig.salesEmail}`} data-contact-sales={`pricing-${plan.key}`} data-contact-sales-plan={plan.contactPlan} class={buttonClass}>{copy.contactSales}</a>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <h3 class="mt-20 text-xl font-semibold tracking-[-0.015em] text-ink">{copy.compare.title}</h3>
+      <div class="mt-6 overflow-x-auto" role="region" aria-label={copy.compare.caption} tabindex="0">
+        <table class="w-full min-w-[44rem] border-collapse text-left text-[0.9375rem]">
+          <caption class="sr-only">{copy.compare.caption}</caption>
+          <thead>
+            <tr class="border-b border-ink text-sm text-ink-muted">
+              <th scope="col" class="py-3 pr-4 font-medium">{copy.compare.feature}</th>
+              <th scope="col" class="px-3 py-3 font-medium">{copy.compare.community}</th>
+              <th scope="col" class="px-3 py-3 font-medium">{copy.compare.team}</th>
+              <th scope="col" class="px-3 py-3 font-medium">{copy.compare.business}</th>
+              <th scope="col" class="px-3 py-3 font-medium">{copy.compare.custom}</th>
+              <th scope="col" class="px-3 py-3 font-medium">{copy.compare.cloud}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {compared.map((id) => {
+              const coverage = cloudCoverage(id);
+              const cell = (on: boolean) => (on ? copy.compare.included : copy.compare.notIncluded);
+              return (
+                <tr class="border-b border-line">
+                  <th scope="row" class="py-3 pr-4 font-normal text-ink">{entryById(id).label[locale]}</th>
+                  <td class="px-3 py-3 text-ink-muted">{cell(false)}</td>
+                  <td class="px-3 py-3 text-ink-muted">{cell(matrix.team.has(id))}</td>
+                  <td class="px-3 py-3 text-ink-muted">{cell(matrix.business.has(id))}</td>
+                  <td class="px-3 py-3 text-ink-muted">{cell(matrix.custom.has(id))}</td>
+                  <td class="px-3 py-3 text-ink-muted">{coverage === "all" ? copy.compare.allPlans : coverage === "scale" ? copy.compare.scalePlan : copy.compare.managed}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="cloud" aria-labelledby="cloud-title" class="border-t border-line py-20">
+    <div class="mk-wrap">
+      <h2 id="cloud-title" class="mk-title text-ink">{copy.cloud.title}</h2>
+      <p class="mk-lead mt-4 max-w-2xl text-ink-muted">{copy.cloud.lead}</p>
+      <p class="mt-3 max-w-2xl text-sm text-ink-muted">{copy.cloud.activeLicenses}: {copy.cloud.activeDefinition}</p>
+      <div class="mt-10 overflow-x-auto" role="region" aria-label={copy.cloud.tablePlans} tabindex="0">
+        <table class="w-full min-w-[52rem] border-collapse text-left text-[0.9375rem]">
+          <caption class="sr-only">{copy.cloud.title}</caption>
+          <thead>
+            <tr class="border-b border-ink text-sm text-ink-muted">
+              <th scope="col" class="py-3 pr-4 font-medium">{copy.cloud.columns.plan}</th>
+              <th scope="col" class="px-3 py-3 font-medium">{copy.cloud.columns.licenses}</th>
+              <th scope="col" class="px-3 py-3 font-medium">{copy.cloud.columns.products}</th>
+              <th scope="col" class="px-3 py-3 font-medium">{copy.cloud.columns.users}</th>
+              <th scope="col" class="px-3 py-3 font-medium">{copy.cloud.columns.domains}</th>
+              <th scope="col" class="px-3 py-3 font-medium">{copy.cloud.columns.poweredBy}</th>
+              <th scope="col" class="px-3 py-3 font-medium">{copy.cloud.columns.support}</th>
+              <th scope="col" class="px-3 py-3 font-medium">{copy.cloud.columns.sla}</th>
+              <th scope="col" class="px-3 py-3 font-medium">{copy.cloud.columns.price}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pricing.cloud.map((plan) => {
+              const count = (value: number | null) => (value === null ? copy.cloud.unlimited : numbers.format(value));
+              return (
+                <tr class="border-b border-line" data-plan={plan.key}>
+                  <th scope="row" class="py-3 pr-4 font-semibold text-ink">{cloudPlanName(plan.key)}</th>
+                  <td class="px-3 py-3 text-ink-muted">{count(plan.activeLicenses)}</td>
+                  <td class="px-3 py-3 text-ink-muted">{count(plan.products)}</td>
+                  <td class="px-3 py-3 text-ink-muted">{count(plan.users)}</td>
+                  <td class="px-3 py-3 text-ink-muted">{count(plan.customDomains)}</td>
+                  <td class="px-3 py-3 text-ink-muted">{plan.poweredBy ? copy.cloud.yes : copy.cloud.no}</td>
+                  <td class="px-3 py-3 text-ink-muted">{copy.support[plan.support]}</td>
+                  <td class="px-3 py-3 text-ink-muted">{plan.sla ? copy.cloud.yes : copy.cloud.no}</td>
+                  <td class="px-3 py-3 font-medium text-ink" data-price={plan.free ? "free" : "sales"}>
+                    {plan.free ? copy.free : (
+                      <a href={`mailto:${siteConfig.salesEmail}`} data-contact-sales={`pricing-cloud-${plan.key}`} data-contact-sales-plan={plan.contactPlan} class="text-accent-ink underline-offset-4 hover:underline">{copy.contactSales}</a>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <ul class="mt-6 grid max-w-3xl gap-2 text-[0.9375rem] text-ink-muted">
+        {copy.cloud.notes.map((note) => <li class="flex gap-2.5"><span class="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent"></span>{note}</li>)}
+      </ul>
+      <a href={cloudHref} class="mt-8 inline-flex h-12 items-center rounded-md bg-accent px-5 font-medium text-on-accent transition duration-150 hover:brightness-110 active:scale-[0.98]">{copy.cloud.start}</a>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title" class="border-t border-line py-20">
+    <div class="mk-wrap max-w-4xl">
+      <h2 id="faq-title" class="mk-title text-ink">{copy.faq.title}</h2>
+      <dl class="mt-8 grid gap-0 border-t border-ink">
+        {copy.faq.items.map((item) => (
+          <div class="border-b border-line py-5">
+            <dt class="font-semibold text-ink">{item.question}</dt>
+            <dd class="mt-2 leading-relaxed text-ink-muted">{item.answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <CtaBand
+    title={copy.closing.title}
+    body={copy.closing.body}
+    primary={{ label: copy.closing.primary, href: localePath(locale, "install") }}
+    secondary={{ label: copy.closing.secondary, contactSales: "pricing-closing", plan: "not-sure" }}
+  />
+</Layout>

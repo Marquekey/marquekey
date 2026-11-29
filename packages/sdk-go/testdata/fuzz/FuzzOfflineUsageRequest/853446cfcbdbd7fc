@@ -1,0 +1,4 @@
+go test fuzz v1
+string("\U000cf4af\U000b08bc")
+int64(380)
+bool(true)

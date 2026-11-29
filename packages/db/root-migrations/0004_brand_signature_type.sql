@@ -1,0 +1,2 @@
+ALTER TABLE "root_signatures" DROP CONSTRAINT "root_signatures_typ_known";--> statement-breakpoint
+ALTER TABLE "root_signatures" ADD CONSTRAINT "root_signatures_typ_known" CHECK ("root_signatures"."typ" in ('issuer+jwt', 'revocation+jwt', 'brand+jwt'));

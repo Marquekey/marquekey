@@ -1,0 +1,2 @@
+go test fuzz v1
+string("MKQ1:X2U3A8000N010JKK0")

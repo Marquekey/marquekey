@@ -1,0 +1,3 @@
+ALTER TABLE "reseller_issuers" ADD COLUMN "kms_key_id" text;--> statement-breakpoint
+ALTER TABLE "reseller_issuers" ADD CONSTRAINT "reseller_issuers_kms_keys_fk" FOREIGN KEY ("vendor_id","kms_key_id") REFERENCES "public"."kms_keys"("vendor_id","id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+CREATE UNIQUE INDEX "kms_keys_vendor_public_key" ON "kms_keys" USING btree ("vendor_id","public_key");

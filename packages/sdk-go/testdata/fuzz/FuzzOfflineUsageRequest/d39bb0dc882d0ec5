@@ -1,0 +1,4 @@
+go test fuzz v1
+string("dn0 ")
+int64(9007199254741044)
+bool(true)

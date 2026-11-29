@@ -1,0 +1,225 @@
+---
+import { localeOf } from "../infra/i18n.ts";
+import { builderCopy } from "./builder.copy.ts";
+import Doc from "./builder.document.astro";
+import { FINAL_STATE, STORE_STATE, formatNumber, jsonLines, licenseKey, monthlyPrice, payloadFor } from "./builder.data.ts";
+
+const copy = builderCopy[localeOf(Astro.url)];
+const lines = jsonLines(payloadFor(FINAL_STATE));
+const key = licenseKey(FINAL_STATE);
+const locale = localeOf(Astro.url);
+const initialTotal = formatNumber(monthlyPrice(STORE_STATE, copy.store), locale);
+const tokenClass = { key: "text-code-key", string: "text-code-string", number: "text-[#f2c58f]", punct: "text-code-muted" } as const;
+const chip =
+  "inline-flex h-10 items-center rounded-md border px-3 font-mono text-[0.8125rem] transition duration-150 active:scale-[0.97] border-control bg-surface text-ink-muted hover:border-ink aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-ink";
+const icon = "grid size-9 place-items-center rounded text-ink hover:bg-surface-sunk disabled:opacity-30";
+const field =
+  "h-10 w-full min-w-0 rounded-md border border-control bg-paper px-3 font-mono text-[0.8125rem] text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none aria-invalid:border-warn";
+const add =
+  "h-10 shrink-0 rounded-md bg-ink px-3.5 text-sm font-medium text-paper transition active:scale-[0.97] hover:bg-ink/85";
+const save =
+  "pointer-events-none absolute -top-2.5 right-1 rounded-full bg-accent px-1.5 py-px font-mono text-[0.6875rem] font-semibold leading-4 text-on-accent shadow-[0_1px_2px_rgb(18_20_23/0.18)]";
+const segment =
+  "h-10 flex-1 rounded-[5px] px-3 text-sm font-medium text-ink-muted transition-colors aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(18_20_23/0.12)]";
+---
+<section id="build" class="relative overflow-hidden border-t border-line py-24 lg:py-32" data-builder data-audience="vendor">
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true" data-doc-layer>
+    {["0", "1", "2", "3", "4", "5", "6", "7"].map((slot) => <Doc slot={slot} class="mk-doc-float" />)}
+    <template data-doc-template><Doc class="mk-doc-out" /></template>
+  </div>
+  <div class="mk-wrap relative">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-2xl">
+        <h2 class="mk-title text-ink">{copy.title}</h2>
+        <p class="mk-lead mt-5 text-ink-muted">{copy.lead}</p>
+      </div>
+      <button type="button" data-builder-replay class="mk-vendor-only relative inline-flex h-10 items-center gap-2 rounded-md border border-control bg-paper px-3.5 text-sm font-medium text-ink transition-colors hover:bg-surface">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2.5v2.6h2.6" /></svg>
+        {copy.replay}
+      </button>
+    </div>
+
+    <div class="mt-12 grid gap-3 sm:grid-cols-2" role="group" aria-label={copy.audienceLabel}>
+      {copy.audiences.map((audience, index) => (
+        <button
+          type="button"
+          data-audience-option={audience.id}
+          aria-pressed={index === 0 ? "true" : "false"}
+          class="mk-audience group relative flex items-start gap-4 rounded-xl border border-control bg-paper p-4 text-left transition duration-150 hover:border-ink active:scale-[0.99] aria-pressed:border-accent aria-pressed:bg-surface aria-pressed:shadow-[0_0_0_3px_var(--accent-soft)] sm:p-5"
+        >
+          <span class="grid size-11 shrink-0 place-items-center rounded-lg bg-surface-sunk text-ink group-aria-pressed:bg-accent group-aria-pressed:text-on-accent">
+            {audience.id === "vendor" ? (
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5-5-5-5M12 19h8" /></svg>
+            ) : (
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9 5 4.5h14L20.5 9M3.5 9h17M3.5 9a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 2 0M5 11.5V19.5h14V11.5M10 19.5v-5h4v5" /></svg>
+            )}
+          </span>
+          <span class="min-w-0">
+            <span class="flex flex-wrap items-center gap-2">
+              <span class="text-base font-semibold text-ink">{audience.label}</span>
+              {audience.tag && (
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-on-accent">
+                  <span class="mk-attention relative size-1.5 rounded-full bg-white"></span>
+                  {audience.tag}
+                </span>
+              )}
+            </span>
+            <span class="mt-1 block text-[0.9375rem] leading-snug text-ink-muted">{audience.note}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+      <div class="mk-builder-panel grid content-start gap-8 rounded-xl border border-line bg-surface p-5 sm:p-7">
+        <div class="mk-store-only -mx-5 -mt-5 overflow-hidden rounded-t-xl border-b border-line sm:-mx-7 sm:-mt-7">
+          <div class="flex items-center gap-2 bg-surface-sunk px-4 py-2.5">
+            <span class="flex gap-1.5"><span class="size-2.5 rounded-full bg-line-strong"></span><span class="size-2.5 rounded-full bg-line-strong"></span><span class="size-2.5 rounded-full bg-line-strong"></span></span>
+            <span class="mx-auto flex items-center gap-1.5 rounded-md bg-surface px-3 py-1 font-mono text-[0.75rem] text-ink-muted">
+              <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" /></svg>
+              {copy.store.host}
+            </span>
+          </div>
+          <div class="flex items-end justify-between gap-4 px-5 py-4 sm:px-7">
+            <div>
+              <p class="flex items-center gap-2 text-lg font-semibold tracking-[-0.01em] text-ink"><span class="grid size-6 place-items-center rounded-md bg-[#0f766e] text-xs font-bold text-white">A</span>{copy.store.brand}</p>
+              <p class="mt-1 text-sm text-ink-muted">{copy.store.plan}, {copy.store.included}</p>
+            </div>
+            <p class="shrink-0 font-mono text-sm text-ink">{copy.store.currency}{copy.store.base}<span class="text-ink-muted">{copy.store.month}</span></p>
+          </div>
+        </div>
+        <fieldset>
+          <legend class="text-sm font-semibold text-ink">{copy.featuresLabel}</legend>
+          <div class="mt-3 flex flex-wrap gap-2" data-feature-list>
+            {copy.features.map((feature) => (
+              <button type="button" class={chip} data-feature={feature} aria-pressed={FINAL_STATE.features.includes(feature) ? "true" : "false"}><span data-feature-name>{feature}</span><span class="mk-store-only ml-2 font-sans text-xs opacity-75" data-feature-price>+{copy.store.currency}{copy.store.prices[feature]}</span></button>
+            ))}
+          </div>
+          <template data-feature-template>
+            <button type="button" class={`${chip} mk-row-in`} data-feature="" aria-pressed="true"><span data-feature-name></span><span class="mk-store-only ml-2 font-sans text-xs opacity-75" data-feature-price></span></button>
+          </template>
+          <form class="mk-vendor-only mt-3" data-add-feature novalidate>
+            <label for="builder-feature-name" class="text-[0.8125rem] text-ink-muted">{copy.addFeature.title}</label>
+            <div class="mt-1.5 flex gap-2">
+              <input id="builder-feature-name" name="name" autocomplete="off" spellcheck="false" placeholder={copy.addFeature.namePlaceholder} aria-describedby="builder-feature-error" class={field} />
+              <button type="submit" class={add}>{copy.addFeature.submit}</button>
+            </div>
+            <p id="builder-feature-error" class="mt-1.5 hidden text-[0.8125rem] text-warn" data-error aria-live="polite"></p>
+          </form>
+        </fieldset>
+
+        <fieldset>
+          <legend class="text-sm font-semibold text-ink">{copy.limitsLabel}</legend>
+          <ul class="mt-3 grid gap-2" data-limit-list>
+            {Object.entries(FINAL_STATE.limits).map(([name, value]) => (
+              <li class="flex items-center justify-between gap-3 rounded-md border border-line-strong py-1 pl-3 pr-1" data-limit-row={name}>
+                <span class="min-w-0 truncate font-mono text-[0.8125rem] text-ink-muted">{name}<span class="mk-store-only ml-2 font-sans text-xs" data-unit-price></span></span>
+                <span class="flex shrink-0 items-center">
+                  <button type="button" class={icon} data-limit={name} data-dir="-1" aria-label={`${copy.decrease} ${name}`}>
+                    <svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h9" /></svg>
+                  </button>
+                  <output class="min-w-12 px-1 text-center font-mono text-sm tabular-nums text-ink" aria-live="polite">{formatNumber(value, locale)}</output>
+                  <button type="button" class={icon} data-limit={name} data-dir="1" aria-label={`${copy.increase} ${name}`}>
+                    <svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9" /></svg>
+                  </button>
+                  <button type="button" class={`${icon} mk-vendor-only text-ink-muted`} data-limit-remove={name} aria-label={`${copy.remove} ${name}`}>
+                    <svg viewBox="0 0 16 16" width="13" height="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+                  </button>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <template data-limit-template>
+            <li class="mk-row-in flex items-center justify-between gap-3 rounded-md border border-line-strong py-1 pl-3 pr-1" data-limit-row="">
+              <span class="min-w-0 truncate font-mono text-[0.8125rem] text-ink-muted"><span data-limit-name></span><span class="mk-store-only ml-2 font-sans text-xs" data-unit-price></span></span>
+              <span class="flex shrink-0 items-center">
+                <button type="button" class={icon} data-limit="" data-dir="-1" data-label={copy.decrease}>
+                  <svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h9" /></svg>
+                </button>
+                <output class="min-w-12 px-1 text-center font-mono text-sm tabular-nums text-ink" aria-live="polite"></output>
+                <button type="button" class={icon} data-limit="" data-dir="1" data-label={copy.increase}>
+                  <svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9" /></svg>
+                </button>
+                <button type="button" class={`${icon} mk-vendor-only text-ink-muted`} data-limit-remove="" data-label={copy.remove}>
+                  <svg viewBox="0 0 16 16" width="13" height="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+                </button>
+              </span>
+            </li>
+          </template>
+          <form class="mk-vendor-only mt-4 rounded-md border border-dashed border-line-strong p-3" data-add-limit novalidate>
+            <p class="text-[0.8125rem] font-medium text-ink">{copy.addLimit.title}</p>
+            <div class="mt-2 grid grid-cols-[minmax(0,1fr)_6.5rem] gap-2 sm:grid-cols-[minmax(0,1fr)_7rem_auto]">
+              <label class="grid gap-1 text-[0.75rem] text-ink-muted">
+                {copy.addLimit.name}
+                <input name="name" autocomplete="off" spellcheck="false" placeholder={copy.addLimit.namePlaceholder} aria-describedby="builder-limit-error" class={field} />
+              </label>
+              <label class="grid gap-1 text-[0.75rem] text-ink-muted">
+                {copy.addLimit.value}
+                <input name="value" inputmode="numeric" autocomplete="off" placeholder={copy.addLimit.valuePlaceholder} aria-describedby="builder-limit-error" class={field} />
+              </label>
+              <button type="submit" class={`${add} col-span-2 sm:col-span-1 sm:self-end`}>{copy.addLimit.submit}</button>
+            </div>
+            <p id="builder-limit-error" class="mt-1.5 hidden text-[0.8125rem] text-warn" data-error aria-live="polite"></p>
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <span class="text-[0.75rem] text-ink-muted">{copy.addLimit.suggestionsLabel}</span>
+              {copy.addLimit.suggestions.map((suggestion) => (
+                <button type="button" class="rounded-full border border-control px-2.5 py-1 font-mono text-[0.75rem] text-ink-muted transition-colors hover:border-ink hover:text-ink" data-suggest-name={suggestion.name} data-suggest-value={String(suggestion.value)}>
+                  {suggestion.name}
+                </button>
+              ))}
+            </div>
+          </form>
+          <p class="mk-vendor-only mt-3 text-[0.8125rem] text-ink-muted">{copy.catalogNote}</p>
+        </fieldset>
+
+        <fieldset>
+          <legend class="text-sm font-semibold text-ink">{copy.termLabel}</legend>
+          <div class="mt-5 grid grid-cols-3 gap-x-1 gap-y-3.5 rounded-md bg-surface-sunk p-1 sm:flex sm:gap-1">
+            {copy.terms.map((term) => (
+              <button type="button" class={`${segment} relative whitespace-nowrap px-2`} data-term={term.id} aria-pressed={term.id === FINAL_STATE.term ? "true" : "false"}>
+                {term.label}
+                {term.save && <span class={save}>{term.save}</span>}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="mk-vendor-only">
+          <legend class="text-sm font-semibold text-ink">{copy.modeLabel}</legend>
+          <div class="mt-3 flex max-w-xs gap-1 rounded-md bg-surface-sunk p-1">
+            {copy.modes.map((mode) => (
+              <button type="button" class={segment} data-mode={mode.id} aria-pressed={mode.id === FINAL_STATE.mode ? "true" : "false"}>{mode.label}</button>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="mk-store-only -mx-5 -mb-5 rounded-b-xl border-t border-line bg-surface-sunk px-5 py-5 sm:-mx-7 sm:-mb-7 sm:px-7">
+          <p class="flex items-baseline justify-between gap-4">
+            <span class="text-sm font-medium text-ink">{copy.store.totalLabel}</span>
+            <span class="font-mono text-2xl font-semibold tabular-nums text-ink" aria-live="polite"><span data-store-total>{copy.store.currency}{initialTotal}</span><span class="text-base font-normal text-ink-muted" data-store-period>{copy.store.month}</span></span>
+          </p>
+          <p class="mt-1 text-right text-[0.8125rem] font-medium text-accent-ink" data-store-saving aria-live="polite" hidden></p>
+          <button type="button" data-store-checkout class="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#0f766e] font-medium text-white transition hover:brightness-110 active:scale-[0.98]">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5" /><path d="M2 6.5h12" /></svg>
+            <span data-store-cta data-checkout={copy.store.checkout} data-trial={copy.store.trial}>{copy.store.checkout}</span>
+          </button>
+          <p class="mt-3 text-[0.8125rem] text-ink-muted">{copy.store.example}</p>
+        </div>
+      </div>
+
+      <div class="flex min-w-0 flex-col overflow-hidden rounded-xl border border-code-line bg-code-bg text-code-ink">
+        <p class="border-b border-code-line px-5 py-3 font-mono text-[0.8125rem] text-code-muted">{copy.payloadLabel}</p>
+        <pre class="min-h-[23rem] flex-1 overflow-x-auto px-5 py-4 font-mono text-[0.8125rem] leading-6" data-builder-json>{lines.map((line) => <span class="mk-json-line block" data-sig={line.signature}>{line.tokens.map((token) => <span class={tokenClass[token.kind]}>{token.text}</span>)}</span>)}</pre>
+        <div class="border-t border-code-line bg-white/[0.03] px-5 py-4">
+          <p class="text-[0.8125rem] text-code-muted"><span class="mk-vendor-only">{copy.keyLabel}</span><span class="mk-store-only">{copy.store.keyLabel}</span></p>
+          <p class="mt-1 break-all font-mono text-[0.9375rem] text-code-ink" data-builder-key>{key}</p>
+          <p class="mt-2.5 flex items-center gap-2 text-[0.8125rem]" aria-live="polite">
+            <span class="size-2 rounded-full bg-[#5cc995]" data-builder-dot></span>
+            <span class="text-code-muted" data-builder-status data-test={copy.signedTest} data-live={copy.signedLive} data-signing={copy.signing} data-paid={copy.store.paid} data-trial-issued={copy.store.trialIssued}>{copy.signedLive}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+    <p class="mt-5 max-w-2xl text-[0.9375rem] text-ink-muted">{copy.note}</p>
+  </div>
+</section>
