@@ -1,0 +1,60 @@
+---
+import type { LocaleCode } from "../infra/i18n.ts";
+import { siteConfig } from "../infra/site.config.ts";
+import Layout from "./layout.base.astro";
+import CtaBand from "./layout.cta-band.astro";
+import type { ArticleCopy } from "./layout.article.ts";
+import PageHead from "./layout.page-head.astro";
+
+type Props = {
+  copy: ArticleCopy;
+  route: string;
+  locale: LocaleCode;
+  available?: readonly LocaleCode[] | undefined;
+  eyebrow?: string | undefined;
+  jsonLd?: readonly Record<string, unknown>[] | undefined;
+  noindex?: boolean | undefined;
+};
+
+const { copy, route, locale, available, eyebrow, jsonLd, noindex } = Astro.props;
+const bullet = "mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent";
+---
+<Layout locale={locale} seo={{ ...copy.seo, route, available, jsonLd, noindex }}>
+  <PageHead title={copy.title} lead={copy.lead} eyebrow={eyebrow}>
+    <slot name="head" />
+  </PageHead>
+
+  {copy.sections.map((section, index) => (
+    <section id={section.id} aria-labelledby={`${section.id}-title`} class:list={["py-14 lg:py-16", index > 0 && "border-t border-line"]}>
+      <div class="mk-wrap">
+        <h2 id={`${section.id}-title`} class="mk-title max-w-[26ch] text-ink">{section.title}</h2>
+        {section.lead && <p class="mk-lead mt-4 max-w-2xl text-ink-muted">{section.lead}</p>}
+        {section.marker && <p class="mt-4 inline-flex rounded-md border border-warn/50 px-3 py-1.5 font-mono text-sm text-warn" data-marker>{section.marker}</p>}
+        {section.paragraphs?.map((paragraph) => <p class="mt-4 max-w-3xl leading-relaxed text-ink-muted">{paragraph}</p>)}
+        {section.items && (
+          <ul class="mt-6 grid max-w-3xl gap-3 text-ink-muted">
+            {section.items.map((item) => <li class="flex gap-2.5"><span class={bullet}></span>{item}</li>)}
+          </ul>
+        )}
+        {section.cards && (
+          <div class="mt-8 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+            {section.cards.map((card) => (
+              <div class="bg-surface px-6 py-6">
+                <h3 class="font-semibold text-ink">{card.name}</h3>
+                <p class="mt-2 leading-relaxed text-ink-muted">{card.body}</p>
+              </div>
+            ))}
+          </div>
+        )}
+        {section.code && <pre class="mt-6 max-w-3xl overflow-x-auto rounded-md bg-code-bg px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-code-ink" tabindex="0"><code>{section.code}</code></pre>}
+        {section.links && (
+          <ul class="mt-6 grid gap-2">
+            {section.links.map((link) => <li><a href={link.href} data-contact-sales={link.href === `mailto:${siteConfig.salesEmail}` ? `${route.replaceAll("/", "-")}-email` : undefined} class="font-medium text-accent-ink underline-offset-4 hover:underline">{link.label}</a></li>)}
+          </ul>
+        )}
+      </div>
+    </section>
+  ))}
+  <slot />
+  {copy.cta && <CtaBand title={copy.cta.title} body={copy.cta.body} primary={copy.cta.primary} secondary={copy.cta.secondary} />}
+</Layout>

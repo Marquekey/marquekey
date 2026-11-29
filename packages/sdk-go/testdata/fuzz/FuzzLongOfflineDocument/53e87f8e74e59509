@@ -1,0 +1,5 @@
+go test fuzz v1
+uint16(140)
+uint32(2662)
+uint16(89)
+[]byte("Y\x1d\x1d")

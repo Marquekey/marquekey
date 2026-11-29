@@ -1,0 +1,43 @@
+---
+import { ogPath } from "../infra/seo.ts";
+import { SITE_ORIGIN, siteConfig } from "../infra/site.config.ts";
+import Layout from "../layout/layout.base.astro";
+import { postBySlug } from "./blog.posts.ts";
+
+type Props = { slug: string };
+
+const { slug } = Astro.props;
+const post = postBySlug(slug);
+const dateFormat = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" });
+const route = `blog/${slug}`;
+const jsonLd = [
+  {
+    "@type": "BlogPosting",
+    headline: post.seoTitle,
+    description: post.description,
+    image: `${SITE_ORIGIN}${ogPath(`/${route}`)}`,
+    datePublished: post.publishedAt,
+    dateModified: post.publishedAt,
+    author: { "@type": "Person", name: "Narciso Nunez" },
+    publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+    mainEntityOfPage: `${SITE_ORIGIN}/${route}`,
+  },
+];
+const seo = { title: post.seoTitle, description: post.description, route, available: ["en"] as const, jsonLd };
+---
+<Layout locale="en" seo={seo}>
+  <article class="mk-wrap pb-24 pt-20 lg:pt-28">
+    <p class="text-sm text-ink-muted"><a href="/blog" class="text-accent-ink underline underline-offset-4">Blog</a> · <time datetime={post.publishedAt}>{dateFormat.format(new Date(post.publishedAt))}</time></p>
+    <h1 class="mk-title mt-4 max-w-[28ch] text-ink">{post.title}</h1>
+    <div class="mt-10 max-w-2xl">
+      {post.blocks.map((block) => {
+        if (block.type === "h2") return <h2 class="mt-12 text-2xl font-semibold tracking-[-0.02em] text-ink">{block.text}</h2>;
+        if (block.type === "code") return <pre class="mt-6 overflow-x-auto rounded-md bg-code-bg px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-code-ink" tabindex="0"><code>{block.text}</code></pre>;
+        if (block.type === "links") return <ul class="mt-4 grid list-disc gap-2 pl-5 leading-relaxed">{block.items.map((item) => <li><a href={item.href} class="break-words text-accent-ink underline underline-offset-4">{item.label}</a></li>)}</ul>;
+        if (block.type === "ul") return <ul class="mt-4 grid list-disc gap-2 pl-5 leading-relaxed text-ink-muted">{block.items.map((item) => <li>{item}</li>)}</ul>;
+        return <p class="mt-4 break-words text-lg leading-relaxed text-ink-muted">{block.text}</p>;
+      })}
+    </div>
+    <p class="mt-12 text-sm text-ink-muted">{siteConfig.name}</p>
+  </article>
+</Layout>

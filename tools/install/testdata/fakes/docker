@@ -1,0 +1,290 @@
+#!/bin/sh
+printf 'docker %s\n' "$*" >>/state/calls
+printf '%s\n' "${DOCKER_CONFIG:-unset}" >>/state/docker-configs
+mkdir -p /state/running
+
+mount_of() {
+  target=$1
+  shift
+  printf '%s\n' "$@" | sed -n "s|^\\(.*\\):$target\\(:ro\\)\\{0,1\\}\$|\\1|p" | head -n 1
+}
+
+image_user() {
+  case " $* " in
+    *" ghcr.io/sigstore/cosign/"*) printf '65532:65532' ;;
+    *) printf '10001:10001' ;;
+  esac
+}
+
+user_of() {
+  user=$(printf '%s\n' "$@" | sed -n '/^--user$/{n;p;}' | head -n 1)
+  printf '%s' "${user:-$(image_user "$@")}"
+}
+
+readable_by() {
+  uid=${1%%:*}
+  gid=${1#*:}
+  find "$2" \( -type d -o -type f \) -printf '%U %G %m %y %p\n' | awk -v uid="$uid" -v gid="$gid" '
+    {
+      bits = substr($3, length($3) - 2)
+      digit = substr(bits, 3, 1) + 0
+      if ($1 == uid) digit = substr(bits, 1, 1) + 0
+      else if ($2 == gid) digit = substr(bits, 2, 1) + 0
+      allowed = ($4 == "d") ? (digit == 5 || digit == 7) : (digit >= 4)
+      if (!allowed) { print $5; bad = 1 }
+    }
+    END { exit bad }'
+}
+
+config_target() {
+  printf '%s\n' "$@" | sed -n 's/^DOCKER_CONFIG=//p' | head -n 1
+}
+
+config_source() {
+  target=$(config_target "$@")
+  for mount in $(printf '%s\n' "$@" | sed -n '/^-v$/{n;p;}'); do
+    inside=${mount#*:}
+    inside=${inside%:ro}
+    case "$target" in
+      "$inside") printf '%s' "${mount%%:*}"; return 0 ;;
+      "$inside"/*) printf '%s%s' "${mount%%:*}" "${target#"$inside"}"; return 0 ;;
+    esac
+  done
+}
+
+check_mounts() {
+  user=$(user_of "$@")
+  [ "${user%%:*}" != 0 ] || { echo "fake docker: containers never run as root" >&2; exit 1; }
+  target=$(config_target "$@")
+  for mount in $(printf '%s\n' "$@" | sed -n '/^-v$/{n;p;}'); do
+    source=${mount%%:*}
+    inside=${mount#*:}
+    [ -e "$source" ] || continue
+    [ "${inside%:ro}" != "$target" ] || continue
+    if ! denied=$(readable_by "$user" "$source"); then
+      printf 'open %s: permission denied\n' "$(printf '%s' "$denied" | head -n 1)" >&2
+      exit 1
+    fi
+  done
+}
+
+env_of() {
+  sed -n "s/^$1=//p" "$2" 2>/dev/null | tail -n 1
+}
+
+apply_installer() {
+  cat >/state/installer-settings
+  hops=$(sed -n 's/.*"security\.trustedProxyHops","value":\([0-9]*\).*/\1/p' /state/installer-settings)
+  [ -z "$hops" ] || printf '%s\n' "$hops" >/state/db-hops
+  printf 'apply\n' >>/state/order
+  echo applied
+}
+
+init_volume() {
+  [ -f /state/volume-password ] || env_of POSTGRES_PASSWORD /opt/marquekey/.env >/state/volume-password
+}
+
+password_of() {
+  printf '%s' "$1" | sed -n 's|^postgres://[^:]*:\([^@]*\)@.*|\1|p'
+}
+
+key_matches() {
+  [ "$(cat)" = "$(cat /state/recovery-key)" ]
+}
+
+server_admin() {
+  printf '%s\n' "$*" >>/state/admin-calls
+  case "$*" in
+    "setup-link")
+      [ -f /state/setup-done ] && exit 1
+      touch /state/setup-done
+      echo "https://licenses.example.test/dashboard/setup?token=mk_setup_FAKELINK0001" ;;
+    "tls-ask-secret set") cat >/state/tls-secret; echo stored ;;
+    "settings apply-installer") apply_installer ;;
+    "kek rotate")
+      [ -f /state/fail-rotate ] && exit 1
+      data=$(cat /state/data-kek)
+      new=$(env_of MARQUEKEY_KEK /state/server-env)
+      old=$(env_of MARQUEKEY_KEK_PREVIOUS /state/server-env)
+      [ -n "$old" ] || exit 1
+      [ "$data" = "$new" ] || [ "$data" = "$old" ] || exit 1
+      printf '%s' "$new" >/state/data-kek
+      echo "3 data keys wrapped" ;;
+    "backup now")
+      [ -f /state/no-recovery-key ] && exit 1
+      cp /state/db /state/backed-up-db 2>/dev/null || true
+      echo "bkp_FAKE /var/lib/marquekey/backups/x.tar" ;;
+    *) cat >/dev/null ;;
+  esac
+  exit 0
+}
+
+fresh_admin() {
+  printf 'run %s\n' "$*" >>/state/admin-calls
+  case "$*" in
+    "backup restore-database "*)
+      key_matches || exit 1
+      owner=$(env_of DATABASE_MIGRATION_URL /opt/marquekey/.env)
+      [ -n "$owner" ] || owner=$(env_of DATABASE_URL /opt/marquekey/.env)
+      printf '%s\n' "$owner" >/state/restore-database-url
+      case "$owner" in
+        *@postgres:5432/*) [ "$(password_of "$owner")" = "$(cat /state/volume-password)" ] || exit 1 ;;
+      esac
+      [ -f /state/fail-restore-db ] && exit 1
+      touch /state/database-restored
+      printf 'bkp_01RESTORED000000000000000\n' >/state/marked
+      exit 0 ;;
+    "backup mark-restored "*)
+      [ -f /state/fail-mark ] && exit 1
+      printf '%s\n' "$3" >/state/marked
+      exit 0 ;;
+    "ha join")
+      [ ! -f /state/fail-ha-join ] || exit 1
+      exit 0 ;;
+    "tls-ask-secret set") cat >/state/tls-secret; exit 0 ;;
+    "settings apply-installer")
+      [ -f /state/fail-apply ] && exit 1
+      if [ -f /state/broken-migration ] && grep -q "$(cat /state/broken-migration)" /opt/marquekey/compose.yml; then
+        printf 'migrated-by-broken\n' >>/state/db
+        printf '{"level":"error","event":"emails.send_failed","errorClass":"MailSendError"}\n' >/state/server-log
+        {
+          printf '41 |         throw new DrizzleQueryError(queryString, params, e);\n'
+          printf 'error: migrations failed: relation "licenses" already exists (password %s)\n' "$(env_of POSTGRES_PASSWORD /opt/marquekey/.env)"
+          printf '      at queryWithCache (/app/node_modules/drizzle-orm/pg-core/session.js:41:15)\n'
+          printf 'PostgresError: relation "licenses" already exists\n'
+        } >&2
+        exit 1
+      fi
+      apply_installer
+      exit 0 ;;
+    "instance-update finish")
+      [ -f /state/fail-finish ] && exit 1
+      cat >>/state/finished
+      exit 0 ;;
+    "kek rotate --finish")
+      [ "$(cat /state/data-kek)" = "$(env_of MARQUEKEY_KEK /opt/marquekey/.env)" ]
+      exit $? ;;
+  esac
+  exit 0
+}
+
+compose_cmd() {
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+      --project-name | --project-directory | -f) shift 2 ;;
+      *) break ;;
+    esac
+  done
+  case "$1" in
+    version) exit 0 ;;
+    up)
+      case " $* " in
+        *" postgres "*) init_volume; touch /state/running/postgres; exit 0 ;;
+      esac
+      [ -f /state/fail-up ] && exit 1
+      [ -f /state/data-kek ] || env_of MARQUEKEY_KEK /opt/marquekey/.env | tr -d '\n' >/state/data-kek
+      cp /opt/marquekey/.env /state/server-env
+      init_volume
+      printf 'server-up\n' >>/state/order
+      cat /state/db-hops >/state/server-hops 2>/dev/null || true
+      [ -f /state/marked ] || [ ! -f /state/database-restored ] || touch /state/started-unmarked
+      sed -n '/^  server:$/,/^  [a-z]/s/^    image: //p' /opt/marquekey/compose.yml | head -n 1 >/state/running-image
+      if [ -f /state/fail-image ] && grep -q "$(cat /state/fail-image)" /opt/marquekey/compose.yml; then
+        rm -f /state/running/server
+      else
+        touch /state/running/server /state/running/postgres
+      fi
+      exit 0 ;;
+    down | stop)
+      [ -f "/state/fail-$1" ] && exit 1
+      rm -f /state/running/server; [ "$1" = stop ] || rm -f /state/running/postgres; exit 0 ;;
+    logs) cat /state/server-log 2>/dev/null; exit 0 ;;
+    ps) [ -f /state/running/server ] && echo server-container; exit 0 ;;
+    exec)
+      shift
+      [ "$1" = -T ] && shift
+      service=$1
+      shift
+      if [ "$service" = postgres ]; then
+        [ -f /state/running/postgres ] || exit 1
+        case "$1" in
+          pg_isready) exit 0 ;;
+          pg_dump)
+            [ -f /state/fail-pg-dump ] && exit 1
+            printf 'DUMP\n'; cat /state/db 2>/dev/null; exit 0 ;;
+          dropdb) printf 'dropdb\n' >>/state/order; : >/state/db; exit 0 ;;
+          createdb) exit 0 ;;
+          pg_restore)
+            [ -f /state/fail-restore ] && exit 1
+            [ ! -f /state/running/server ] || touch /state/restored-while-running
+            sed 1d >/state/db
+            printf 'restored\n' >>/state/order
+            exit 0 ;;
+          psql)
+            case " $* " in
+              *pg_database_size*) cat /state/db-size 2>/dev/null || echo 1000; exit 0 ;;
+            esac
+            sed -n "s/^alter role marquekey password '\(.*\)';\$/\1/p" >/state/volume-password
+            exit 0 ;;
+        esac
+        exit 0
+      fi
+      [ -f /state/running/server ] || exit 1
+      shift
+      server_admin "$@" ;;
+    run)
+      shift
+      while [ "$#" -gt 0 ]; do
+        case "$1" in
+          --rm | -T) shift ;;
+          -v) shift 2 ;;
+          *) break ;;
+        esac
+      done
+      shift 2
+      fresh_admin "$@" ;;
+  esac
+  exit 0
+}
+
+case "$1" in
+  info) [ -f /state/docker-down ] && exit 1; exit 0 ;;
+  version) cat /state/docker-version 2>/dev/null || echo 27.3.1; exit 0 ;;
+  compose) shift; compose_cmd "$@" ;;
+  login)
+    cat >/state/login-stdin
+    stat -c '%a' "$DOCKER_CONFIG" >/state/login-config-mode
+    printf '{"auths":{"docker.io":{"auth":"x"}}}\n' >"$DOCKER_CONFIG/config.json"
+    [ -f /state/bad-token ] && exit 1
+    exit 0 ;;
+  pull) [ -f /state/fail-pull ] && exit 1; exit 0 ;;
+  inspect) cat /state/running-image; exit 0 ;;
+  run)
+    shift
+    check_mounts "$@"
+    case " $* " in
+      *" verify-blob "*)
+        [ -f /state/bad-blob ] && exit 1
+        mount=$(mount_of /cosign "$@")
+        identity=$(printf '%s\n' "$@" | sed -n '/^--certificate-identity$/{n;p;}' | head -n 1)
+        [ -z "$identity" ] || [ "$(cat "$mount/blob/install.sh.sigstore.json")" = "signed by $identity" ] || { echo "Error: none of the expected identities matched" >&2; exit 1; }
+        exit 0 ;;
+      *" verify "*)
+        config=$(config_source "$@")
+        if [ -f /opt/marquekey/.docker/config.json ]; then
+          if ! readable_by "$(user_of "$@")" "$config" >/dev/null || ! cmp -s /opt/marquekey/.docker/config.json "$config/config.json"; then
+            echo "cosign: no registry credentials" >&2
+            exit 1
+          fi
+        fi
+        [ -f /state/bad-signature ] && exit 1
+        exit 0 ;;
+      *" open-secrets "*) key_matches || exit 1; cat /state/backup-env; exit 0 ;;
+      *" manifest "*)
+        key_matches || exit 1
+        printf 'BACKUP_ID=bkp_01RESTORED000000000000000\nCREATED_AT=2026-10-20T03:00:00.000Z\nVERSION=0.1.0\n'
+        exit 0 ;;
+    esac
+    exit 0 ;;
+esac
+exit 0

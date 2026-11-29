@@ -1,0 +1,5 @@
+go test fuzz v1
+uint16(42)
+uint32(2639)
+uint16(336)
+[]byte("\x00\x06)&09\x00.\azzX")

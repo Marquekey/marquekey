@@ -1,0 +1,30 @@
+{
+  "id": "desktop",
+  "names": { "en": "Desktop per device", "es": "Escritorio por dispositivo", "pt-BR": "Desktop por dispositivo" },
+  "descriptions": {
+    "en": "A desktop app licensed per device, with paid export and sync.",
+    "es": "Una app de escritorio licenciada por dispositivo, con exportación y sincronización de pago.",
+    "pt-BR": "Um app desktop licenciado por dispositivo, com exportação e sincronização pagas."
+  },
+  "catalog": {
+    "v": 1,
+    "features": [
+      { "code": "pro", "labels": { "en": "Pro features", "es": "Funciones Pro", "pt-BR": "Recursos Pro" } },
+      { "code": "export", "labels": { "en": "Export", "es": "Exportación", "pt-BR": "Exportação" } },
+      { "code": "sync", "labels": { "en": "Sync", "es": "Sincronización", "pt-BR": "Sincronização" } }
+    ],
+    "limits": [
+      {
+        "code": "devices",
+        "unit": "devices",
+        "labels": { "en": "Devices", "es": "Dispositivos", "pt-BR": "Dispositivos" }
+      }
+    ]
+  },
+  "suggestedPlan": {
+    "code": "pro",
+    "names": { "en": "Pro", "es": "Pro", "pt-BR": "Pro" },
+    "features": ["pro", "export", "sync"],
+    "limits": { "devices": 3 }
+  }
+}

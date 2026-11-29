@@ -1,0 +1,17 @@
+{
+  "id": "requests/issuer-request-want-cap-unknown",
+  "kind": "request",
+  "description": "Issuer request whose want.cap holds a capability outside the closed list",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6Imlzc3Vlci1yZXF1ZXN0K2p3dCIsImtpZCI6ImxrYlFGOERXUzQ4YW96a3huaS1qa3ZxM3plWDFScEVyUk5SMFFJVjFvdGcifQ.eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJXODgycTV4eHU2Yk1xVkxGVWxjajIyTnJlSHctVmNWbWtDNGR6dGhkRUZrIn0sImF1ZCI6InByb2RfdmVjdG9ycyIsIm1vZCI6ImxpdmUiLCJpYXQiOjE3OTIzMTA0MDAsIm5vbmNlIjoiRWtXQ1R0VWtDLXhiZktBcmVUUXY2dyIsIndhbnQiOnsiY2FwIjpbImxpY2Vuc2UuaXNzdWUiLCJsaWNlbnNlLmV4dGVuZCJdLCJmZWF0dXJlcyI6WyIqIl0sImxpbWl0cyI6e30sIm1kbCI6MzQ1NjAwMDAsIm1hYyI6MTAwMDAwMDAwMH19.egyyXWaQtW7hizCOkqq6wItpRhiJPvzJPp4jsOW0tFl7MbglZEtou6sFRasHw4dG5CNhWVupBp219WpehzXtCg",
+    "typ": "issuer-request+jwt",
+    "channel": "network",
+    "product": "prod_vectors",
+    "mod": "live",
+    "now": 1792310460
+  },
+  "expected": {
+    "result": "error",
+    "code": "malformed"
+  }
+}

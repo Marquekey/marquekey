@@ -1,0 +1,51 @@
+{
+  "seed": "SHA-256(\"marquekey-vectors/brand/\" + name)",
+  "keys": [
+    {
+      "name": "issuer-license",
+      "seed": "7da8c024848b2bc1022146992cabae4142faa01e62e4d5b084d403c125ab1236",
+      "x": "LAmpVoTnEGcDnXdTvwLFWNhBNgYpt5_TcR7CjBSY8zI",
+      "kid": "2TafYI8vnpwOzRKC17-JAjAnzankJhUhtWEPnzFFpMY"
+    },
+    {
+      "name": "issuer-live",
+      "seed": "97e81fe3532173be12900de2e1fc498ae897556678d8f1a1b3d2340c8ade03d3",
+      "x": "nvORhxIx9rQlcGAhqj8Y2hfpLRoHIwfj36JDFuxGIA4",
+      "kid": "hpyVanLBH2w6rOXh2ZWQRBgO6r9lGpdzQUleiPDgEPc"
+    },
+    {
+      "name": "issuer-test",
+      "seed": "6a70f193e0caa7baec8fc9f94eb47f23493df9737f2a174329f04e0b42ff3069",
+      "x": "31HKUETfZ9gpwueRBfOoiDfcnYifNK4JGb4ipxa1n9k",
+      "kid": "kNldUGKZCaCddJvoVOzBrzNrR6kEzXe_tNpaplwJnl8"
+    },
+    {
+      "name": "root-live",
+      "seed": "b741af7de6fd6aeb9b290135c7c0e02a8f3543f4cd64bbcf2f8ee5db4e34e3b9",
+      "x": "T4dAPYZX-iHDPAF9UqcF3pdA3q3Vx17zw9Yrwru-dwA",
+      "kid": "7DJKYFkOJUO6qrf8TLONZEw1oXu6D7hiOtFWacJLkVc",
+      "publicKey": "mk_pub_live_T4dAPYZX-iHDPAF9UqcF3pdA3q3Vx17zw9Yrwru-dwA"
+    },
+    {
+      "name": "root-live-other",
+      "seed": "e56c4424b0a623b8b1347456310a125c585f9e04768af1bde0cee2981d792a8d",
+      "x": "9fzI2V4eD8pQcvJE1T5J6Zo34hj4RWwkTsOJobR0PQk",
+      "kid": "6JpczjDpoEN3G4cEb5J3hZh5YkhcGUpHtNGy-b3GYjc",
+      "publicKey": "mk_pub_live_9fzI2V4eD8pQcvJE1T5J6Zo34hj4RWwkTsOJobR0PQk"
+    },
+    {
+      "name": "root-live-second",
+      "seed": "d3868dfaf917bd9dc919be8c44f61ba2ee7a4448b603c6e4b46c9f1d2d2e7b5e",
+      "x": "3A-UzgBitjDxZ4uqaRHi9u-08kfqU-gFHUc46hSno_Y",
+      "kid": "sOzeeMF2iY5Y2y_-rJ2tbqfY5YOLqm1pB9_ccCuzUsY",
+      "publicKey": "mk_pub_live_3A-UzgBitjDxZ4uqaRHi9u-08kfqU-gFHUc46hSno_Y"
+    },
+    {
+      "name": "root-test",
+      "seed": "bf67b0958509a05bedaf563b93f6f9bf536e9d24406ae7d5016ec15e32824d2f",
+      "x": "-nXjaZLgZpiDNlO6V1HA1u0eROn4oYZh84fg8lkOs-Q",
+      "kid": "98rsq1rR_V8XMVL7Y35BkTAjuw6jMpNfcI3HFNU3pkU",
+      "publicKey": "mk_pub_test_-nXjaZLgZpiDNlO6V1HA1u0eROn4oYZh84fg8lkOs-Q"
+    }
+  ]
+}

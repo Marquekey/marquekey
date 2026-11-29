@@ -1,0 +1,10 @@
+id: marquekey-go
+name: marquekey.com/go (Go)
+language: go
+repository: https://github.com/marquekey/marquekey
+license: Apache-2.0
+maintainers: [marquekey]
+version: 0.0.0
+scope: full
+artifacts: true
+official: true

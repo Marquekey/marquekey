@@ -1,0 +1,17 @@
+{
+  "id": "requests/activation-usage-33",
+  "kind": "request",
+  "description": "Activation request with 33 usage counters",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFjdGl2YXRpb24tcmVxdWVzdCtqd3QiLCJraWQiOiJsa2JRRjhEV1M0OGFvemt4bmktamt2cTN6ZVgxUnBFclJOUjBRSVYxb3RnIn0.eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJXODgycTV4eHU2Yk1xVkxGVWxjajIyTnJlSHctVmNWbWtDNGR6dGhkRUZrIn0sImF1ZCI6InByb2RfdmVjdG9ycyIsIm5vbmNlIjoiYlJSVVpoandXWTNXQi0tTEowQm1VZyIsImlhdCI6MTc5MjMxMDQwMCwibW9kIjoibGl2ZSIsImxraCI6ImVQTXlOOXNEZ0JoM3hmX3BuanVySUtCQm5WT2ZJRnVjZDNpNDYyaldmcVEiLCJlcG9jaCI6MSwidXNhZ2UiOnsiY291bnRlcjAiOjAsImNvdW50ZXIxIjoxLCJjb3VudGVyMiI6MiwiY291bnRlcjMiOjMsImNvdW50ZXI0Ijo0LCJjb3VudGVyNSI6NSwiY291bnRlcjYiOjYsImNvdW50ZXI3Ijo3LCJjb3VudGVyOCI6OCwiY291bnRlcjkiOjksImNvdW50ZXIxMCI6MTAsImNvdW50ZXIxMSI6MTEsImNvdW50ZXIxMiI6MTIsImNvdW50ZXIxMyI6MTMsImNvdW50ZXIxNCI6MTQsImNvdW50ZXIxNSI6MTUsImNvdW50ZXIxNiI6MTYsImNvdW50ZXIxNyI6MTcsImNvdW50ZXIxOCI6MTgsImNvdW50ZXIxOSI6MTksImNvdW50ZXIyMCI6MjAsImNvdW50ZXIyMSI6MjEsImNvdW50ZXIyMiI6MjIsImNvdW50ZXIyMyI6MjMsImNvdW50ZXIyNCI6MjQsImNvdW50ZXIyNSI6MjUsImNvdW50ZXIyNiI6MjYsImNvdW50ZXIyNyI6MjcsImNvdW50ZXIyOCI6MjgsImNvdW50ZXIyOSI6MjksImNvdW50ZXIzMCI6MzAsImNvdW50ZXIzMSI6MzEsImNvdW50ZXIzMiI6MzJ9fQ.xWY5E4m49QAtzxbQwvUTLSvJvZ1j4hRmO9SwWYLYeGYGIRkimEBljuJDgCtuIWtejgCHbrZ8VxR3GL1PKZDyDg",
+    "typ": "activation-request+jwt",
+    "channel": "network",
+    "product": "prod_vectors",
+    "mod": "live",
+    "now": 1792310460
+  },
+  "expected": {
+    "result": "error",
+    "code": "too_large"
+  }
+}

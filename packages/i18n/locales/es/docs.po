@@ -1,0 +1,457 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-30 06:36-0400\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: es\n"
+
+#. placeholder {0}: Math.round(value)
+#: ../ui/src/format.ts
+msgid "{0, plural, one {# byte} other {# bytes}}"
+msgstr "{0, plural, one {# byte} other {# bytes}}"
+
+#. placeholder {0}: candidate.name
+#: ../ui/src/dropzone.tsx
+msgid "{0} is not an accepted file. Accepted: {extensions}"
+msgstr "{0} no es un archivo aceptado. Se aceptan: {extensions}"
+
+#. placeholder {0}: dayOf(day)
+#. placeholder {1}: formatNumber(value)
+#: ../ui/src/usage-bars.tsx
+msgid "{0}: {1}, over what is covered"
+msgstr "{0}: {1}, por encima de lo cubierto"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "{feature} is an Enterprise feature"
+msgstr "{feature} es una feature Enterprise"
+
+#: ../../apps/docs/src/docs/docs.page.tsx
+msgid "{title} | Marquekey"
+msgstr "{title} | Marquekey"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "© Marquekey"
+msgstr "© Marquekey"
+
+#: ../ui/src/license-badges.tsx
+msgid "Active"
+msgstr "Activa"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Add a license to use it on this instance."
+msgstr "Agrega una licencia para usarla en esta instancia."
+
+#: ../../apps/docs/src/docs/docs.sections.ts
+msgid "API"
+msgstr "API"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Ask the owner of this instance to add it."
+msgstr "Pide al owner de esta instancia que la agregue."
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Back to the documentation"
+msgstr "Volver a la documentación"
+
+#: ../../apps/docs/src/docs/docs.page.tsx
+msgid "Breadcrumb"
+msgstr "Ruta de navegación"
+
+#: ../ui/src/confirm-dialog.tsx
+#: ../ui/src/dialog.tsx
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: ../ui/src/select.tsx
+msgid "Choose an option"
+msgstr "Elige una opción"
+
+#: ../../apps/docs/src/docs/docs.sections.ts
+msgid "CLI"
+msgstr "CLI"
+
+#: ../ui/src/dialog.tsx
+#: ../ui/src/sheet.tsx
+msgid "Close"
+msgstr "Cerrar"
+
+#: ../ui/src/activation-link.tsx
+msgid "Code:"
+msgstr "Código:"
+
+#: ../ui/src/color-scheme.tsx
+msgid "Color mode"
+msgstr "Modo de color"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Contact sales"
+msgstr "Contactar a ventas"
+
+#: ../ui/src/copy-button.tsx
+msgid "Copied"
+msgstr "Copiado"
+
+#: ../ui/src/copy-button.tsx
+msgid "Copy"
+msgstr "Copiar"
+
+#: ../ui/src/activation-link.tsx
+msgid "Copy code"
+msgstr "Copiar código"
+
+#: ../ui/src/activation-link.tsx
+msgid "Copy link"
+msgstr "Copiar enlace"
+
+#: ../ui/src/form.tsx
+msgid "Could not reach the server. Check your connection and try again."
+msgstr "No se pudo llegar al servidor. Revisa tu conexión e inténtalo de nuevo."
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Ctrl K"
+msgstr "Ctrl K"
+
+#: ../ui/src/color-scheme.tsx
+msgid "Dark"
+msgstr "Oscuro"
+
+#. placeholder {0}: formatNumber(included)
+#: ../ui/src/usage-bars.tsx
+msgid "Dashed line: {0} included"
+msgstr "Línea punteada: {0} incluidas"
+
+#. placeholder {0}: formatNumber(covered)
+#: ../ui/src/usage-bars.tsx
+msgid "Dashed line: {0} included and prepaid"
+msgstr "Línea punteada: {0} incluidas y prepagadas"
+
+#: ../ui/src/usage-bars.tsx
+msgid "Day"
+msgstr "Día"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Docs"
+msgstr "Docs"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Documentation"
+msgstr "Documentación"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Documentation sections"
+msgstr "Secciones de la documentación"
+
+#. placeholder {0}: formatDate(end)
+#: ../ui/src/license-badges.tsx
+msgid "Ends on {0}"
+msgstr "Termina el {0}"
+
+#: ../../apps/docs/src/docs/docs.sections.ts
+msgid "Errors"
+msgstr "Errores"
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "ESC"
+msgstr "ESC"
+
+#: ../ui/src/license-badges.tsx
+msgid "Expired"
+msgstr "Vencida"
+
+#. placeholder {0}: formatDate(license.contractEndsAt)
+#: ../ui/src/license-badges.tsx
+msgid "Expired on {0}"
+msgstr "Venció el {0}"
+
+#: ../../apps/docs/src/docs/docs.sections.ts
+msgid "Format"
+msgstr "Formato"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Go to license"
+msgstr "Ir a la licencia"
+
+#: ../../apps/docs/src/docs/docs.sections.ts
+msgid "Guides"
+msgstr "Guías"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Language"
+msgstr "Idioma"
+
+#: ../ui/src/color-scheme.tsx
+msgid "Light"
+msgstr "Claro"
+
+#: ../ui/src/mode-switch.tsx
+msgid "Live"
+msgstr "Live"
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "Loading the search index…"
+msgstr "Cargando el índice de búsqueda…"
+
+#: ../ui/src/page-state.tsx
+#: ../ui/src/table.tsx
+msgid "Loading…"
+msgstr "Cargando…"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Manage what exists"
+msgstr "Administrar lo que existe"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Marquekey"
+msgstr "Marquekey"
+
+#: ../../apps/docs/src/docs/docs.sections.ts
+msgid "MCP"
+msgstr "MCP"
+
+#: ../ui/src/mode-switch.tsx
+msgid "Mode"
+msgstr "Modo"
+
+#: ../ui/src/format.ts
+msgid "never"
+msgstr "nunca"
+
+#: ../ui/src/usage-bars.tsx
+msgid "No"
+msgstr "No"
+
+#: ../ui/src/license-badges.tsx
+msgid "No expiry date"
+msgstr "Sin fecha de vencimiento"
+
+#: ../ui/src/select.tsx
+msgid "No matching options"
+msgstr "No hay opciones que coincidan"
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "No results for \"{trimmedQuery}\""
+msgstr "Sin resultados para \"{trimmedQuery}\""
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Not available on this platform."
+msgstr "No disponible en esta plataforma."
+
+#: ../ui/src/store-client.ts
+msgid "Not available right now"
+msgstr "No disponible en este momento"
+
+#: ../../apps/docs/src/docs/docs.page.tsx
+msgid "On this page"
+msgstr "En esta página"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Open navigation"
+msgstr "Abrir navegación"
+
+#: ../ui/src/activation-link.tsx
+msgid "Open the link on the machine, or type the code on the license screen of the product. It works once and until {expiresAt}, and it is shown only now."
+msgstr "Abre el enlace en la máquina o escribe el código en la pantalla de licencia del producto. Sirve una sola vez, hasta el {expiresAt}, y se muestra solo ahora."
+
+#: ../ui/src/usage-bars.tsx
+msgid "Over what is covered"
+msgstr "Por encima de lo cubierto"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Page not found"
+msgstr "Página no encontrada"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Page not found | Marquekey"
+msgstr "Página no encontrada | Marquekey"
+
+#: ../ui/src/passkeys.ts
+msgid "Passkeys need a domain name over a secure connection."
+msgstr "Las passkeys necesitan un nombre de dominio con conexión segura."
+
+#. placeholder {0}: formatNumber(peakValue)
+#: ../ui/src/usage-bars.tsx
+msgid "Peak {0}"
+msgstr "Pico {0}"
+
+#: ../ui/src/license-badges.tsx
+msgid "Perpetual license"
+msgstr "Licencia perpetua"
+
+#: ../../apps/docs/src/docs/docs.sections.ts
+msgid "Quickstarts"
+msgstr "Inicios rápidos"
+
+#: ../ui/src/dropzone.tsx
+msgid "Remove file"
+msgstr "Quitar archivo"
+
+#. placeholder {0}: formatDate(end)
+#: ../ui/src/license-badges.tsx
+msgid "Renews on {0}"
+msgstr "Se renueva el {0}"
+
+#: ../ui/src/form.tsx
+msgid "Request failed with status {status}"
+msgstr "La solicitud falló con el estado {status}"
+
+#: ../ui/src/license-badges.tsx
+msgid "Revoked"
+msgstr "Revocada"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Search docs"
+msgstr "Buscar en la documentación"
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "Search guides and API endpoints"
+msgstr "Buscar guías y endpoints de la API"
+
+#: ../ui/src/select.tsx
+msgid "Search options"
+msgstr "Buscar opciones"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "Search the documentation"
+msgstr "Buscar en la documentación"
+
+#: ../ui/src/select.tsx
+msgid "Search…"
+msgstr "Buscar…"
+
+#: ../ui/src/skip-link.tsx
+msgid "Skip to content"
+msgstr "Saltar al contenido"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Start free trial"
+msgstr "Empezar trial gratuito"
+
+#: ../ui/src/license-badges.tsx
+msgid "Suspended"
+msgstr "Suspendida"
+
+#: ../ui/src/color-scheme.tsx
+msgid "System"
+msgstr "Sistema"
+
+#: ../ui/src/mode-switch.tsx
+msgid "Test"
+msgstr "Test"
+
+#: ../ui/src/copy-button.tsx
+msgid "The browser did not allow copying. Select the text and copy it."
+msgstr "El navegador no permitió copiar. Selecciona el texto y cópialo."
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+#: ../../apps/docs/src/docs/docs.page.tsx
+msgid "The documentation could not load. Reload the page to try again."
+msgstr "No se pudo cargar la documentación. Recarga la página para intentarlo de nuevo."
+
+#: ../../apps/docs/src/docs/docs.page.tsx
+msgid "The page could not load"
+msgstr "No se pudo cargar la página"
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "The page you are looking for does not exist or was moved."
+msgstr "La página que buscas no existe o se movió."
+
+#: ../ui/src/passkeys.ts
+msgid "The passkey request failed."
+msgstr "Falló la solicitud de passkey."
+
+#: ../ui/src/passkeys.ts
+msgid "The passkey request was cancelled or timed out."
+msgstr "La solicitud de passkey se canceló o se agotó el tiempo."
+
+#: ../ui/src/passkeys.ts
+msgid "The passkey request was cancelled."
+msgstr "La solicitud de passkey se canceló."
+
+#: ../ui/src/store-client.ts
+msgid "The request failed (status {status}). Try again in a moment."
+msgstr "La solicitud falló (estado {status}). Inténtalo de nuevo en un momento."
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "The search could not load."
+msgstr "No se pudo cargar la búsqueda."
+
+#: ../../apps/docs/src/docs/docs.layout.tsx
+msgid "Third-party licenses"
+msgstr "Licencias de terceros"
+
+#: ../ui/src/passkeys.ts
+msgid "This authenticator already has a passkey for your account."
+msgstr "Este autenticador ya tiene una passkey para tu cuenta."
+
+#: ../ui/src/passkeys.ts
+msgid "This browser does not support passkeys."
+msgstr "Este navegador no admite passkeys."
+
+#: ../../apps/docs/src/docs/docs.page.tsx
+msgid "This translation may be out of date. <0>Read the English version.</0>"
+msgstr "Esta traducción puede estar desactualizada. <0>Lee la versión en inglés.</0>"
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "to navigate"
+msgstr "para navegar"
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "to open"
+msgstr "para abrir"
+
+#: ../../apps/docs/src/docs/docs.page.tsx
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "Try again"
+msgstr "Intentar de nuevo"
+
+#: ../ui/src/form.tsx
+msgid "Try again in {minutes, plural, one {# minute} other {# minutes}}."
+msgstr "Vuelve a intentarlo en {minutes, plural, one {# minuto} other {# minutos}}."
+
+#: ../ui/src/form.tsx
+msgid "Try again in {seconds, plural, one {# second} other {# seconds}}."
+msgstr "Vuelve a intentarlo en {seconds, plural, one {# segundo} other {# segundos}}."
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "Try fewer words or part of an endpoint path."
+msgstr "Prueba con menos palabras o con parte de la ruta de un endpoint."
+
+#: ../../apps/docs/src/docs/docs.search-dialog.tsx
+msgid "Type to search the guides and the API endpoints."
+msgstr "Escribe para buscar en las guías y en los endpoints de la API."
+
+#: ../ui/src/usage-bars.tsx
+msgid "Units"
+msgstr "Unidades"
+
+#: ../ui/src/format.ts
+msgid "unknown"
+msgstr "desconocido"
+
+#: ../ui/src/format.ts
+msgid "unlimited"
+msgstr "ilimitado"
+
+#. placeholder {0}: formatDate(license.contractEndsAt)
+#: ../ui/src/license-badges.tsx
+msgid "Valid until {0}"
+msgstr "Válida hasta el {0}"
+
+#: ../ui/src/store-client.ts
+msgid "We could not reach the server. Check your connection and try again."
+msgstr "No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo."
+
+#: ../ui/src/usage-bars.tsx
+msgid "Yes"
+msgstr "Sí"
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Your license doesn't include it."
+msgstr "Tu licencia no la incluye."
+
+#: ../ui/src/enterprise-lock.tsx
+msgid "Your license expired. Your settings are saved and come back with the license."
+msgstr "Tu licencia venció. Tus ajustes están guardados y vuelven con la licencia."

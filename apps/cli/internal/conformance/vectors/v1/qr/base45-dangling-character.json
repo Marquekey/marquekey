@@ -1,0 +1,12 @@
+{
+  "id": "qr/base45-dangling-character",
+  "kind": "qr",
+  "description": "QR text whose base45 length leaves one character",
+  "input": {
+    "text": "MKQ1:A"
+  },
+  "expected": {
+    "result": "error",
+    "code": "malformed"
+  }
+}

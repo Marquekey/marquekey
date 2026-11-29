@@ -1,0 +1,11 @@
+{
+  "name": "electron-app",
+  "type": "module",
+  "main": "src/main.ts",
+  "scripts": {
+    "dev": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}

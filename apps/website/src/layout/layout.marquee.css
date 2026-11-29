@@ -1,0 +1,62 @@
+.mk-marquee {
+  display: grid;
+  align-content: center;
+  gap: 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.mk-marquee[data-tone="ink"] {
+  color: color-mix(in oklab, var(--ink) 14%, transparent);
+}
+
+.mk-marquee[data-tone="code"] {
+  color: color-mix(in oklab, var(--code-key) 22%, transparent);
+}
+
+.mk-marquee-row {
+  overflow: hidden;
+}
+
+.mk-marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+.mk-marquee-group {
+  display: flex;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+}
+
+.mk-marquee-item {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mk-marquee-track {
+    animation: mk-marquee 90s linear infinite;
+  }
+
+  .mk-marquee-row[data-lane="1"] .mk-marquee-track {
+    animation-duration: 120s;
+    animation-direction: reverse;
+  }
+
+  .mk-marquee-row[data-lane="2"] .mk-marquee-track {
+    animation-duration: 75s;
+  }
+
+  .mk-marquee-row[data-lane="3"] .mk-marquee-track {
+    animation-duration: 140s;
+    animation-direction: reverse;
+  }
+}
+
+@keyframes mk-marquee {
+  to {
+    translate: -50% 0;
+  }
+}

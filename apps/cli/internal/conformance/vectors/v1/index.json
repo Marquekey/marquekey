@@ -1,0 +1,2549 @@
+{
+  "version": "v1",
+  "vectors": [
+    {
+      "id": "artifacts/byte-altered",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/byte-altered.json",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "artifacts/capability-missing",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/capability-missing.json",
+      "expected": {
+        "result": "error",
+        "code": "issuer_capability_missing"
+      }
+    },
+    {
+      "id": "artifacts/expired-at-exp",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/expired-at-exp.json",
+      "expected": {
+        "result": "expired",
+        "reason": "document_expired"
+      }
+    },
+    {
+      "id": "artifacts/files-257",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/files-257.json",
+      "expected": {
+        "result": "error",
+        "code": "too_large"
+      }
+    },
+    {
+      "id": "artifacts/grace-claim-ignored",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/grace-claim-ignored.json",
+      "expected": {
+        "result": "expired",
+        "reason": "document_expired"
+      }
+    },
+    {
+      "id": "artifacts/name-invalid",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/name-invalid.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "artifacts/name-missing",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/name-missing.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "artifacts/newer-release-after-resigned-old",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/newer-release-after-resigned-old.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "artifacts/no-nbf-no-grace",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/no-nbf-no-grace.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "artifacts/old-release-resigned",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/old-release-resigned.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "artifacts/other-name-same-channel",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/other-name-same-channel.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "artifacts/other-product",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/other-product.json",
+      "expected": {
+        "result": "error",
+        "code": "wrong_audience"
+      }
+    },
+    {
+      "id": "artifacts/path-1025-bytes",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/path-1025-bytes.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "artifacts/path-backslash",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/path-backslash.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "artifacts/path-drive",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/path-drive.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "artifacts/path-duplicate-case",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/path-duplicate-case.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "artifacts/path-parent",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/path-parent.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "artifacts/pub-below-stored",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/pub-below-stored.json",
+      "expected": {
+        "result": "error",
+        "code": "stale_document"
+      }
+    },
+    {
+      "id": "artifacts/pub-missing",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/pub-missing.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "artifacts/valid",
+      "category": "artifacts",
+      "kind": "bundle",
+      "file": "artifacts/valid.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "errors/alg-hs256",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/alg-hs256.json",
+      "expected": {
+        "result": "error",
+        "code": "unsupported_alg"
+      }
+    },
+    {
+      "id": "errors/alg-none",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/alg-none.json",
+      "expected": {
+        "result": "error",
+        "code": "unsupported_alg"
+      }
+    },
+    {
+      "id": "errors/aud-array",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/aud-array.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/base64-non-canonical-bits",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/base64-non-canonical-bits.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/base64-padding",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/base64-padding.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/bundle-empty-part",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/bundle-empty-part.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/bundle-four-parts",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/bundle-four-parts.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/bundle-over-192-kib",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/bundle-over-192-kib.json",
+      "expected": {
+        "result": "error",
+        "code": "too_large"
+      }
+    },
+    {
+      "id": "errors/bundle-trailing-tilde",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/bundle-trailing-tilde.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/bundle-two-certificates",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/bundle-two-certificates.json",
+      "expected": {
+        "result": "error",
+        "code": "typ_mismatch"
+      }
+    },
+    {
+      "id": "errors/capability-missing",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/capability-missing.json",
+      "expected": {
+        "result": "error",
+        "code": "issuer_capability_missing"
+      }
+    },
+    {
+      "id": "errors/certificate-iat-after-exp",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/certificate-iat-after-exp.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/certificate-kid-not-iss",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/certificate-kid-not-iss.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/certificate-nbf-future",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/certificate-nbf-future.json",
+      "expected": {
+        "result": "error",
+        "code": "not_yet_valid"
+      }
+    },
+    {
+      "id": "errors/certificate-signature-altered",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/certificate-signature-altered.json",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "errors/cnf-jkt-missing",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/cnf-jkt-missing.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/cnf-missing",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/cnf-missing.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/config-from-file-not-boolean",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/config-from-file-not-boolean.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "errors/config-installed-not-boolean",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/config-installed-not-boolean.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "errors/config-instance-not-thumbprint",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/config-instance-not-thumbprint.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "errors/config-now-negative",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/config-now-negative.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "errors/config-revoked-issuers-not-ids",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/config-revoked-issuers-not-ids.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "errors/config-state-clock-mark-negative",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/config-state-clock-mark-negative.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "errors/config-state-max-iat-text",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/config-state-max-iat-text.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "errors/crit",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/crit.json",
+      "expected": {
+        "result": "error",
+        "code": "crit_present"
+      }
+    },
+    {
+      "id": "errors/dev-document-too-long",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/dev-document-too-long.json",
+      "build": "dev-root",
+      "expected": {
+        "result": "error",
+        "code": "issuer_ceiling_exceeded"
+      }
+    },
+    {
+      "id": "errors/dev-document-without-dev-root",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/dev-document-without-dev-root.json",
+      "expected": {
+        "result": "error",
+        "code": "unknown_root"
+      }
+    },
+    {
+      "id": "errors/dev-key-in-roots",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/dev-key-in-roots.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "errors/dev-root-repeats-root",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/dev-root-repeats-root.json",
+      "build": "dev-root",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "errors/duplicate-claim",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/duplicate-claim.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/duplicate-escaped-key",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/duplicate-escaped-key.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/ed25519-a-identity-sign-bit",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/ed25519-a-identity-sign-bit.json",
+      "fabricated": true,
+      "recipe": "Issuer x = 0100..0080 (y = 1, sign bit 1), license signature R = identity and S = 0; the license carries x_attempt, the first counter from 0 that makes k = SHA-512(R || A || M) mod L even, so the cofactorless equation holds",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "errors/ed25519-a-minus-one-sign-bit",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/ed25519-a-minus-one-sign-bit.json",
+      "fabricated": true,
+      "recipe": "Issuer x = little-endian p - 1 with bit 255 set (y = -1, sign bit 1), license signature R = identity and S = 0; the license carries x_attempt, the first counter from 0 that makes k = SHA-512(R || A || M) mod L even, so the cofactorless equation holds",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "errors/ed25519-a-small-order-universal",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/ed25519-a-small-order-universal.json",
+      "fabricated": true,
+      "recipe": "Issuer x = 0100..00 (identity), license signature R = identity and S = 0, valid for any message without the small order check; the license carries x_attempt, the first counter from 0 that makes k = SHA-512(R || A || M) mod L even, so the cofactorless equation holds",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "errors/ed25519-a-y-above-p",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/ed25519-a-y-above-p.json",
+      "fabricated": true,
+      "recipe": "Issuer x = little-endian p + 1, license signature R = identity and S = 0; the license carries x_attempt, the first counter from 0 that makes k = SHA-512(R || A || M) mod L even, so the cofactorless equation holds",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "errors/ed25519-r-identity-sign-bit",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/ed25519-r-identity-sign-bit.json",
+      "fabricated": true,
+      "recipe": "R = 0100..0080 (y = 1, sign bit 1), S = k * a mod L with k over those R bytes; the cofactorless equation holds ignoring the sign bit",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "errors/ed25519-r-minus-one-sign-bit",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/ed25519-r-minus-one-sign-bit.json",
+      "fabricated": true,
+      "recipe": "R = little-endian p - 1 with bit 255 set (y = -1, sign bit 1), S = k * a mod L; only the cofactored equation holds, the cofactorless one cannot because R is outside the prime order subgroup",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "errors/ed25519-r-small-order",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/ed25519-r-small-order.json",
+      "fabricated": true,
+      "recipe": "R = 0100..00 (identity), k = SHA-512(R || A || M) mod L, S = k * a mod L with the issuer secret scalar; the cofactorless equation holds",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "errors/ed25519-r-y-above-p",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/ed25519-r-y-above-p.json",
+      "fabricated": true,
+      "recipe": "R = little-endian p + 1 (non-canonical identity), S = k * a mod L with k over those R bytes; the cofactorless equation holds after reducing y",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "errors/ed25519-s-equals-l",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/ed25519-s-equals-l.json",
+      "fabricated": true,
+      "recipe": "Valid license signature with S replaced by L; [L]B is the identity, so the equation fails too",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "errors/ed25519-s-plus-l",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/ed25519-s-plus-l.json",
+      "fabricated": true,
+      "recipe": "Valid license signature with S replaced by S + L (little-endian); [S + L]B = [S]B, so the cofactorless equation holds",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "errors/empty-roots",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/empty-roots.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "errors/exp-after-certificate-exp",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/exp-after-certificate-exp.json",
+      "expected": {
+        "result": "error",
+        "code": "issuer_ceiling_exceeded"
+      }
+    },
+    {
+      "id": "errors/exp-after-cte",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/exp-after-cte.json",
+      "expected": {
+        "result": "error",
+        "code": "issuer_ceiling_exceeded"
+      }
+    },
+    {
+      "id": "errors/feature-outside-ceiling",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/feature-outside-ceiling.json",
+      "expected": {
+        "result": "error",
+        "code": "issuer_ceiling_exceeded"
+      }
+    },
+    {
+      "id": "errors/feature-star-in-leaf",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/feature-star-in-leaf.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/features-257",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/features-257.json",
+      "expected": {
+        "result": "error",
+        "code": "too_large"
+      }
+    },
+    {
+      "id": "errors/features-repeated",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/features-repeated.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/from-file-without-instance",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/from-file-without-instance.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "errors/header-b64",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/header-b64.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/header-duplicate-member",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/header-duplicate-member.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/header-jwk",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/header-jwk.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/header-x5c",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/header-x5c.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/id-129-bytes",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/id-129-bytes.json",
+      "expected": {
+        "result": "error",
+        "code": "too_large"
+      }
+    },
+    {
+      "id": "errors/installed-without-instance",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/installed-without-instance.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "errors/instance-other",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/instance-other.json",
+      "expected": {
+        "result": "error",
+        "code": "instance_mismatch"
+      }
+    },
+    {
+      "id": "errors/integer-above-2-53",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/integer-above-2-53.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/integer-exponent",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/integer-exponent.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/integer-fraction",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/integer-fraction.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/integer-negative-zero",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/integer-negative-zero.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/json-depth-65",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/json-depth-65.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/jws-over-64-kib",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/jws-over-64-kib.json",
+      "expected": {
+        "result": "error",
+        "code": "too_large"
+      }
+    },
+    {
+      "id": "errors/kid-not-iss",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/kid-not-iss.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/leaf-audience-other",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/leaf-audience-other.json",
+      "expected": {
+        "result": "error",
+        "code": "wrong_audience"
+      }
+    },
+    {
+      "id": "errors/leaf-iat-after-exp",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/leaf-iat-after-exp.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/leaf-iss-not-certificate-sub",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/leaf-iss-not-certificate-sub.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/leaf-mode-other",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/leaf-mode-other.json",
+      "expected": {
+        "result": "error",
+        "code": "mode_mismatch"
+      }
+    },
+    {
+      "id": "errors/leaf-nbf-future",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/leaf-nbf-future.json",
+      "expected": {
+        "result": "error",
+        "code": "not_yet_valid"
+      }
+    },
+    {
+      "id": "errors/leaf-nbf-past-tolerance",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/leaf-nbf-past-tolerance.json",
+      "expected": {
+        "result": "error",
+        "code": "not_yet_valid"
+      }
+    },
+    {
+      "id": "errors/leaf-signature-altered",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/leaf-signature-altered.json",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "errors/leaf-typ-unknown",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/leaf-typ-unknown.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "errors/lifetime-over-mdl",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/lifetime-over-mdl.json",
+      "expected": {
+        "result": "error",
+        "code": "issuer_ceiling_exceeded"
+      }
+    },
+    {
+      "id": "errors/limit-above-ceiling",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/limit-above-ceiling.json",
+      "expected": {
+        "result": "error",
+        "code": "issuer_ceiling_exceeded"
+      }
+    },
+    {
+      "id": "errors/limit-missing-under-ceiling",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/limit-missing-under-ceiling.json",
+      "expected": {
+        "result": "error",
+        "code": "issuer_ceiling_exceeded"
+      }
+    },
+    {
+      "id": "errors/lone-surrogate",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/lone-surrogate.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/meta-5-kib",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/meta-5-kib.json",
+      "expected": {
+        "result": "error",
+        "code": "too_large"
+      }
+    },
+    {
+      "id": "errors/meta-depth-3",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/meta-depth-3.json",
+      "expected": {
+        "result": "error",
+        "code": "too_large"
+      }
+    },
+    {
+      "id": "errors/mixed-mode-roots",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/mixed-mode-roots.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "errors/msv-without-meta",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/msv-without-meta.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/nine-roots",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/nine-roots.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "errors/payload-byte-altered",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/payload-byte-altered.json",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "errors/prefix-mkb9",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/prefix-mkb9.json",
+      "expected": {
+        "result": "error",
+        "code": "unsupported_version"
+      }
+    },
+    {
+      "id": "errors/prefix-uppercase",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/prefix-uppercase.json",
+      "expected": {
+        "result": "error",
+        "code": "unsupported_version"
+      }
+    },
+    {
+      "id": "errors/request-not-recent",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/request-not-recent.json",
+      "expected": {
+        "result": "error",
+        "code": "instance_mismatch",
+        "cause": "request_mismatch"
+      }
+    },
+    {
+      "id": "errors/root-small-order",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/root-small-order.json",
+      "fabricated": true,
+      "recipe": "Root x = 0100..00 (identity point), rejected when the configuration is read",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "errors/signature-63-bytes",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/signature-63-bytes.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/src-credentials",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/src-credentials.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_src"
+      }
+    },
+    {
+      "id": "errors/src-http-remote",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/src-http-remote.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_src"
+      }
+    },
+    {
+      "id": "errors/src-instance-path",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/src-instance-path.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_src"
+      }
+    },
+    {
+      "id": "errors/src-port-leading-zero",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/src-port-leading-zero.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_src"
+      }
+    },
+    {
+      "id": "errors/src-trailing-slash",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/src-trailing-slash.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_src"
+      }
+    },
+    {
+      "id": "errors/stale-document",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/stale-document.json",
+      "expected": {
+        "result": "error",
+        "code": "stale_document"
+      }
+    },
+    {
+      "id": "errors/test-document-live-roots",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/test-document-live-roots.json",
+      "expected": {
+        "result": "error",
+        "code": "mode_mismatch"
+      }
+    },
+    {
+      "id": "errors/third-part-other-typ",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/third-part-other-typ.json",
+      "expected": {
+        "result": "error",
+        "code": "typ_mismatch"
+      }
+    },
+    {
+      "id": "errors/typ-application-prefix",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/typ-application-prefix.json",
+      "expected": {
+        "result": "error",
+        "code": "typ_mismatch"
+      }
+    },
+    {
+      "id": "errors/typ-parts-swapped",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/typ-parts-swapped.json",
+      "expected": {
+        "result": "error",
+        "code": "typ_mismatch"
+      }
+    },
+    {
+      "id": "errors/typ-swapped",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/typ-swapped.json",
+      "expected": {
+        "result": "error",
+        "code": "typ_mismatch"
+      }
+    },
+    {
+      "id": "errors/typ-uppercase",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/typ-uppercase.json",
+      "expected": {
+        "result": "error",
+        "code": "typ_mismatch"
+      }
+    },
+    {
+      "id": "errors/unknown-root",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/unknown-root.json",
+      "expected": {
+        "result": "error",
+        "code": "unknown_root"
+      }
+    },
+    {
+      "id": "errors/utf8-bom",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/utf8-bom.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/utf8-invalid",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/utf8-invalid.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "errors/wrong-audience",
+      "category": "errors",
+      "kind": "bundle",
+      "file": "errors/wrong-audience.json",
+      "expected": {
+        "result": "error",
+        "code": "wrong_audience"
+      }
+    },
+    {
+      "id": "expired/clock-forward-request-consumed",
+      "category": "expired",
+      "kind": "bundle",
+      "file": "expired/clock-forward-request-consumed.json",
+      "expected": {
+        "result": "expired",
+        "reason": "clock_rollback"
+      }
+    },
+    {
+      "id": "expired/clock-forward-year-mark-at-grace-until",
+      "category": "expired",
+      "kind": "bundle",
+      "file": "expired/clock-forward-year-mark-at-grace-until.json",
+      "expected": {
+        "result": "expired",
+        "reason": "document_expired"
+      }
+    },
+    {
+      "id": "expired/clock-held-back",
+      "category": "expired",
+      "kind": "bundle",
+      "file": "expired/clock-held-back.json",
+      "expected": {
+        "result": "expired",
+        "reason": "clock_rollback"
+      }
+    },
+    {
+      "id": "expired/clock-mark-past-tolerance",
+      "category": "expired",
+      "kind": "bundle",
+      "file": "expired/clock-mark-past-tolerance.json",
+      "expected": {
+        "result": "expired",
+        "reason": "clock_rollback"
+      }
+    },
+    {
+      "id": "expired/clock-rollback",
+      "category": "expired",
+      "kind": "bundle",
+      "file": "expired/clock-rollback.json",
+      "expected": {
+        "result": "expired",
+        "reason": "clock_rollback"
+      }
+    },
+    {
+      "id": "expired/clock-rollback-evaluated-past-tolerance",
+      "category": "expired",
+      "kind": "bundle",
+      "file": "expired/clock-rollback-evaluated-past-tolerance.json",
+      "expected": {
+        "result": "expired",
+        "reason": "clock_rollback"
+      }
+    },
+    {
+      "id": "expired/clock-rollback-past-tolerance",
+      "category": "expired",
+      "kind": "bundle",
+      "file": "expired/clock-rollback-past-tolerance.json",
+      "expected": {
+        "result": "expired",
+        "reason": "clock_rollback"
+      }
+    },
+    {
+      "id": "expired/document-at-grace-until",
+      "category": "expired",
+      "kind": "bundle",
+      "file": "expired/document-at-grace-until.json",
+      "expected": {
+        "result": "expired",
+        "reason": "document_expired"
+      }
+    },
+    {
+      "id": "expired/document-outside-grace",
+      "category": "expired",
+      "kind": "bundle",
+      "file": "expired/document-outside-grace.json",
+      "expected": {
+        "result": "expired",
+        "reason": "document_expired"
+      }
+    },
+    {
+      "id": "expired/frozen-clock-after-expiry",
+      "category": "expired",
+      "kind": "bundle",
+      "file": "expired/frozen-clock-after-expiry.json",
+      "expected": {
+        "result": "expired",
+        "reason": "clock_rollback"
+      }
+    },
+    {
+      "id": "expired/future-iat-stretch",
+      "category": "expired",
+      "kind": "bundle",
+      "file": "expired/future-iat-stretch.json",
+      "expected": {
+        "result": "expired",
+        "reason": "clock_rollback"
+      }
+    },
+    {
+      "id": "expired/issuer-at-grace-until",
+      "category": "expired",
+      "kind": "bundle",
+      "file": "expired/issuer-at-grace-until.json",
+      "expected": {
+        "result": "expired",
+        "reason": "issuer_expired"
+      }
+    },
+    {
+      "id": "expired/issuer-outside-grace",
+      "category": "expired",
+      "kind": "bundle",
+      "file": "expired/issuer-outside-grace.json",
+      "expected": {
+        "result": "expired",
+        "reason": "issuer_expired"
+      }
+    },
+    {
+      "id": "expired/issuer-revoked",
+      "category": "expired",
+      "kind": "bundle",
+      "file": "expired/issuer-revoked.json",
+      "expected": {
+        "result": "expired",
+        "reason": "issuer_revoked"
+      }
+    },
+    {
+      "id": "expired/revoked-over-rollback",
+      "category": "expired",
+      "kind": "bundle",
+      "file": "expired/revoked-over-rollback.json",
+      "expected": {
+        "result": "expired",
+        "reason": "issuer_revoked"
+      }
+    },
+    {
+      "id": "expired/rollback-over-issuer-expired",
+      "category": "expired",
+      "kind": "bundle",
+      "file": "expired/rollback-over-issuer-expired.json",
+      "expected": {
+        "result": "expired",
+        "reason": "clock_rollback"
+      }
+    },
+    {
+      "id": "grace/certificate-in-grace",
+      "category": "grace",
+      "kind": "bundle",
+      "file": "grace/certificate-in-grace.json",
+      "expected": {
+        "result": "grace"
+      }
+    },
+    {
+      "id": "grace/document-in-grace",
+      "category": "grace",
+      "kind": "bundle",
+      "file": "grace/document-in-grace.json",
+      "expected": {
+        "result": "grace"
+      }
+    },
+    {
+      "id": "grace/grace-until-by-certificate",
+      "category": "grace",
+      "kind": "bundle",
+      "file": "grace/grace-until-by-certificate.json",
+      "expected": {
+        "result": "grace"
+      }
+    },
+    {
+      "id": "grace/now-at-exp",
+      "category": "grace",
+      "kind": "bundle",
+      "file": "grace/now-at-exp.json",
+      "expected": {
+        "result": "grace"
+      }
+    },
+    {
+      "id": "grace/one-second-before-issuer-grace-until",
+      "category": "grace",
+      "kind": "bundle",
+      "file": "grace/one-second-before-issuer-grace-until.json",
+      "expected": {
+        "result": "grace"
+      }
+    },
+    {
+      "id": "qr/base45-dangling-character",
+      "category": "qr",
+      "kind": "qr",
+      "file": "qr/base45-dangling-character.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "qr/base45-invalid-character",
+      "category": "qr",
+      "kind": "qr",
+      "file": "qr/base45-invalid-character.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "qr/base45-overflow",
+      "category": "qr",
+      "kind": "qr",
+      "file": "qr/base45-overflow.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "qr/deflate-bomb",
+      "category": "qr",
+      "kind": "qr",
+      "file": "qr/deflate-bomb.json",
+      "expected": {
+        "result": "error",
+        "code": "too_large"
+      }
+    },
+    {
+      "id": "qr/deflate-bomb-trailing-data",
+      "category": "qr",
+      "kind": "qr",
+      "file": "qr/deflate-bomb-trailing-data.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "qr/deflate-truncated-over-limit",
+      "category": "qr",
+      "kind": "qr",
+      "file": "qr/deflate-truncated-over-limit.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "qr/does-not-fit",
+      "category": "qr",
+      "kind": "qr",
+      "file": "qr/does-not-fit.json",
+      "expected": {
+        "result": "error",
+        "code": "too_large"
+      }
+    },
+    {
+      "id": "qr/max",
+      "category": "qr",
+      "kind": "qr",
+      "file": "qr/max.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "qr/token-with-bom",
+      "category": "qr",
+      "kind": "qr",
+      "file": "qr/token-with-bom.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "qr/unknown-prefix",
+      "category": "qr",
+      "kind": "qr",
+      "file": "qr/unknown-prefix.json",
+      "expected": {
+        "result": "error",
+        "code": "unsupported_version"
+      }
+    },
+    {
+      "id": "requests/activation-code-valid",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-code-valid.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "requests/activation-epoch-conflict",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-epoch-conflict.json",
+      "expected": {
+        "result": "error",
+        "code": "epoch_conflict"
+      }
+    },
+    {
+      "id": "requests/activation-expired-file",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-expired-file.json",
+      "expected": {
+        "result": "error",
+        "code": "expired_request"
+      }
+    },
+    {
+      "id": "requests/activation-from-future",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-from-future.json",
+      "expected": {
+        "result": "error",
+        "code": "expired_request"
+      }
+    },
+    {
+      "id": "requests/activation-hostname-254",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-hostname-254.json",
+      "expected": {
+        "result": "error",
+        "code": "too_large"
+      }
+    },
+    {
+      "id": "requests/activation-hostname-unprintable",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-hostname-unprintable.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "requests/activation-jwk-with-d",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-jwk-with-d.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "requests/activation-kid-not-thumbprint",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-kid-not-thumbprint.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "requests/activation-label-value-65",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-label-value-65.json",
+      "expected": {
+        "result": "error",
+        "code": "too_large"
+      }
+    },
+    {
+      "id": "requests/activation-labels-bad-key-then-long-value",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-labels-bad-key-then-long-value.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "requests/activation-labels-long-value-then-bad-key",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-labels-long-value-then-bad-key.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "requests/activation-labels-long-value-then-unprintable",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-labels-long-value-then-unprintable.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "requests/activation-labels-nine",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-labels-nine.json",
+      "expected": {
+        "result": "error",
+        "code": "too_large"
+      }
+    },
+    {
+      "id": "requests/activation-lkh-and-alc",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-lkh-and-alc.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "requests/activation-mode-mismatch",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-mode-mismatch.json",
+      "expected": {
+        "result": "error",
+        "code": "mode_mismatch"
+      }
+    },
+    {
+      "id": "requests/activation-no-credential",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-no-credential.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "requests/activation-online-over-ten-minutes",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-online-over-ten-minutes.json",
+      "expected": {
+        "result": "error",
+        "code": "expired_request"
+      }
+    },
+    {
+      "id": "requests/activation-other-key",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-other-key.json",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "requests/activation-replayed",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-replayed.json",
+      "expected": {
+        "result": "error",
+        "code": "replayed_request"
+      }
+    },
+    {
+      "id": "requests/activation-small-order-key",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-small-order-key.json",
+      "fabricated": true,
+      "recipe": "jwk x = 0100..00 (identity), kid = its RFC 7638 thumbprint, signature R = identity and S = 0",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "requests/activation-takeover-not-boolean",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-takeover-not-boolean.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "requests/activation-usage-33",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-usage-33.json",
+      "expected": {
+        "result": "error",
+        "code": "too_large"
+      }
+    },
+    {
+      "id": "requests/activation-usage-negative",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-usage-negative.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "requests/activation-valid",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-valid.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "requests/activation-wrong-audience",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/activation-wrong-audience.json",
+      "expected": {
+        "result": "error",
+        "code": "wrong_audience"
+      }
+    },
+    {
+      "id": "requests/canon-altered-body",
+      "category": "requests",
+      "kind": "canon",
+      "file": "requests/canon-altered-body.json",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "requests/canon-altered-epoch",
+      "category": "requests",
+      "kind": "canon",
+      "file": "requests/canon-altered-epoch.json",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "requests/canon-altered-jkt",
+      "category": "requests",
+      "kind": "canon",
+      "file": "requests/canon-altered-jkt.json",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "requests/canon-altered-license",
+      "category": "requests",
+      "kind": "canon",
+      "file": "requests/canon-altered-license.json",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "requests/canon-altered-method",
+      "category": "requests",
+      "kind": "canon",
+      "file": "requests/canon-altered-method.json",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "requests/canon-altered-nonce",
+      "category": "requests",
+      "kind": "canon",
+      "file": "requests/canon-altered-nonce.json",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "requests/canon-altered-signature",
+      "category": "requests",
+      "kind": "canon",
+      "file": "requests/canon-altered-signature.json",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "requests/canon-altered-target",
+      "category": "requests",
+      "kind": "canon",
+      "file": "requests/canon-altered-target.json",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "requests/canon-altered-timestamp",
+      "category": "requests",
+      "kind": "canon",
+      "file": "requests/canon-altered-timestamp.json",
+      "expected": {
+        "result": "error",
+        "code": "bad_signature"
+      }
+    },
+    {
+      "id": "requests/canon-unsigned-route",
+      "category": "requests",
+      "kind": "canon",
+      "file": "requests/canon-unsigned-route.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "requests/canon-valid",
+      "category": "requests",
+      "kind": "canon",
+      "file": "requests/canon-valid.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "requests/canon-valid-empty-body",
+      "category": "requests",
+      "kind": "canon",
+      "file": "requests/canon-valid-empty-body.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "requests/config-product-not-id",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/config-product-not-id.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "requests/config-seen-hashes-invalid",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/config-seen-hashes-invalid.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "requests/config-unknown-typ",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/config-unknown-typ.json",
+      "expected": {
+        "result": "error",
+        "code": "invalid_config"
+      }
+    },
+    {
+      "id": "requests/deactivation-valid",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/deactivation-valid.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "requests/issuer-request-over-seven-days",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/issuer-request-over-seven-days.json",
+      "expected": {
+        "result": "error",
+        "code": "expired_request"
+      }
+    },
+    {
+      "id": "requests/issuer-request-valid",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/issuer-request-valid.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "requests/issuer-request-want-cap-unknown",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/issuer-request-want-cap-unknown.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "requests/refresh-epoch-conflict",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/refresh-epoch-conflict.json",
+      "expected": {
+        "result": "error",
+        "code": "epoch_conflict"
+      }
+    },
+    {
+      "id": "requests/refresh-takeover-epoch-equal",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/refresh-takeover-epoch-equal.json",
+      "expected": {
+        "result": "error",
+        "code": "epoch_conflict"
+      }
+    },
+    {
+      "id": "requests/refresh-takeover-epoch-lower",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/refresh-takeover-epoch-lower.json",
+      "expected": {
+        "result": "error",
+        "code": "epoch_conflict"
+      }
+    },
+    {
+      "id": "requests/refresh-takeover-iat-not-newer",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/refresh-takeover-iat-not-newer.json",
+      "expected": {
+        "result": "error",
+        "code": "epoch_conflict"
+      }
+    },
+    {
+      "id": "requests/refresh-takeover-valid",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/refresh-takeover-valid.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "requests/refresh-valid",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/refresh-valid.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "requests/trial-claim-valid",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/trial-claim-valid.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "requests/trial-request-email-invalid",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/trial-request-email-invalid.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "requests/trial-request-over-one-hour",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/trial-request-over-one-hour.json",
+      "expected": {
+        "result": "error",
+        "code": "expired_request"
+      }
+    },
+    {
+      "id": "requests/trial-request-repeated",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/trial-request-repeated.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "requests/trial-request-return-url-http-remote",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/trial-request-return-url-http-remote.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "requests/trial-request-return-url-loopback",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/trial-request-return-url-loopback.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "requests/trial-request-return-url-query",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/trial-request-return-url-query.json",
+      "expected": {
+        "result": "error",
+        "code": "malformed"
+      }
+    },
+    {
+      "id": "requests/trial-request-valid",
+      "category": "requests",
+      "kind": "request",
+      "file": "requests/trial-request-valid.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "revocation/bad-entry-invalidates-list",
+      "category": "revocation",
+      "kind": "bundle",
+      "file": "revocation/bad-entry-invalidates-list.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "revocation/broken-third-part",
+      "category": "revocation",
+      "kind": "bundle",
+      "file": "revocation/broken-third-part.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "revocation/bundled-seq-lower-ignored",
+      "category": "revocation",
+      "kind": "bundle",
+      "file": "revocation/bundled-seq-lower-ignored.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "revocation/dev-root-list-ignored",
+      "category": "revocation",
+      "kind": "bundle",
+      "file": "revocation/dev-root-list-ignored.json",
+      "build": "dev-root",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "revocation/dev-static-revoked-issuers",
+      "category": "revocation",
+      "kind": "bundle",
+      "file": "revocation/dev-static-revoked-issuers.json",
+      "build": "dev-root",
+      "expected": {
+        "result": "expired",
+        "reason": "issuer_revoked"
+      }
+    },
+    {
+      "id": "revocation/list-500-entries",
+      "category": "revocation",
+      "kind": "bundle",
+      "file": "revocation/list-500-entries.json",
+      "expected": {
+        "result": "expired",
+        "reason": "issuer_revoked"
+      }
+    },
+    {
+      "id": "revocation/list-501-entries",
+      "category": "revocation",
+      "kind": "revocation",
+      "file": "revocation/list-501-entries.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "revocation/list-501-entries-ignored",
+      "category": "revocation",
+      "kind": "bundle",
+      "file": "revocation/list-501-entries-ignored.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "revocation/list-other-root-ignored",
+      "category": "revocation",
+      "kind": "revocation",
+      "file": "revocation/list-other-root-ignored.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "revocation/list-seq-higher-replaces",
+      "category": "revocation",
+      "kind": "revocation",
+      "file": "revocation/list-seq-higher-replaces.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "revocation/list-seq-lower-ignored",
+      "category": "revocation",
+      "kind": "revocation",
+      "file": "revocation/list-seq-lower-ignored.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "revocation/list-union-of-two-roots",
+      "category": "revocation",
+      "kind": "revocation",
+      "file": "revocation/list-union-of-two-roots.json",
+      "expected": {
+        "result": "ok"
+      }
+    },
+    {
+      "id": "revocation/other-mode-ignored",
+      "category": "revocation",
+      "kind": "bundle",
+      "file": "revocation/other-mode-ignored.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "revocation/other-product-ignored",
+      "category": "revocation",
+      "kind": "bundle",
+      "file": "revocation/other-product-ignored.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "revocation/other-root-ignored",
+      "category": "revocation",
+      "kind": "bundle",
+      "file": "revocation/other-root-ignored.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "revocation/static-revoked-issuers",
+      "category": "revocation",
+      "kind": "bundle",
+      "file": "revocation/static-revoked-issuers.json",
+      "expected": {
+        "result": "expired",
+        "reason": "issuer_revoked"
+      }
+    },
+    {
+      "id": "revocation/stored-list-of-removed-root",
+      "category": "revocation",
+      "kind": "bundle",
+      "file": "revocation/stored-list-of-removed-root.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "revocation/stored-list-tampered",
+      "category": "revocation",
+      "kind": "bundle",
+      "file": "revocation/stored-list-tampered.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "revocation/stored-under-other-root",
+      "category": "revocation",
+      "kind": "bundle",
+      "file": "revocation/stored-under-other-root.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "revocation/union-of-two-roots",
+      "category": "revocation",
+      "kind": "bundle",
+      "file": "revocation/union-of-two-roots.json",
+      "expected": {
+        "result": "expired",
+        "reason": "issuer_revoked"
+      }
+    },
+    {
+      "id": "valid/basic",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/basic.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/certificate-any-feature",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/certificate-any-feature.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/clock-forward-bound-request",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/clock-forward-bound-request.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/clock-mark-at-tolerance",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/clock-mark-at-tolerance.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/clock-rollback-evaluated-at-tolerance",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/clock-rollback-evaluated-at-tolerance.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/clock-rollback-stored-at-tolerance",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/clock-rollback-stored-at-tolerance.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/clock-rollback-within-one-day",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/clock-rollback-within-one-day.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/clock-small-rollback",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/clock-small-rollback.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/dev-root",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/dev-root.json",
+      "build": "dev-root",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/dev-root-ignored",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/dev-root-ignored.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/iat-in-future",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/iat-in-future.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/installed-before-nbf",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/installed-before-nbf.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/invalid-interval",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/invalid-interval.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/json-depth-64",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/json-depth-64.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/limit-max-safe-integer",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/limit-max-safe-integer.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/meta-4096-bytes",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/meta-4096-bytes.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/meta-and-msv",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/meta-and-msv.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/meta-numbers",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/meta-numbers.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/no-limits",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/no-limits.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/now-at-nbf-tolerance",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/now-at-nbf-tolerance.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/offline-certificate-clock-behind",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/offline-certificate-clock-behind.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/offline-response",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/offline-response.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/request-among-recent",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/request-among-recent.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/second-root",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/second-root.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/state-without-clock-mark",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/state-without-clock-mark.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/unknown-claim",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/unknown-claim.json",
+      "expected": {
+        "result": "valid"
+      }
+    },
+    {
+      "id": "valid/unknown-term",
+      "category": "valid",
+      "kind": "bundle",
+      "file": "valid/unknown-term.json",
+      "expected": {
+        "result": "valid"
+      }
+    }
+  ]
+}

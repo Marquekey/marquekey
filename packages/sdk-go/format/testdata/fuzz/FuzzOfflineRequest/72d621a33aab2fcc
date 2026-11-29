@@ -1,0 +1,3 @@
+go test fuzz v1
+string("MA0N..")
+uint16(38)

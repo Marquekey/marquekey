@@ -1,0 +1,8 @@
+import { Marquekey } from "@marquekey/sdk";
+
+const license = await Marquekey.load({ product: {{product}}, publicKey: {{publicKey}}, server: {{server}} });
+await license.activate({{licenseKey}});
+if (!license.has("sso")) {
+  console.error("This command needs a license with sso");
+  process.exit(1);
+}

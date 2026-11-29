@@ -1,0 +1,4 @@
+go test fuzz v1
+string("yy7")
+int64(9007199254740991)
+bool(false)

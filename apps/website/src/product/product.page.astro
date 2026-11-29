@@ -1,0 +1,28 @@
+---
+import { localeOf, localePath } from "../infra/i18n.ts";
+import Layout from "../layout/layout.base.astro";
+import CtaBand from "../layout/layout.cta-band.astro";
+import PageHead from "../layout/layout.page-head.astro";
+import { productAreas } from "./product.catalog.ts";
+import { productCopy } from "./product.copy.ts";
+
+const locale = localeOf(Astro.url);
+const copy = productCopy[locale];
+---
+<Layout locale={locale} seo={{ ...copy.seo, route: "product" }}>
+  <PageHead title={copy.title} lead={copy.lead} />
+  <section class="pb-24">
+    <div class="mk-wrap">
+      <ul class="border-t border-ink">
+        {productAreas.map((area) => (
+          <li class="grid gap-2 border-b border-line py-6 md:grid-cols-[14rem_1fr_auto] md:items-baseline md:gap-8">
+            <h2 class="text-lg font-semibold tracking-[-0.01em] text-ink">{copy.areas[area].name}</h2>
+            <p class="text-ink-muted">{copy.areas[area].lead}</p>
+            <a href={localePath(locale, `product/${area}`)} class="font-medium whitespace-nowrap text-accent-ink underline-offset-4 hover:underline">{copy.open}<span class="sr-only"> · {copy.areas[area].name}</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBand title={copy.cta.title} body={copy.cta.body} primary={{ label: copy.cta.primary, href: localePath(locale, "install") }} secondary={{ label: copy.cta.secondary, href: localePath(locale, "pricing") }} />
+</Layout>

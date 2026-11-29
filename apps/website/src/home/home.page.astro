@@ -1,0 +1,42 @@
+---
+import { localeOf } from "../infra/i18n.ts";
+import Builder from "../builder/builder.section.astro";
+import Layout from "../layout/layout.base.astro";
+import Lifecycle from "../lifecycle/lifecycle.section.astro";
+import Revenue from "../revenue/revenue.section.astro";
+import Sponsor from "../sponsor/sponsor.band.astro";
+import Closing from "./home.closing.astro";
+import { homeCopy } from "./home.copy.ts";
+import Format from "./home.format.astro";
+import Hero from "./home.hero.astro";
+import How from "./home.how.astro";
+import Pillars from "./home.pillars.astro";
+import Pricing from "./home.pricing.astro";
+import "./home.styles.css";
+import UseCases from "./home.use-cases.astro";
+const locale = localeOf(Astro.url);
+const copy = homeCopy[locale];
+---
+<Layout locale={locale} seo={{ ...copy.seo, route: "", jsonLd: [copy.softwareApplication] }}>
+  <Hero />
+  <How />
+  <Builder />
+  <Revenue />
+  <Lifecycle />
+  <Pillars />
+  <UseCases />
+  <Format />
+  <Pricing />
+  <Closing />
+  <Sponsor />
+</Layout>
+<script>
+  import "./home.client.ts";
+  import "./home.hero.client.ts";
+  import "./home.voyage.client.ts";
+  import "./home.pillars.client.ts";
+  import "./home.format.client.ts";
+  import "../builder/builder.client.ts";
+  import "../revenue/revenue.client.ts";
+  import "../lifecycle/lifecycle.client.ts";
+</script>
