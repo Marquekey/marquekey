@@ -1,0 +1,42 @@
+{
+  "name": "@marquekey/db",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./migrate": "./src/migrate.ts",
+    "./schema-files": "./src/schema-files.ts",
+    "./schema-exceptions": "./src/schema.exceptions.ts",
+    "./testing/*": "./src/testing/*.ts",
+    "./seed-dev": "./src/seed.dev.ts",
+    "./client": "./src/client.ts",
+    "./purge": "./src/purge.ts",
+    "./rls": "./src/rls.ts",
+    "./tables": "./src/tables.ts",
+    "./root": "./src/root/root.tables.ts",
+    "./root-migrate": "./src/root/root.migrate.ts",
+    "./enterprise/*": "./src/enterprise/*/*.schema.ts",
+    "./*": "./src/*/*.schema.ts"
+  },
+  "scripts": {
+    "generate": "drizzle-kit generate && drizzle-kit generate --config root.drizzle.config.ts",
+    "migrate": "bun src/migrate.ts",
+    "reset": "bun src/reset.ts",
+    "seed:dev": "bun src/seed.dev.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "true",
+    "test": "bun test --timeout 30000 src"
+  },
+  "dependencies": {
+    "@better-auth/utils": "0.4.2",
+    "@marquekey/contracts": "workspace:*",
+    "@marquekey/platform": "workspace:*",
+    "better-auth": "1.7.7",
+    "drizzle-orm": "0.45.3",
+    "postgres": "3.4.9"
+  },
+  "devDependencies": {
+    "drizzle-kit": "0.31.11"
+  }
+}

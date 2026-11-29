@@ -1,0 +1,23 @@
+{
+  "id": "revocation/list-other-root-ignored",
+  "kind": "revocation",
+  "description": "List signed by a root that is not configured",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InJldm9jYXRpb24rand0Iiwia2lkIjoiR2NUMk8xay0tWTZHMlpuMVc5cmFrSDFITHVBbGF0aC1sSFBWLVlIUmFBYyJ9.eyJpc3MiOiJHY1QyTzFrLS1ZNkcyWm4xVzlyYWtIMUhMdUFsYXRoLWxIUFYtWUhSYUFjIiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImlhdCI6MTc5MjMxMDQwMCwic2VxIjoxLCJyZXZva2VkIjpbeyJraWQiOiJpc3NfMDFKQjdRMk00WDhaM0Q1RjZHN0g4SjlLME0iLCJhdCI6MTc5MjMxMDQwMH1dfQ.ppyRrcVz8UCwgr8mhCW8k1PD5GQZXEr7OBM67W7Us84IXVLdC0Reg4rUQYaECmAPYAKFaGzi2ZchvZVXrndfAw",
+    "roots": [
+      "mk_pub_live_JnghRIpi-_2aKdwB1HRizwANZntc8QdBkhDy5TvDiVE"
+    ],
+    "product": "prod_vectors",
+    "mod": "live"
+  },
+  "expected": {
+    "result": "ok",
+    "revoked": [],
+    "warnings": [
+      "revocation_ignored"
+    ],
+    "state": {
+      "revocations": {}
+    }
+  }
+}

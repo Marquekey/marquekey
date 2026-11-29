@@ -1,0 +1,4 @@
+go test fuzz v1
+string("s17ay1BB.yxABA")
+int64(20)
+bool(true)

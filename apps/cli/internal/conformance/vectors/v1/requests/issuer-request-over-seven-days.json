@@ -1,0 +1,17 @@
+{
+  "id": "requests/issuer-request-over-seven-days",
+  "kind": "request",
+  "description": "Issuer certificate request older than seven days",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6Imlzc3Vlci1yZXF1ZXN0K2p3dCIsImtpZCI6ImxrYlFGOERXUzQ4YW96a3huaS1qa3ZxM3plWDFScEVyUk5SMFFJVjFvdGcifQ.eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJXODgycTV4eHU2Yk1xVkxGVWxjajIyTnJlSHctVmNWbWtDNGR6dGhkRUZrIn0sImF1ZCI6InByb2RfdmVjdG9ycyIsIm5vbmNlIjoiUjB4UlU3eHpkR0RlRTIzWmNMUEZndyIsImlhdCI6MTc5MjMxMDQwMCwibW9kIjoibGl2ZSIsIndhbnQiOnsiY2FwIjpbImxpY2Vuc2UuaXNzdWUiXSwiZmVhdHVyZXMiOlsiKiJdLCJsaW1pdHMiOnt9LCJtZGwiOjM0NTYwMDAwLCJtYWMiOjEwMDAwMDAwMDB9fQ.fzs1UyAv2tHy78gIEhqyKWyZu_buv3x0bfiZGfD8pDn8vb8YhN1l83wKqPV6kkwOcgO2g_8DEp1_se_VH2ymCw",
+    "typ": "issuer-request+jwt",
+    "channel": "network",
+    "product": "prod_vectors",
+    "mod": "live",
+    "now": 1792915201
+  },
+  "expected": {
+    "result": "error",
+    "code": "expired_request"
+  }
+}

@@ -1,0 +1,5 @@
+go test fuzz v1
+uint16(0)
+uint32(0)
+uint16(0)
+[]byte("Y7(X,XzX+yCC\x7f&Y(8cxbX&29,017")

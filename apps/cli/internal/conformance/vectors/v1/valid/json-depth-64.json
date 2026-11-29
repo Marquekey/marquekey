@@ -1,0 +1,49 @@
+{
+  "id": "valid/json-depth-64",
+  "kind": "bundle",
+  "description": "Payload nested exactly 64 levels deep counting the root object",
+  "input": {
+    "bundle": "mkb1~eyJhbGciOiJFZERTQSIsInR5cCI6Imlzc3Vlcitqd3QiLCJraWQiOiJqeHp3ZUhJN3NyZWtQdmNyb01kLUIxVmJ4Q0llZ0Z2b0ZiX3JCZ3Z0bktBIn0.eyJpc3MiOiJqeHp3ZUhJN3NyZWtQdmNyb01kLUIxVmJ4Q0llZ0Z2b0ZiX3JCZ3Z0bktBIiwic3ViIjoiaXNzXzAxSkI3UTJNNFg4WjNENUY2RzdIOEo5SzBNIiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoibGl2ZSIsImNuZiI6eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJJSmRnTnA4U1J2LXp2b2JmY3dpTnR2cTdLU1p0QW1DT2p3OXBsaXJ4LWZnIn19LCJpYXQiOjE3OTE0NDY0MDAsIm5iZiI6MTc5MTM2MDAwMCwiZXhwIjoxODIzODQ2NDAwLCJncmFjZSI6NTE4NDAwMCwiY2FwIjpbImxpY2Vuc2UuaXNzdWUiXSwiZmVhdHVyZXMiOlsiYXVkaXQiLCJyZXBvcnRzLmV4dGVuZGVkIiwic3NvIl0sImxpbWl0cyI6eyJzZWF0cyI6MjAwMCwic2VydmVycyI6MjAwfSwibWRsIjozNDU2MDAwMCwibWFjIjoxMDAwMDAwMDAwLCJuYW1lIjoiVmVjdG9ycyBJc3N1ZXIifQ.KkFlAocQFRIDYAyAzRPWpIfPc9kGlePGqRvwV0sy3Eem3bkUj01h9_LgMA8BPPEdEk3Z8UY-cGlBDXZzV54PDw~eyJhbGciOiJFZERTQSIsInR5cCI6ImxpY2Vuc2Urand0Iiwia2lkIjoiaXNzXzAxSkI3UTJNNFg4WjNENUY2RzdIOEo5SzBNIn0.eyJ4X2RlZXAiOltbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW11dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXSwiaXNzIjoiaXNzXzAxSkI3UTJNNFg4WjNENUY2RzdIOEo5SzBNIiwiYXVkIjoicHJvZF92ZWN0b3JzIiwic3ViIjoibGljXzAxSkI3UjFOOEMiLCJqdGkiOiJkb2NfMDFKQjdTM1Q1ViIsIm1vZCI6ImxpdmUiLCJjbmYiOnsiamt0IjoibGtiUUY4RFdTNDhhb3preG5pLWprdnEzemVYMVJwRXJSTlIwUUlWMW90ZyJ9LCJpYXQiOjE3OTIzMTA0MDAsIm5iZiI6MTc5MjMxMDEwMCwiZXhwIjoxNzk0OTAyNDAwLCJncmFjZSI6MTIwOTYwMCwiY3RlIjoxODIzODQ2NDAwLCJwbGFuIjoicGxhbl8wMUpCN1A5WjNEIiwiY3VzIjoiY3VzXzAxSkI3UjBGMVEiLCJmZWF0dXJlcyI6WyJhdWRpdCIsInNzbyJdLCJsaW1pdHMiOnsic2VhdHMiOjI1LCJzZXJ2ZXJzIjozfSwidGVybSI6eyJraW5kIjoic3Vic2NyaXB0aW9uIiwiaW50ZXJ2YWwiOiJQMU0ifSwic3JjIjoiaHR0cHM6Ly9saWNlbnNlcy5leGFtcGxlLmNvbSJ9.TLjfdzG28zswWYFsMc4I1_2xDJK-P30nUAEuPdBVfYD50wsvUyTkRQO2EeMlT_c0giM-6ewrqpB7Mjl2wCxfBA",
+    "product": "prod_vectors",
+    "roots": [
+      "mk_pub_live_JnghRIpi-_2aKdwB1HRizwANZntc8QdBkhDy5TvDiVE"
+    ],
+    "instance": "lkbQF8DWS48aozkxni-jkvq3zeX1RpErRNR0QIV1otg",
+    "now": 1792310400,
+    "state": {
+      "maxIat": 0,
+      "revocations": {},
+      "maxIatBySub": {},
+      "maxPubByChannelName": {},
+      "recentReqs": []
+    },
+    "leafTyp": "license+jwt",
+    "revokedIssuers": []
+  },
+  "expected": {
+    "result": "valid",
+    "features": [
+      "audit",
+      "sso"
+    ],
+    "limits": {
+      "seats": 25,
+      "servers": 3
+    },
+    "plan": "plan_01JB7P9Z3D",
+    "sub": "lic_01JB7R1N8C",
+    "exp": 1794902400,
+    "graceUntil": 1796112000,
+    "warnings": [],
+    "state": {
+      "maxIat": 1792310400,
+      "maxSeenNow": 1792310400,
+      "revocations": {},
+      "maxIatBySub": {
+        "lic_01JB7R1N8C": 1792310400
+      },
+      "maxPubByChannelName": {},
+      "recentReqs": []
+    }
+  }
+}

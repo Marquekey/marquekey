@@ -1,0 +1,27 @@
+---
+import { localeOf, localePath } from "../infra/i18n.ts";
+import Layout from "../layout/layout.base.astro";
+import PageHead from "../layout/layout.page-head.astro";
+import { compareCopy } from "./compare.copy.ts";
+import { competitors } from "./compare.data.ts";
+
+const locale = localeOf(Astro.url);
+const copy = compareCopy[locale];
+---
+<Layout locale={locale} seo={{ ...copy.seo, route: "compare" }}>
+  <PageHead title={copy.title} lead={copy.lead} />
+  <section class="pb-24">
+    <div class="mk-wrap">
+      <p class="max-w-3xl text-sm text-ink-muted">{copy.rule}</p>
+      <ul class="mt-8 border-t border-ink">
+        {competitors.map((item) => (
+          <li class="grid gap-2 border-b border-line py-6 md:grid-cols-[14rem_1fr_auto] md:items-baseline md:gap-8">
+            <h2 class="text-lg font-semibold tracking-[-0.01em] text-ink">{item.name}</h2>
+            <p class="text-ink-muted">{item.strengths[0]?.claim}</p>
+            <a href={localePath(locale, `compare/${item.slug}`)} class="font-medium whitespace-nowrap text-accent-ink underline-offset-4 hover:underline">{copy.open}<span class="sr-only"> · {item.name}</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Layout>

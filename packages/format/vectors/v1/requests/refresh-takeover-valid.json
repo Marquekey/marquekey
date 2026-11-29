@@ -1,0 +1,20 @@
+{
+  "id": "requests/refresh-takeover-valid",
+  "kind": "request",
+  "description": "Takeover with a greater epoch and a newer iat",
+  "input": {
+    "token": "eyJhbGciOiJFZERTQSIsInR5cCI6InJlZnJlc2gtcmVxdWVzdCtqd3QiLCJraWQiOiJsa2JRRjhEV1M0OGFvemt4bmktamt2cTN6ZVgxUnBFclJOUjBRSVYxb3RnIn0.eyJqd2siOnsia3R5IjoiT0tQIiwiY3J2IjoiRWQyNTUxOSIsIngiOiJXODgycTV4eHU2Yk1xVkxGVWxjajIyTnJlSHctVmNWbWtDNGR6dGhkRUZrIn0sImF1ZCI6InByb2RfdmVjdG9ycyIsIm5vbmNlIjoiMHc1a1czZ3hGek5Gdm9jTURaSW1KUSIsImlhdCI6MTc5MjMxMDQwMCwic3ViIjoibGljXzAxSkI3UjFOOEMiLCJlcG9jaCI6MywidGFrZW92ZXIiOnRydWV9.YFi_u08tFR4PFehEsXQ_w5EpyNr1dJu5fEcphn6P26rdbuCDR48DEvhnjKTazkol4bJUKCc2TMSVpoRO_HWMCg",
+    "typ": "refresh-request+jwt",
+    "channel": "network",
+    "product": "prod_vectors",
+    "mod": "live",
+    "now": 1792310460,
+    "activation": {
+      "epoch": 2,
+      "lastIat": 1792224000
+    }
+  },
+  "expected": {
+    "result": "ok"
+  }
+}

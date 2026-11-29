@@ -1,0 +1,1 @@
+ALTER TABLE "instance_backup_copies" ADD COLUMN "heartbeat_at" timestamp with time zone;

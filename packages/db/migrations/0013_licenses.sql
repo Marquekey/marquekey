@@ -1,0 +1,2 @@
+ALTER TABLE "customers" ADD COLUMN "api_key_id" text;--> statement-breakpoint
+ALTER TABLE "customers" ADD CONSTRAINT "customers_api_keys_fk" FOREIGN KEY ("vendor_id","mode","api_key_id") REFERENCES "public"."api_keys"("vendor_id","mode","id") ON DELETE no action ON UPDATE no action;

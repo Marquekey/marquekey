@@ -1,0 +1,69 @@
+{
+  "description": "Shared vector of the relay .mkbatch (spec 07, 5.9.1 and 5.9.3). Test key only, never used outside this file.",
+  "seed": "plkkGZpcb4-0Zv7LuW9GQf_rVgqZzSj2Sm7EPoKT4zM",
+  "publicKey": "EuQO-0OqO6DY6ttpcnRZ4J_DTgyMjzWSZP3ndogzzis",
+  "canonPrefix": "MK-RELAY1",
+  "trailerStart": "{\"relay\":",
+  "exports": [
+    {
+      "name": "with lastImportAt",
+      "relay": "rly_01JB7Q2M4X8Z3D5F6G7H8J9K0M",
+      "exportedAt": "2026-11-09T12:00:00.000Z",
+      "lastImportAt": "2026-11-08T09:30:00.000Z",
+      "requests": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6InJlZnJlc2gtcmVxdWVzdCtqd3QifQ.eyJzdWIiOiJsaWNfMDFKQjdQOUsyQVEzWFdaNFk1VjZUN1M4UjkifQ.c2lnbmF0dXJlLW9uZQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFjdGl2YXRpb24tcmVxdWVzdCtqd3QifQ.eyJsa2giOiJsa2gifQ.c2lnbmF0dXJlLXR3bw"
+      ],
+      "lines": "{\"request\":\"eyJhbGciOiJFZERTQSIsInR5cCI6InJlZnJlc2gtcmVxdWVzdCtqd3QifQ.eyJzdWIiOiJsaWNfMDFKQjdQOUsyQVEzWFdaNFk1VjZUN1M4UjkifQ.c2lnbmF0dXJlLW9uZQ\"}\n{\"request\":\"eyJhbGciOiJFZERTQSIsInR5cCI6ImFjdGl2YXRpb24tcmVxdWVzdCtqd3QifQ.eyJsa2giOiJsa2gifQ.c2lnbmF0dXJlLXR3bw\"}\n",
+      "linesSha256": "e36305dd2c33517b0d1dd5b76b3c39feb6bdba14196fceb46b6a8286968a5c78",
+      "canon": "MK-RELAY1\nrly_01JB7Q2M4X8Z3D5F6G7H8J9K0M\n2026-11-09T12:00:00.000Z\n2026-11-08T09:30:00.000Z\ne36305dd2c33517b0d1dd5b76b3c39feb6bdba14196fceb46b6a8286968a5c78",
+      "signature": "o7W_oDZwnHuSOjOFP_qfH_e0x6-6bKbfjWiRqEheBngJ-fKT1YGpPY7pQV66cMxlofYx2-Tq08lzHYK33XRBDQ",
+      "file": "{\"request\":\"eyJhbGciOiJFZERTQSIsInR5cCI6InJlZnJlc2gtcmVxdWVzdCtqd3QifQ.eyJzdWIiOiJsaWNfMDFKQjdQOUsyQVEzWFdaNFk1VjZUN1M4UjkifQ.c2lnbmF0dXJlLW9uZQ\"}\n{\"request\":\"eyJhbGciOiJFZERTQSIsInR5cCI6ImFjdGl2YXRpb24tcmVxdWVzdCtqd3QifQ.eyJsa2giOiJsa2gifQ.c2lnbmF0dXJlLXR3bw\"}\n{\"relay\":\"rly_01JB7Q2M4X8Z3D5F6G7H8J9K0M\",\"exportedAt\":\"2026-11-09T12:00:00.000Z\",\"lastImportAt\":\"2026-11-08T09:30:00.000Z\",\"signature\":\"o7W_oDZwnHuSOjOFP_qfH_e0x6-6bKbfjWiRqEheBngJ-fKT1YGpPY7pQV66cMxlofYx2-Tq08lzHYK33XRBDQ\"}\n"
+    },
+    {
+      "name": "first export",
+      "relay": "rly_01JB7Q2M4X8Z3D5F6G7H8J9K0M",
+      "exportedAt": "2026-11-09T12:00:00.000Z",
+      "lastImportAt": "",
+      "requests": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6InJlZnJlc2gtcmVxdWVzdCtqd3QifQ.eyJzdWIiOiJsaWNfMDFKQjdQOUsyQVEzWFdaNFk1VjZUN1M4UjkifQ.c2lnbmF0dXJlLW9uZQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFjdGl2YXRpb24tcmVxdWVzdCtqd3QifQ.eyJsa2giOiJsa2gifQ.c2lnbmF0dXJlLXR3bw"
+      ],
+      "lines": "{\"request\":\"eyJhbGciOiJFZERTQSIsInR5cCI6InJlZnJlc2gtcmVxdWVzdCtqd3QifQ.eyJzdWIiOiJsaWNfMDFKQjdQOUsyQVEzWFdaNFk1VjZUN1M4UjkifQ.c2lnbmF0dXJlLW9uZQ\"}\n{\"request\":\"eyJhbGciOiJFZERTQSIsInR5cCI6ImFjdGl2YXRpb24tcmVxdWVzdCtqd3QifQ.eyJsa2giOiJsa2gifQ.c2lnbmF0dXJlLXR3bw\"}\n",
+      "linesSha256": "e36305dd2c33517b0d1dd5b76b3c39feb6bdba14196fceb46b6a8286968a5c78",
+      "canon": "MK-RELAY1\nrly_01JB7Q2M4X8Z3D5F6G7H8J9K0M\n2026-11-09T12:00:00.000Z\n\ne36305dd2c33517b0d1dd5b76b3c39feb6bdba14196fceb46b6a8286968a5c78",
+      "signature": "XSbULRmvhBtFfDttCG-5GfZIi-JY4VToNUuCs1xucIxFL54l6uR9TK85owchIQevkWnhDdj1m-gmd56BwhgQCA",
+      "file": "{\"request\":\"eyJhbGciOiJFZERTQSIsInR5cCI6InJlZnJlc2gtcmVxdWVzdCtqd3QifQ.eyJzdWIiOiJsaWNfMDFKQjdQOUsyQVEzWFdaNFk1VjZUN1M4UjkifQ.c2lnbmF0dXJlLW9uZQ\"}\n{\"request\":\"eyJhbGciOiJFZERTQSIsInR5cCI6ImFjdGl2YXRpb24tcmVxdWVzdCtqd3QifQ.eyJsa2giOiJsa2gifQ.c2lnbmF0dXJlLXR3bw\"}\n{\"relay\":\"rly_01JB7Q2M4X8Z3D5F6G7H8J9K0M\",\"exportedAt\":\"2026-11-09T12:00:00.000Z\",\"signature\":\"XSbULRmvhBtFfDttCG-5GfZIi-JY4VToNUuCs1xucIxFL54l6uR9TK85owchIQevkWnhDdj1m-gmd56BwhgQCA\"}\n"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "a request line changed after signing",
+      "file": "{\"request\":\"eyJhbGciOiJFZERTQSIsInR5cCI6InJlZnJlc2gtcmVxdWVzdCtqd3QifQ.eyJzdWIiOiJsaWNfMDFKQjdQOUsyQVEzWFdaNFk1VjZUN1M4UjkifQ.c2lnbmF0dXJlLW9uZQ\"}\n{\"request\":\"eyJhbGciOiJFZERTQSIsInR5cCI6ImFjdGl2YXRpb24tcmVxdWVzdCtqd3QifQ.eyJsa2giOiJsa2gifQ.c2lnbmF0dXJlLXRocmVl\"}\n{\"relay\":\"rly_01JB7Q2M4X8Z3D5F6G7H8J9K0M\",\"exportedAt\":\"2026-11-09T12:00:00.000Z\",\"lastImportAt\":\"2026-11-08T09:30:00.000Z\",\"signature\":\"o7W_oDZwnHuSOjOFP_qfH_e0x6-6bKbfjWiRqEheBngJ-fKT1YGpPY7pQV66cMxlofYx2-Tq08lzHYK33XRBDQ\"}\n"
+    },
+    {
+      "name": "the signature of another canon",
+      "file": "{\"request\":\"eyJhbGciOiJFZERTQSIsInR5cCI6InJlZnJlc2gtcmVxdWVzdCtqd3QifQ.eyJzdWIiOiJsaWNfMDFKQjdQOUsyQVEzWFdaNFk1VjZUN1M4UjkifQ.c2lnbmF0dXJlLW9uZQ\"}\n{\"request\":\"eyJhbGciOiJFZERTQSIsInR5cCI6ImFjdGl2YXRpb24tcmVxdWVzdCtqd3QifQ.eyJsa2giOiJsa2gifQ.c2lnbmF0dXJlLXR3bw\"}\n{\"relay\":\"rly_01JB7Q2M4X8Z3D5F6G7H8J9K0M\",\"exportedAt\":\"2026-11-09T12:00:00.000Z\",\"lastImportAt\":\"2026-11-08T09:30:00.000Z\",\"signature\":\"XSbULRmvhBtFfDttCG-5GfZIi-JY4VToNUuCs1xucIxFL54l6uR9TK85owchIQevkWnhDdj1m-gmd56BwhgQCA\"}\n"
+    }
+  ],
+  "result": {
+    "file": "{\"requestHash\":\"7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed\",\"ok\":true,\"bundle\":\"mkb1~eyJhbGciOiJFZERTQSJ9.e30.c2ln~eyJhbGciOiJFZERTQSJ9.e30.c2ln\",\"activationId\":\"act_01JB7Q2M4X8Z3D5F6G7H9JKMNP\"}\n{\"requestHash\":\"3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3\",\"ok\":true}\n{\"requestHash\":\"bbd00df025a9fd46d3b97d9ad25f93702899c77c822144636efbf31f54377b26\",\"ok\":false,\"code\":\"invalid_request\"}\n",
+    "lines": [
+      {
+        "requestHash": "7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed",
+        "ok": true,
+        "bundle": "mkb1~eyJhbGciOiJFZERTQSJ9.e30.c2ln~eyJhbGciOiJFZERTQSJ9.e30.c2ln",
+        "activationId": "act_01JB7Q2M4X8Z3D5F6G7H9JKMNP"
+      },
+      {
+        "requestHash": "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3",
+        "ok": true
+      },
+      {
+        "requestHash": "bbd00df025a9fd46d3b97d9ad25f93702899c77c822144636efbf31f54377b26",
+        "ok": false,
+        "code": "invalid_request"
+      }
+    ]
+  }
+}

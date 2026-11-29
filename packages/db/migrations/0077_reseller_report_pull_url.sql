@@ -1,0 +1,1 @@
+ALTER TABLE "resellers" ADD COLUMN "report_pull_url" text;

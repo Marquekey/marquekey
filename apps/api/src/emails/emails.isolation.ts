@@ -1,0 +1,8 @@
+import { makeEmailSender } from "@marquekey/db/testing/email-templates.factory";
+import type { FixtureContext } from "@marquekey/db/testing/fixtures";
+import { seedSharedProduct } from "@marquekey/db/testing/seed-product";
+
+export async function seed(base: FixtureContext) {
+  const ctx = await seedSharedProduct(base);
+  await makeEmailSender(ctx);
+}

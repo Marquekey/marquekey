@@ -1,0 +1,29 @@
+{
+  "id": "errors/dev-document-too-long",
+  "kind": "bundle",
+  "description": "Dev license that lives more than 30 days",
+  "build": "dev-root",
+  "input": {
+    "bundle": "mkb1~eyJhbGciOiJFZERTQSIsInR5cCI6Imlzc3Vlcitqd3QiLCJraWQiOiJCRW8zWEVrQ21IczQzMjB0RkIyZ0lGQ1RtMzhmbmxXSk1acGxXMWFtalFVIn0.eyJpc3MiOiJCRW8zWEVrQ21IczQzMjB0RkIyZ0lGQ1RtMzhmbmxXSk1acGxXMWFtalFVIiwic3ViIjoiaXNzXzAxSkI3UTJNNFg4WjNENUY2RzdIOEo5SzBNIiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoiZGV2IiwiY25mIjp7Imp3ayI6eyJrdHkiOiJPS1AiLCJjcnYiOiJFZDI1NTE5IiwieCI6IklKZGdOcDhTUnYtenZvYmZjd2lOdHZxN0tTWnRBbUNPanc5cGxpcngtZmcifX0sImlhdCI6MTc5MTQ0NjQwMCwibmJmIjoxNzkxMzYwMDAwLCJleHAiOjE4MjM4NDY0MDAsImdyYWNlIjo1MTg0MDAwLCJjYXAiOlsibGljZW5zZS5pc3N1ZSJdLCJmZWF0dXJlcyI6WyJhdWRpdCIsInJlcG9ydHMuZXh0ZW5kZWQiLCJzc28iXSwibGltaXRzIjp7InNlYXRzIjoyMDAwLCJzZXJ2ZXJzIjoyMDB9LCJtZGwiOjM0NTYwMDAwLCJtYWMiOjEwMDAwMDAwMDAsIm5hbWUiOiJWZWN0b3JzIElzc3VlciJ9.8SAXhifSVq4akTta-oVulM71nW5YbGPe7iEWRcbSqiL9C5XnCUWfqKfbHu1v-II1y4DjN9I6R6ncdIv3yKbzDw~eyJhbGciOiJFZERTQSIsInR5cCI6ImxpY2Vuc2Urand0Iiwia2lkIjoiaXNzXzAxSkI3UTJNNFg4WjNENUY2RzdIOEo5SzBNIn0.eyJpc3MiOiJpc3NfMDFKQjdRMk00WDhaM0Q1RjZHN0g4SjlLME0iLCJhdWQiOiJwcm9kX3ZlY3RvcnMiLCJzdWIiOiJsaWNfMDFKQjdSMU44QyIsImp0aSI6ImRvY18wMUpCN1MzVDVWIiwibW9kIjoiZGV2IiwiY25mIjp7ImprdCI6ImxrYlFGOERXUzQ4YW96a3huaS1qa3ZxM3plWDFScEVyUk5SMFFJVjFvdGcifSwiaWF0IjoxNzkyMzEwNDAwLCJuYmYiOjE3OTIzMTAxMDAsImV4cCI6MTc5NDk4ODgwMCwiZ3JhY2UiOjEyMDk2MDAsImN0ZSI6MTgyMzg0NjQwMCwicGxhbiI6InBsYW5fMDFKQjdQOVozRCIsImN1cyI6ImN1c18wMUpCN1IwRjFRIiwiZmVhdHVyZXMiOlsiYXVkaXQiLCJzc28iXSwibGltaXRzIjp7InNlYXRzIjoyNSwic2VydmVycyI6M30sInRlcm0iOnsia2luZCI6InN1YnNjcmlwdGlvbiIsImludGVydmFsIjoiUDFNIn0sInNyYyI6Imh0dHBzOi8vbGljZW5zZXMuZXhhbXBsZS5jb20ifQ.dIKQOnwGMMTv-6jdE8HOb9oxC8xs6XBQTcncrRVIs-Fwf8Z7uk9LAB92wPfdS9MiHErad9kzMn3ze2YtHKEzAQ",
+    "product": "prod_vectors",
+    "roots": [
+      "mk_pub_live_JnghRIpi-_2aKdwB1HRizwANZntc8QdBkhDy5TvDiVE"
+    ],
+    "instance": "lkbQF8DWS48aozkxni-jkvq3zeX1RpErRNR0QIV1otg",
+    "now": 1792310400,
+    "state": {
+      "maxIat": 0,
+      "revocations": {},
+      "maxIatBySub": {},
+      "maxPubByChannelName": {},
+      "recentReqs": []
+    },
+    "leafTyp": "license+jwt",
+    "revokedIssuers": [],
+    "devRoot": "mk_pub_dev_VLNfI3KIGiOkjrjoJ4BV3Vlr1PRj3EBkK3fznyHp1tY"
+  },
+  "expected": {
+    "result": "error",
+    "code": "issuer_ceiling_exceeded"
+  }
+}

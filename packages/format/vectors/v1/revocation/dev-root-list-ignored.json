@@ -1,0 +1,53 @@
+{
+  "id": "revocation/dev-root-list-ignored",
+  "kind": "bundle",
+  "description": "The devRoot does not sign revocation lists: ignored, the dev bundle is accepted",
+  "build": "dev-root",
+  "input": {
+    "bundle": "mkb1~eyJhbGciOiJFZERTQSIsInR5cCI6Imlzc3Vlcitqd3QiLCJraWQiOiJCRW8zWEVrQ21IczQzMjB0RkIyZ0lGQ1RtMzhmbmxXSk1acGxXMWFtalFVIn0.eyJpc3MiOiJCRW8zWEVrQ21IczQzMjB0RkIyZ0lGQ1RtMzhmbmxXSk1acGxXMWFtalFVIiwic3ViIjoiaXNzXzAxSkI3UTJNNFg4WjNENUY2RzdIOEo5SzBNIiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoiZGV2IiwiY25mIjp7Imp3ayI6eyJrdHkiOiJPS1AiLCJjcnYiOiJFZDI1NTE5IiwieCI6IklKZGdOcDhTUnYtenZvYmZjd2lOdHZxN0tTWnRBbUNPanc5cGxpcngtZmcifX0sImlhdCI6MTc5MTQ0NjQwMCwibmJmIjoxNzkxMzYwMDAwLCJleHAiOjE4MjM4NDY0MDAsImdyYWNlIjo1MTg0MDAwLCJjYXAiOlsibGljZW5zZS5pc3N1ZSJdLCJmZWF0dXJlcyI6WyJhdWRpdCIsInJlcG9ydHMuZXh0ZW5kZWQiLCJzc28iXSwibGltaXRzIjp7InNlYXRzIjoyMDAwLCJzZXJ2ZXJzIjoyMDB9LCJtZGwiOjM0NTYwMDAwLCJtYWMiOjEwMDAwMDAwMDAsIm5hbWUiOiJWZWN0b3JzIElzc3VlciJ9.8SAXhifSVq4akTta-oVulM71nW5YbGPe7iEWRcbSqiL9C5XnCUWfqKfbHu1v-II1y4DjN9I6R6ncdIv3yKbzDw~eyJhbGciOiJFZERTQSIsInR5cCI6ImxpY2Vuc2Urand0Iiwia2lkIjoiaXNzXzAxSkI3UTJNNFg4WjNENUY2RzdIOEo5SzBNIn0.eyJpc3MiOiJpc3NfMDFKQjdRMk00WDhaM0Q1RjZHN0g4SjlLME0iLCJhdWQiOiJwcm9kX3ZlY3RvcnMiLCJzdWIiOiJsaWNfMDFKQjdSMU44QyIsImp0aSI6ImRvY18wMUpCN1MzVDVWIiwibW9kIjoiZGV2IiwiY25mIjp7ImprdCI6ImxrYlFGOERXUzQ4YW96a3huaS1qa3ZxM3plWDFScEVyUk5SMFFJVjFvdGcifSwiaWF0IjoxNzkyMzEwNDAwLCJuYmYiOjE3OTIzMTAxMDAsImV4cCI6MTc5NDkwMjQwMCwiZ3JhY2UiOjEyMDk2MDAsImN0ZSI6MTgyMzg0NjQwMCwicGxhbiI6InBsYW5fMDFKQjdQOVozRCIsImN1cyI6ImN1c18wMUpCN1IwRjFRIiwiZmVhdHVyZXMiOlsiYXVkaXQiLCJzc28iXSwibGltaXRzIjp7InNlYXRzIjoyNSwic2VydmVycyI6M30sInRlcm0iOnsia2luZCI6InN1YnNjcmlwdGlvbiIsImludGVydmFsIjoiUDFNIn0sInNyYyI6Imh0dHBzOi8vbGljZW5zZXMuZXhhbXBsZS5jb20ifQ.Pnnxs6qNyLRWVnotGzfCphsLVYWJoX9kj4U1TB3WG_AhPRIoityIJ6XFVYuzvLRshM_EGQ8EDBVNBCQDbgW4BA~eyJhbGciOiJFZERTQSIsInR5cCI6InJldm9jYXRpb24rand0Iiwia2lkIjoiQkVvM1hFa0NtSHM0MzIwdEZCMmdJRkNUbTM4Zm5sV0pNWnBsVzFhbWpRVSJ9.eyJpc3MiOiJCRW8zWEVrQ21IczQzMjB0RkIyZ0lGQ1RtMzhmbmxXSk1acGxXMWFtalFVIiwiYXVkIjoicHJvZF92ZWN0b3JzIiwibW9kIjoiZGV2IiwiaWF0IjoxNzkyMzEwNDAwLCJzZXEiOjEsInJldm9rZWQiOlt7ImtpZCI6Imlzc18wMUpCN1EyTTRYOFozRDVGNkc3SDhKOUswTSIsImF0IjoxNzkyMzEwNDAwfV19.B-K3K9sfCy-xlXnQ0WhM-mcoFmgxjL7z08jHDBIHTtuI5y241jG3GoA7E_X0jnUrSzywE2EWYliwQVw9mDXoAA",
+    "product": "prod_vectors",
+    "roots": [
+      "mk_pub_live_JnghRIpi-_2aKdwB1HRizwANZntc8QdBkhDy5TvDiVE"
+    ],
+    "instance": "lkbQF8DWS48aozkxni-jkvq3zeX1RpErRNR0QIV1otg",
+    "now": 1792310400,
+    "state": {
+      "maxIat": 0,
+      "revocations": {},
+      "maxIatBySub": {},
+      "maxPubByChannelName": {},
+      "recentReqs": []
+    },
+    "leafTyp": "license+jwt",
+    "revokedIssuers": [],
+    "devRoot": "mk_pub_dev_VLNfI3KIGiOkjrjoJ4BV3Vlr1PRj3EBkK3fznyHp1tY"
+  },
+  "expected": {
+    "result": "valid",
+    "features": [
+      "audit",
+      "sso"
+    ],
+    "limits": {
+      "seats": 25,
+      "servers": 3
+    },
+    "plan": "plan_01JB7P9Z3D",
+    "sub": "lic_01JB7R1N8C",
+    "exp": 1794902400,
+    "graceUntil": 1796112000,
+    "warnings": [
+      "revocation_ignored"
+    ],
+    "state": {
+      "maxIat": 1792310400,
+      "maxSeenNow": 1792310400,
+      "revocations": {},
+      "maxIatBySub": {
+        "lic_01JB7R1N8C": 1792310400
+      },
+      "maxPubByChannelName": {},
+      "recentReqs": []
+    }
+  }
+}

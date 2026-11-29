@@ -1,0 +1,1 @@
+ALTER TABLE "artifacts" ADD CONSTRAINT "artifacts_issuer_keys_fk" FOREIGN KEY ("vendor_id","product_id","mode","manifest_kid") REFERENCES "public"."issuer_keys"("vendor_id","product_id","mode","kid") ON DELETE no action ON UPDATE no action;

@@ -1,0 +1,39 @@
+---
+import { siteConfig } from "../infra/site.config.ts";
+import Layout from "../layout/layout.base.astro";
+import PageHead from "../layout/layout.page-head.astro";
+import { releases } from "./changelog.data.ts";
+
+const dateFormat = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" });
+const seo = {
+  title: "Changelog · marquekey",
+  description: "Every marquekey release with its notes, taken from the releases of the public repository on GitHub.",
+  route: "changelog",
+  available: ["en"] as const,
+};
+---
+<Layout locale="en" seo={seo}>
+  <PageHead title="Changelog" lead="Every release, with its notes." />
+  <section class="pb-24">
+    <div class="mk-wrap">
+      {releases.length === 0 ? (
+        <div class="rounded-xl border border-dashed border-line-strong bg-surface px-6 py-10 sm:px-10">
+          <p class="text-2xl font-[650] tracking-[-0.025em] text-ink">First release</p>
+          <p class="mt-2 max-w-xl leading-relaxed text-ink-muted">The first release is the launch. Its notes will be here, and in the <a href={`${siteConfig.repoUrl}/releases`} class="text-accent-ink underline underline-offset-4">releases of the repository</a>.</p>
+        </div>
+      ) : (
+        <ul class="border-t border-ink">
+          {releases.map((release) => (
+            <li class="grid gap-2 border-b border-line py-6 md:grid-cols-[10rem_1fr] md:gap-8">
+              <time datetime={release.date} class="text-sm text-ink-muted">{dateFormat.format(new Date(release.date))}</time>
+              <div>
+                <h2 class="text-xl font-semibold text-ink"><a href={release.url} class="underline-offset-4 hover:underline">{release.version}</a></h2>
+                <p class="mt-2 whitespace-pre-line text-ink-muted">{release.notes}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</Layout>

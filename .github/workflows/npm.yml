@@ -1,0 +1,186 @@
+name: npm
+on:
+  workflow_dispatch:
+    inputs:
+      first_publish:
+        description: "First publish over the tag v0.1.0, with the short-lived token of the release environment"
+        type: boolean
+        default: false
+      publish_unscoped_launcher:
+        description: "Also publish the launcher as the unscoped package marquekey"
+        type: boolean
+        default: true
+permissions: { contents: read }
+concurrency:
+  group: npm-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  NPM_VERSION: 11.21.2
+  CLI_ISSUER: https://token.actions.githubusercontent.com
+jobs:
+  publish:
+    name: build, test and publish
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      version: ${{ steps.versions.outputs.sdk }}
+      cli: ${{ steps.versions.outputs.cli }}
+    env:
+      FIRST_PUBLISH: ${{ inputs.first_publish }}
+    steps:
+      - name: checkout (v4.4.0)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - name: the commit is on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then
+            echo "::error::$GITHUB_SHA is not on main: the release environment only serves main"
+            exit 1
+          fi
+      - name: setup bun (v2.2.0)
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with: { bun-version-file: package.json }
+      - name: npm with trusted publishing
+        run: npm install --global "npm@$NPM_VERSION"
+      - run: bun install --frozen-lockfile
+      - name: versions
+        id: versions
+        run: |
+          read_version() { node -p "require('./$1/package.json').version"; }
+          sdk=$(read_version packages/sdk-ts)
+          for dir in packages/contracts packages/format; do
+            test "$(read_version "$dir")" = "$sdk"
+          done
+          echo "sdk=$sdk" >>"$GITHUB_OUTPUT"
+          echo "cli=$(read_version apps/cli)" >>"$GITHUB_OUTPUT"
+      - name: the first publish runs on the tag v0.1.0 with the 0.1.0 versions
+        if: env.FIRST_PUBLISH == 'true'
+        env:
+          SDK_VERSION: ${{ steps.versions.outputs.sdk }}
+          CLI_VERSION: ${{ steps.versions.outputs.cli }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          test "$GITHUB_REF_TYPE" = tag
+          test "$GITHUB_REF_NAME" = v0.1.0
+          test "$SDK_VERSION" = 0.1.0
+          test "$CLI_VERSION" = 0.1.0
+          test -n "$NPM_TOKEN"
+      - name: tests of the packages
+        run: |
+          bun run --cwd packages/format test
+          bun run --cwd packages/sdk-ts test
+          bun test tools/pack-sdk.test.ts
+      - name: tarballs of format, contracts and the SDK
+        env:
+          SDK_VERSION: ${{ steps.versions.outputs.sdk }}
+        run: bun tools/pack-sdk.ts "$RUNNER_TEMP/tarballs" --version "$SDK_VERSION"
+      - name: credentials
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ "$FIRST_PUBLISH" = true ]; then
+            printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_TOKEN" >"$RUNNER_TEMP/npmrc"
+            echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/npmrc" >>"$GITHUB_ENV"
+          fi
+      - name: publish format, contracts and the SDK in that order
+        env:
+          SDK_VERSION: ${{ steps.versions.outputs.sdk }}
+        run: |
+          for name in format contracts sdk; do
+            if npm view "@marquekey/$name@$SDK_VERSION" version >/dev/null 2>&1; then
+              echo "@marquekey/$name@$SDK_VERSION is already published"
+              continue
+            fi
+            npm publish "$RUNNER_TEMP/tarballs/marquekey-$name-$SDK_VERSION.tgz" --access public --provenance
+          done
+  cli:
+    name: publish the CLI
+    needs: publish
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERSION: ${{ needs.publish.outputs.cli }}
+      FIRST_PUBLISH: ${{ inputs.first_publish }}
+      UNSCOPED: ${{ inputs.publish_unscoped_launcher }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: checkout (v4.4.0)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - name: the commit is on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then
+            echo "::error::$GITHUB_SHA is not on main: the release environment only serves main"
+            exit 1
+          fi
+      - name: setup bun (v2.2.0)
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with: { bun-version-file: package.json }
+      - name: install cosign (v4.1.2)
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - name: npm with trusted publishing
+        run: npm install --global "npm@$NPM_VERSION"
+      - name: the binaries of the signed release of cli/v${{ env.VERSION }}
+        run: |
+          if npm view "@marquekey/cli@$VERSION" version >/dev/null 2>&1; then
+            echo "@marquekey/cli@$VERSION is already published"
+            echo "SKIP=true" >>"$GITHUB_ENV"
+            exit 0
+          fi
+          if ! gh release view "cli/v$VERSION" >/dev/null 2>&1; then
+            echo "::notice::the release cli/v$VERSION does not exist yet: run cli-release.yml on the tag cli/v$VERSION and then npm.yml again"
+            echo "SKIP=true" >>"$GITHUB_ENV"
+            exit 0
+          fi
+          identity="https://github.com/$GITHUB_REPOSITORY/.github/workflows/cli-release.yml@refs/tags/cli/v$VERSION"
+          gh release download "cli/v$VERSION" --dir assets --pattern 'marquekey_*' --pattern SHA256SUMS \
+            --pattern SHA256SUMS.sigstore.json
+          cosign verify-blob --bundle assets/SHA256SUMS.sigstore.json --certificate-identity "$identity" \
+            --certificate-oidc-issuer "$CLI_ISSUER" assets/SHA256SUMS
+          (cd assets && sha256sum --check SHA256SUMS)
+          for file in assets/marquekey_*; do
+            case "$file" in *.sigstore.json) continue ;; esac
+            cosign verify-blob --bundle "$file.sigstore.json" --certificate-identity "$identity" \
+              --certificate-oidc-issuer "$CLI_ISSUER" "$file"
+          done
+          for target in linux/amd64 linux/arm64 darwin/arm64; do
+            os=${target%/*}; arch=${target#*/}
+            mkdir -p "dist/$os-$arch"
+            cp "assets/marquekey_${VERSION}_${os}_${arch}" "dist/$os-$arch/marquekey"
+          done
+      - name: credentials
+        if: env.SKIP != 'true'
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ "$FIRST_PUBLISH" = true ]; then
+            printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_TOKEN" >"$RUNNER_TEMP/npmrc"
+            echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/npmrc" >>"$GITHUB_ENV"
+          fi
+      - name: publish the platforms first and then the launchers
+        if: env.SKIP != 'true'
+        run: |
+          tag=latest
+          case "$VERSION" in *-*) tag=next ;; esac
+          names=(@marquekey/cli)
+          if [ "$UNSCOPED" = true ]; then names+=(marquekey); fi
+          for name in "${names[@]}"; do
+            folder="$RUNNER_TEMP/staged-${name//\//-}"
+            bun apps/cli/npm/scripts/stage.mjs --version "$VERSION" --name "$name" --dist dist --out "$folder"
+            for package in "$folder"/cli-*; do
+              package_name=$(node -p "require('$package/package.json').name")
+              if npm view "$package_name@$VERSION" version >/dev/null 2>&1; then
+                continue
+              fi
+              (cd "$package" && npm publish --access public --provenance --tag "$tag")
+            done
+            if ! npm view "$name@$VERSION" version >/dev/null 2>&1; then
+              (cd "$folder/cli" && npm publish --access public --provenance --tag "$tag")
+            fi
+          done

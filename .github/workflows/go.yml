@@ -1,0 +1,86 @@
+name: go
+on:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency:
+  group: go-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  GO_MINIMUM: 1.25.0
+  GOTOOLCHAIN: local
+  GOWORK: "off"
+jobs:
+  minimum:
+    name: SDK with the minimum Go (${{ matrix.module }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [packages/sdk-go, packages/sdk-go/format]
+    defaults:
+      run: { working-directory: "${{ matrix.module }}" }
+    steps:
+      - name: checkout (v4.4.0)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { fetch-depth: 0, persist-credentials: false }
+      - name: the commit is on main
+        working-directory: .
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then
+            echo "::error::$GITHUB_SHA is not on main: go.yml checks only commits of main"
+            exit 1
+          fi
+      - name: setup go (v7.0.0)
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with: { go-version: "${{ env.GO_MINIMUM }}", cache: false }
+      - name: setup bun (v2.2.0)
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with: { bun-version-file: package.json }
+      - name: install the workspace for the TypeScript side of the Go tests
+        working-directory: .
+        run: bun install --frozen-lockfile
+      - name: the module declares the minimum Go
+        run: |
+          declared=$(go mod edit -json | jq -r .Go)
+          [ "$declared" = "${GO_MINIMUM%.*}" ] || { echo "::error::go.mod declares go $declared, the minimum is ${GO_MINIMUM%.*}"; exit 1; }
+      - run: go version
+      - run: go vet ./...
+      - run: go test ./...
+  go-import:
+    name: marquekey.com/go resolves against the site image with the minimum Go
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout (v4.4.0)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { fetch-depth: 0, persist-credentials: false }
+      - name: the commit is on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then
+            echo "::error::$GITHUB_SHA is not on main: go.yml checks only commits of main"
+            exit 1
+          fi
+      - name: setup bun (v2.2.0)
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with: { bun-version-file: package.json }
+      - name: setup go (v7.0.0)
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with: { go-version: "${{ env.GO_MINIMUM }}", cache: false }
+      - name: build the site image
+        run: docker build -f apps/website/Dockerfile -t marquekey/website:go-import .
+      - name: serve the site image on loopback
+        run: |
+          docker run -d --name website -p 127.0.0.1:18790:8080 marquekey/website:go-import
+          for _ in $(seq 1 30); do
+            curl -fs -o /dev/null -H 'Host: marquekey.com' 'http://127.0.0.1:18790/go?go-get=1' && exit 0
+            sleep 1
+          done
+          docker logs website
+          echo "::error::the site image does not answer /go on marquekey.com"
+          exit 1
+      - name: go get marquekey.com/go through the image, with the repository served locally
+        env:
+          UPSTREAM: http://127.0.0.1:18790
+        run: bash tools/go-release/check-go-import.sh "$GITHUB_WORKSPACE" "$RUNNER_TEMP/go-import"

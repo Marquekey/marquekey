@@ -1,0 +1,11 @@
+---
+type Props = { label: string; tone: "community" | "enterprise" | "cloud" };
+
+const { label, tone } = Astro.props;
+const tones = {
+  community: "border-ok/40 bg-ok-soft text-ok",
+  enterprise: "border-line-strong bg-surface-sunk text-ink",
+  cloud: "border-accent/40 bg-accent-soft text-accent-ink",
+};
+---
+<span class:list={["inline-flex h-6 items-center rounded-full border px-2.5 text-xs font-medium", tones[tone]]}>{label}</span>

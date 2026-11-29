@@ -1,0 +1,1 @@
+ALTER TABLE "email_outbox" ADD COLUMN "counts_toward_quota" boolean DEFAULT true NOT NULL;

@@ -1,0 +1,15 @@
+---
+import { localeOf, localePath } from "../infra/i18n.ts";
+import Layout from "../layout/layout.base.astro";
+import { notFoundCopy } from "./not-found.copy.ts";
+
+const locale = localeOf(Astro.url);
+const copy = notFoundCopy[locale];
+---
+<Layout locale={locale} seo={{ ...copy.seo, route: "404", noindex: true }}>
+  <section class="mk-wrap py-32">
+    <h1 class="mk-title text-ink">{copy.title}</h1>
+    <p class="mk-lead mt-5 text-ink-muted">{copy.body}</p>
+    <a href={localePath(locale)} class="mt-10 inline-flex h-12 items-center rounded-md bg-accent px-5 font-medium text-on-accent">{copy.home}</a>
+  </section>
+</Layout>
