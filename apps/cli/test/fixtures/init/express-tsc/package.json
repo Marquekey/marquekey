@@ -1,0 +1,13 @@
+{
+  "name": "express-tsc",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "node --watch dist/index.js"
+  },
+  "dependencies": {
+    "express": "^5.0.0"
+  }
+}

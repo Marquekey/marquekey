@@ -1,0 +1,8 @@
+---
+import { localeOf } from "../infra/i18n.ts";
+import Article from "../layout/layout.article.astro";
+import { installCopy } from "./install.copy.ts";
+
+const locale = localeOf(Astro.url);
+---
+<Article copy={installCopy[locale]} route="install" locale={locale} />

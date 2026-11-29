@@ -1,0 +1,6 @@
+[Unit]
+Description=Rewrite host.json of the Marquekey update unit
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/marquekey-admin update --heartbeat

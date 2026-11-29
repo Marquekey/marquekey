@@ -1,0 +1,2 @@
+go test fuzz v1
+string("{\"requestHash\":\"{H}\",\"ok\":true,\"bundle\":\"{B}\",\"code\":\"\",\"activationId\":\"\"}\n{\"requestHash\":\"{H}\",\"ok\xef\xa2\x14D\xfd\":true,\"bundle\":\"{O}\",\"code\":\"\",\"activationId\":\"\"}\n")

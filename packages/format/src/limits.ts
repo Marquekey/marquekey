@@ -1,0 +1,15 @@
+export const FORMAT_LIMITS = {
+  jwsBytes: 98_304,
+  bundleBytes: 294_928,
+  metaBytes: 4_096,
+  metaDepth: 2,
+  features: 256,
+  limits: 64,
+  usage: 32,
+  labels: 8,
+  manifestFiles: 256,
+  keyBytes: 128,
+  roots: 8,
+  revocationEntries: 500,
+  refreshResponseBytes: 524_288,
+} as const;

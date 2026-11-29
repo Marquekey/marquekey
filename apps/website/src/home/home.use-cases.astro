@@ -1,0 +1,22 @@
+---
+import { localeOf } from "../infra/i18n.ts";
+import { homeCopy } from "./home.copy.ts";
+
+const copy = homeCopy[localeOf(Astro.url)].useCases;
+---
+<section id="use-cases" class="border-t border-line py-24 lg:py-32">
+  <div class="mk-wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <h2 class="mk-title text-ink">{copy.title}</h2>
+      <p class="mk-lead mt-5 text-ink-muted">{copy.lead}</p>
+    </div>
+    <dl class="grid gap-x-10 sm:grid-cols-2">
+      {copy.items.map((item) => (
+        <div class="border-t border-line py-6">
+          <dt class="font-semibold tracking-[-0.01em] text-ink">{item.title}</dt>
+          <dd class="mt-2 leading-relaxed text-ink-muted">{item.body}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

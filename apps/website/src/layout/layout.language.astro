@@ -1,0 +1,27 @@
+---
+import { type LocaleCode, alternates } from "../infra/i18n.ts";
+import { layoutCopy } from "./layout.copy.ts";
+
+type Props = { locale: LocaleCode; route: string; available?: readonly LocaleCode[]; class?: string; id: string; compact?: boolean };
+
+const { locale, route, available, class: className, id, compact = false } = Astro.props;
+const items = alternates(route, available);
+---
+{items.length > 1 && (
+  <nav aria-label={layoutCopy[locale].language} class={className} data-language-switcher={id}>
+    <ul class="flex items-center gap-1">
+      {items.map((item) => (
+        <li>
+          <a
+            href={item.path}
+            hreflang={item.hreflang}
+            lang={item.hreflang}
+            aria-label={compact ? `${item.short}, ${item.name}` : undefined}
+            aria-current={item.code === locale ? "true" : undefined}
+            class="inline-flex h-10 items-center rounded-md px-2.5 text-[0.875rem] text-ink-muted transition-colors duration-150 hover:text-ink aria-[current=true]:font-medium aria-[current=true]:text-ink aria-[current=true]:underline aria-[current=true]:decoration-accent aria-[current=true]:decoration-2 aria-[current=true]:underline-offset-8"
+          >{compact ? item.short : item.name}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

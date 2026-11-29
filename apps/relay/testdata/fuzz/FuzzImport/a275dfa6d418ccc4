@@ -1,0 +1,2 @@
+go test fuzz v1
+string("\"bundle\":\"\",\"code\":\"license_re{\"requestHash\":\"{H}\",\"ok\":false,\"bundle\":\"\",\"code\":\"license_revoked\",\"activationId\":\"\"}\n")

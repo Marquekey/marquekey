@@ -1,0 +1,14 @@
+---
+import { decodeBundle } from "../format/format.playground.ts";
+import { playgroundChoices } from "../format/format.vectors.ts";
+import { localeOf } from "../infra/i18n.ts";
+import Article from "../layout/layout.article.astro";
+import { howItWorksCopy } from "./how-it-works.copy.ts";
+
+const locale = localeOf(Astro.url);
+const base = howItWorksCopy[locale];
+const decoded = decodeBundle(playgroundChoices[0].vector.input.bundle);
+const code = JSON.stringify(decoded?.license ?? {}, null, 2);
+const copy = { ...base, sections: base.sections.map((section) => (section.id === "document" ? { ...section, code } : section)) };
+---
+<Article copy={copy} route="how-it-works" locale={locale} />

@@ -1,0 +1,114 @@
+---
+import { localeOf } from "../infra/i18n.ts";
+import { homeCopy } from "./home.copy.ts";
+
+const copy = homeCopy[localeOf(Astro.url)].product;
+const [offline, whitelabel, modes] = copy.pillars;
+const segment =
+  "h-9 flex-1 rounded-[5px] px-3 text-sm font-medium text-ink-muted transition-colors aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(18_20_23/0.12)]";
+---
+<section id="product" class="border-t border-line bg-surface py-24 lg:py-32">
+  <div class="mk-wrap">
+    <div class="max-w-2xl">
+      <h2 class="mk-title text-ink">{copy.title}</h2>
+      <p class="mk-lead mt-5 text-ink-muted">{copy.lead}</p>
+    </div>
+
+    <div class="mt-16 grid gap-16 lg:gap-20">
+      <article class="grid items-center gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <div>
+          <h3 class="text-2xl font-semibold tracking-[-0.02em] text-ink">{offline.title}</h3>
+          <p class="mt-3 max-w-[34rem] leading-relaxed text-ink-muted">{offline.body}</p>
+        </div>
+        <figure aria-label={offline.visual.summary} class="rounded-xl border border-line bg-paper p-5 sm:p-7">
+          <div aria-hidden="true">
+            <div class="relative">
+              <div class="relative grid h-10 grid-cols-[4fr_2fr] overflow-hidden rounded-md">
+                <span class="bg-ok-soft"></span>
+                <span class="mk-hatch bg-surface-sunk"></span>
+                <span class="absolute inset-y-0 left-[32%] w-[26%] border-x-2 border-dashed border-warn bg-[color-mix(in_oklab,var(--warn)_12%,transparent)]"></span>
+              </div>
+              <span class="mk-now absolute -top-2 bottom-0 w-0.5 rounded-full bg-ink">
+                <span class="absolute -top-5 left-1/2 -translate-x-1/2 font-mono text-[0.6875rem] text-ink">{offline.visual.now}</span>
+              </span>
+            </div>
+            <div class="relative mt-2 h-5 font-mono text-[0.75rem] text-ink-muted">
+              <span class="absolute left-0">{offline.visual.issued}</span>
+              <span class="absolute left-[16%] hidden sm:inline">{offline.visual.renew}</span>
+              <span class="absolute left-[66.6%] -translate-x-1/2">{offline.visual.exp}</span>
+              <span class="absolute right-0">{offline.visual.grace}</span>
+            </div>
+            <p class="relative mt-5 h-6 text-[0.9375rem] font-medium">
+              {offline.visual.states.map((state, index) => (
+                <span class:list={["mk-offline-state absolute inset-0 flex items-center gap-2", index === 2 ? "text-warn" : "text-ok"]} data-phase={String(index)}>
+                  <span class:list={["size-2.5 rounded-full", index === 2 ? "bg-warn" : "bg-ok"]}></span>{state}
+                </span>
+              ))}
+            </p>
+          </div>
+        </figure>
+      </article>
+
+      <article class="grid items-center gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <div>
+          <h3 class="text-2xl font-semibold tracking-[-0.02em] text-ink">{whitelabel.title}</h3>
+          <p class="mt-3 max-w-[34rem] leading-relaxed text-ink-muted">{whitelabel.body}</p>
+        </div>
+        <figure class="rounded-xl border border-line bg-paper" data-whitelabel>
+          <figcaption class="sr-only">{whitelabel.visual.summary}</figcaption>
+          <ul class="divide-y divide-line">
+            {whitelabel.visual.rows.map((row, index) => (
+              <li class="flex items-center justify-between gap-4 px-5 py-3.5 sm:px-7">
+                <span class="text-[0.9375rem] text-ink" id={`wl-${index}`}>{row.label}</span>
+                {index < 2 ? (
+                  <button type="button" role="switch" aria-checked="true" aria-labelledby={`wl-${index}`} class="mk-switch relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-accent transition-colors aria-[checked=false]:bg-line-strong">
+                    <span class="absolute left-1 size-5 rounded-full bg-white shadow transition-transform duration-200"></span>
+                  </button>
+                ) : (
+                  <span class="mk-wl-value truncate font-mono text-[0.8125rem] text-ink-muted">{row.value}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </figure>
+      </article>
+
+      <article class="grid items-center gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <div>
+          <h3 class="text-2xl font-semibold tracking-[-0.02em] text-ink">{modes.title}</h3>
+          <p class="mt-3 max-w-[34rem] leading-relaxed text-ink-muted">{modes.body}</p>
+        </div>
+        <figure class="rounded-xl border border-line bg-paper p-5 sm:p-7" data-modes>
+          <figcaption class="sr-only">{modes.visual.summary}</figcaption>
+          <div class="grid gap-4 text-[0.8125rem]">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="text-ink-muted">{modes.visual.buildLabel}</span>
+              <span class="flex items-center gap-2 font-mono">
+                <span class="rounded bg-ok-soft px-1.5 py-0.5 font-sans text-xs font-medium text-ok">{modes.visual.liveLabel}</span>
+                <span class="text-ink">{modes.visual.live}</span>
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="text-ink-muted">{modes.visual.licenseLabel}</span>
+              <span class="flex w-full max-w-[15rem] gap-1 rounded-md bg-surface-sunk p-1">
+                {modes.visual.licenseOptions.map((option, index) => (
+                  <button type="button" class={segment} data-mode-option={index === 0 ? "test" : "live"} aria-pressed={index === 0 ? "true" : "false"}>{option}</button>
+                ))}
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 font-mono">
+              <span class="text-ink-muted">Marquekey.load()</span>
+              <span class="mk-mode-result inline-flex items-center gap-1.5 rounded-md border px-2 py-1" data-result="test" aria-live="polite">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path class="mk-mode-x" d="M4 4l8 8M12 4l-8 8" />
+                  <path class="mk-mode-ok" d="M3 8.5 6.5 12 13 4.5" />
+                </svg>
+                <span data-result-text data-test={modes.visual.result} data-live={modes.visual.verified}>{modes.visual.result}</span>
+              </span>
+            </div>
+          </div>
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>

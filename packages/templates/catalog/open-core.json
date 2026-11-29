@@ -1,0 +1,38 @@
+{
+  "id": "open-core",
+  "names": {
+    "en": "Open-core with SSO and audit",
+    "es": "Open-core con SSO y auditoría",
+    "pt-BR": "Open-core com SSO e auditoria"
+  },
+  "descriptions": {
+    "en": "A free core with paid SSO, audit log and role-based access, limited by seats.",
+    "es": "Un núcleo gratuito con funciones de pago: SSO, auditoría y control de acceso por roles, limitado por puestos.",
+    "pt-BR": "Um núcleo gratuito com recursos pagos: SSO, auditoria e controle de acesso por papéis, limitado por assentos."
+  },
+  "catalog": {
+    "v": 1,
+    "features": [
+      { "code": "sso", "labels": { "en": "Single sign-on", "es": "Inicio de sesión único", "pt-BR": "Login único" } },
+      {
+        "code": "audit",
+        "labels": { "en": "Audit log", "es": "Registro de auditoría", "pt-BR": "Registro de auditoria" }
+      },
+      {
+        "code": "rbac",
+        "labels": {
+          "en": "Role-based access control",
+          "es": "Control de acceso por roles",
+          "pt-BR": "Controle de acesso por papéis"
+        }
+      }
+    ],
+    "limits": [{ "code": "seats", "unit": "users", "labels": { "en": "Seats", "es": "Puestos", "pt-BR": "Assentos" } }]
+  },
+  "suggestedPlan": {
+    "code": "pro",
+    "names": { "en": "Pro", "es": "Pro", "pt-BR": "Pro" },
+    "features": ["sso", "audit", "rbac"],
+    "limits": { "seats": 25 }
+  }
+}

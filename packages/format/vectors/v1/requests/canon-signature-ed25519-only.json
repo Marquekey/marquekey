@@ -1,0 +1,25 @@
+{
+  "id": "requests/canon-signature-ed25519-only",
+  "kind": "canon",
+  "description": "Signature header with an Ed25519 signature alone",
+  "input": {
+    "method": "POST",
+    "target": "/v1/instance/heartbeat",
+    "license": "lic_01JB7R1N8C",
+    "jkt": "sGcMZVWVzTB-YKcCqIb75pgqMiZMQfyp-j77a-SWPj0",
+    "epoch": 3,
+    "timestamp": 1792310400,
+    "nonce": "qM5XpZi0Er9QWZYLkmEypw",
+    "body": "{\"usage\":{\"seats\":4}}",
+    "signature": "xylM9e9JDu4WAeMrzWXgnjH1V2Ox3vyM9AecNK7-bkVZCCVWQCAROAPYJ7SykPgu_JsElqmdDbU4M97xlp2bCw",
+    "jwk": {
+      "kty": "AKP",
+      "alg": "mldsa65-ed25519",
+      "pub": "or88imCmY9xcfzaBjouhSA0dykonZR9hsElt3v7pNUAFVGpYEmjFMi_gqEFtbs3WYpNpCRypra9S4P8aSTTjGjbNnDJyRv_i-XZCt14eaqyntshOJ_2trzRR-FYJBxdomYY6CV52ODZTrHlqdGjYZApO9lEzlH3epkp-UOfrfVASw1UtKVQsFYsmeMl5eFHL1A01OUq8PGaMSpfJFiurzM7pLr_g4FQo2mKdNLRzuoQCOdw22f_Ph2yGisxMY2VXYG1cGrlBBbAnHiQu2eUJTTctqWOLx0gp2dIXvLrY4H0DbnPU03Frbgk30O0FE5qix0oFUMmF9FgXAKgqbXb90zlUQ09bWVPgROa8wtmpIg9g9OY8Ebd-Q8COlprknHjDL7bVspw3mW8AFmFqNUzImjfhRI3ybhbGlRr1EmswUPApZZso0ZxpQrW9cec7V85xB1XAAQVMdcZmaOd-HkIWytSYMQQXX5k9Vz5dWd7KIkm4ul8uYqW1CKtrG2xM_pc0ruhcy-c2_czbpwb76KJHTKfDXZUyA9uVy--ukXVjDcMzp3syLmeRhzSZYEv_E4U9T7TmZQeylkHw31kK5BGylLPpzf2dTfjeOPJ1cNBqS2epszszDJxcSZNMFk1ezPpgw92bXMWVdb8DrPMspL6e1n4imfN6NkkVfQOMGpJy5SEuMnsIMNHR9Ntj12wjHaSKKSWFORfhSO3JpKTqXgBxgDz_cY8MhMlJGU_UsxevhCVYOi57kySduZMG5zcVE91vWBD5l8usLFenHgw14SiuRvct3eDAJGXdkk1nFhLGyqKHRlPnUB253-qssiX08Mog31U5IZ7OVmVBXEtFZH6FgGDxN0wOLmwkJdjVWP7UXkZ3fqZzd6eQyxfYMxJpX06FCJROqoremg-a7NCF2UzIi2hySvYAaXhzkvATIGmT5Mc0Kst5nsmDhwrh3WM9qvIQfdLwbPRcaxBJryC3MteXULCm0CKStD9ZFzWubF8QbMKVPHnqSJstu0B4Bw5b9OfN7wdPFbV7CA37lLgb6X9zfi_iU7V8ZpzTMG00OoectQaEbtL2D6FATzzW90lCwzLoyCIIuXsLSdGv5qMTywkfYFYjh2lVzCzHnPAaI6AWR0uZYXc4dkuKnR5GIA8teiE6WQg0cwJITdMLsdtazlPLxqle9-UeWEuyXM0RNrlcPAGdDcffNxeEmYRCNzKTewsZbB3NcvKfsShN5N_LvCLqLXRTXnJ9lIMKaoufdmXFo8m2gg1PVO9ly9N-WjvtHx0hGGyQ2Kx8IaxAD3_6zE4cecwwgssgYzcNNVp6-Qb9EtWte2OkyuVOEPFsExIqB5c3GhL1LFp17ksJ4MIGL6ujgj1_Df23liIunyh49R9n-dtT_KFBqwVNonwEd7YmDetKmHBpOPXBYnFqsRlDdVTc7S_F3vCLv3dglpS2NWQQX-HZZrMckQ84REPvP0QwjLtByz9Nb2tlpHkGau-M_iwTHepoLrdnWylY4uoVrEUUmvTK3D89CZbWUqa_lGRFdXyKjbQn-nNOrISkb3ZnX7ovQwg_shiuwB6E-bGIFsg34Ru5IiPq7hjJjGNYKStqh4ad0f8RT6FNgMUjwe61-A1EOUpF4fpoQ8eRYZL9ps6MclRBVaIbj6kcrNj85c5PG7Hr0XFsM-TW8BiEamBCm6pLdyPRMfrdaEZaShrXWqpiIzzXMEUuZ8ekBbr-ssM17xMElOBJPzFyN5By76NhxT1LzKOzOlQy37e_baDPEKMlmkg1_hmsD2x5LutlHEpotVVAnbe84V7I0qaAd6HucpOx5IH5iJ5Z5NDa8ENo_ahMA7QCO0JA8JW4uXbcFzZTFkqlG4KlrsexbeBuptk0wbSMA3gCoi7D9oyYM3EPjmk-cG_Qldo-xDZmzqyq_FP5nwBcMjtBNJoEFllFMaJJfgVJTQ5KwS2JE5Cki7tW4FHrAKWLxqU0MrQmSI8ZE3gTu6eOpyRmtc96fmEo-8AEpvxM4ARhz52wTfA4ZuOohCKTOZbgpAkKyvFi60eE25YMwUd3qKBHTGE5XVxidZarZHNbomF79D0vV_-vOq0kPa9rDjALQKr3MdHiplawWi_z7BJmlWGtOfx2I7l18ZWprPR6h5yPDNxpP2fWPSYF89GJkBQvESsviK619DTrPpw0cxd5PXYHY5twtnlX_UKGaztTVMGoDncIInFVv9jfQAWJTCRFzAIrsqEXffUMCMpThnW40xjNa1sI-JD6fNnqEyGR70AM9O1a3udD-VtbLruHx_p7Snj3qsFvf93wXhGnogApMFqGyzLTw-8Ecdwma78lbz0PEaz0J9fJ19seYGLun7IRhgbzIcblxcchYn8BRzFp6KJEbYiLRdbDSY53armuK3rik8zokSWlcOxgk8tL3hGSu9a52OTuVaRsXe_m4r69OPWA0Dg5i-PMqyCv9i8KJjze-gnfFYsTP1SC6bCabdW37KI6bb1N2n2RVvAA80LuC1cHvOQc0fD8cAEWI67lZaOd_n3QWX9GRg2hYUT9KzCE_jW9-tI167r3n3QrRTRXkXHOHoYvNBbJ9kHF7BwJsBDkVhJD572hM7br2Me83oKvUQGne7NDRQu9_dNiEG0K3ElOrESFg8_1AjU2KdZgcw"
+    }
+  },
+  "expected": {
+    "result": "error",
+    "code": "malformed"
+  }
+}

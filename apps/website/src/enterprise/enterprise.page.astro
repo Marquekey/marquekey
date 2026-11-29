@@ -1,0 +1,15 @@
+---
+import { localeOf } from "../infra/i18n.ts";
+import Article from "../layout/layout.article.astro";
+import { productCatalog } from "../product/product.catalog.ts";
+import { enterpriseCopy } from "./enterprise.copy.ts";
+
+const locale = localeOf(Astro.url);
+const base = enterpriseCopy[locale];
+const items = productCatalog.filter((entry) => entry.edition === "enterprise").map((entry) => entry.label[locale]);
+const copy = {
+  ...base,
+  sections: base.sections.map((section) => (section.id === "capabilities" ? { ...section, items } : section)),
+};
+---
+<Article copy={copy} route="enterprise" locale={locale} />
