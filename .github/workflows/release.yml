@@ -406,12 +406,13 @@ jobs:
       - name: version without the v
         id: version
         run: echo "value=${GITHUB_REF_NAME#v}" >>"$GITHUB_OUTPUT"
-      - name: the site key of Turnstile is set
+      - name: the ids of the sales form are set
         env:
-          TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+          HUBSPOT_PORTAL_ID: ${{ vars.HUBSPOT_PORTAL_ID }}
+          HUBSPOT_FORM_ID: ${{ vars.HUBSPOT_FORM_ID }}
         run: |
-          if [ -z "$TURNSTILE_SITE_KEY" ]; then
-            echo "::warning::The repository variable TURNSTILE_SITE_KEY is empty: the sales dialog ships without Turnstile"
+          if [ -z "$HUBSPOT_PORTAL_ID" ] || [ -z "$HUBSPOT_FORM_ID" ]; then
+            echo "::warning::The repository variables HUBSPOT_PORTAL_ID and HUBSPOT_FORM_ID are not both set: the sales dialog ships without a destination and shows its error on submit"
           fi
       - name: launch day of the site is set
         id: launch
@@ -430,7 +431,8 @@ jobs:
         env:
           PUBLIC_CLOUD_OPEN: "1"
           PUBLIC_LAUNCH_DATE: ${{ steps.launch.outputs.date }}
-          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+          PUBLIC_HUBSPOT_PORTAL_ID: ${{ vars.HUBSPOT_PORTAL_ID }}
+          PUBLIC_HUBSPOT_FORM_ID: ${{ vars.HUBSPOT_FORM_ID }}
         run: |
           bun install --frozen-lockfile --filter @marquekey/website
           bun run --filter @marquekey/website build
@@ -454,7 +456,8 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           build-args: |
-            PUBLIC_TURNSTILE_SITE_KEY=${{ vars.TURNSTILE_SITE_KEY }}
+            PUBLIC_HUBSPOT_PORTAL_ID=${{ vars.HUBSPOT_PORTAL_ID }}
+            PUBLIC_HUBSPOT_FORM_ID=${{ vars.HUBSPOT_FORM_ID }}
             PUBLIC_CLOUD_OPEN=1
             PUBLIC_LAUNCH_DATE=${{ steps.launch.outputs.date }}
           tags: ghcr.io/marquekey/website:${{ steps.version.outputs.value }}
@@ -483,7 +486,7 @@ jobs:
               ;;
           esac
           for _ in $(seq 1 18); do
-            if curl -sS -D - -o /dev/null "$SITE_ORIGIN/" | grep -qi '^content-security-policy:.*challenges\.cloudflare\.com'; then
+            if curl -sS -D - -o /dev/null "$SITE_ORIGIN/" | grep -qi '^content-security-policy:.*api\.hsforms\.com'; then
               exit 0
             fi
             sleep 10

@@ -3,9 +3,9 @@ import { GO_MODULES, goImportPage } from "./go-import.ts";
 import { CONTENT_SECURITY_POLICY, renderSwsConfig, routesFromHtml } from "./sws.ts";
 
 const SPEC_CSP =
-  "default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+  "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self' https://api.hsforms.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
 
-test("the CSP is the one of the spec: Turnstile for scripts and frames, same origin for fetch, nothing inline", () => {
+test("the CSP is the one of the spec: own scripts only, fetch to the same origin and the sales form endpoint, nothing inline", () => {
   expect(CONTENT_SECURITY_POLICY).toBe(SPEC_CSP);
   expect(CONTENT_SECURITY_POLICY).not.toContain("unsafe-");
 });

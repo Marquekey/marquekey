@@ -21,7 +21,7 @@ let outDir = "";
 beforeAll(() => {
   outDir = mkdtempSync(join(tmpdir(), "marquekey-literal-"));
   process.env.PUBLIC_LAUNCH_DATE = "2026-12-01";
-  const env = { ...process.env, PUBLIC_CLOUD_OPEN: "1", PUBLIC_TURNSTILE_SITE_KEY: "1x00000000000000000000AA" };
+  const env = { ...process.env, PUBLIC_CLOUD_OPEN: "1" };
   const build = spawnSync("bun", ["run", "astro", "build", "--outDir", outDir], {
     cwd: APP_ROOT,
     env,
