@@ -1,15 +1,22 @@
 import { describe, expect, test } from "bun:test";
 import {
-  buildLeadBody,
-  CONTACT_SALES_ENDPOINT,
+  buildHubSpotBody,
   type FormInput,
   fillTemplate,
   hashRequest,
+  hubspotForm,
   interestOfPlan,
   openingSelection,
   submitLead,
   validateForm,
 } from "./contact-sales.form.ts";
+
+const context = {
+  sourcePath: "/es/sponsors",
+  sourceAction: "sponsors-support",
+  pageUri: "https://marquekey.com/es/sponsors#contact-sales",
+  pageName: "Sponsors · marquekey",
+};
 
 const filled: FormInput = {
   plan: "",
@@ -69,12 +76,9 @@ describe("the plan", () => {
     expect(interestOfPlan("nope")).toBeNull();
   });
 
-  test("goes in the body when chosen", () => {
-    const body = buildLeadBody(
-      { ...filled, plan: "cloud-starter" },
-      { sourcePath: "/pricing", sourceAction: null, turnstileToken: null, website: "" },
-    );
-    expect(body.plan).toBe("cloud-starter");
+  test("goes at the end of the message when chosen", () => {
+    const body = buildHubSpotBody({ ...filled, plan: "cloud-starter" }, context);
+    expect(body.fields.find((field) => field.name === "message")?.value).toContain("Plan: cloud-starter\n");
   });
 });
 
@@ -89,44 +93,41 @@ describe("opening the dialog", () => {
   });
 });
 
-describe("the request body", () => {
-  test("trims the fields, keeps the message as written and leaves out empty optionals", () => {
-    const body = buildLeadBody(filled, {
-      sourcePath: "/es/sponsors",
-      sourceAction: "sponsors-support",
-      turnstileToken: "token",
-      website: "",
-    });
-    expect(body).toEqual({
-      interest: "self-hosted-enterprise",
-      firstName: "Jane",
-      lastName: "Doe",
-      email: "jane@acme.com",
-      company: "Acme",
-      teamSize: "51-200",
-      message: "  We need SSO.\n",
-      sourcePath: "/es/sponsors",
-      sourceAction: "sponsors-support",
-      turnstileToken: "token",
-      website: "",
+describe("the HubSpot body", () => {
+  test("sends only the standard contact fields and the rest as lines at the end of the message", () => {
+    expect(buildHubSpotBody(filled, context)).toEqual({
+      fields: [
+        { objectTypeId: "0-1", name: "firstname", value: "Jane" },
+        { objectTypeId: "0-1", name: "lastname", value: "Doe" },
+        { objectTypeId: "0-1", name: "email", value: "jane@acme.com" },
+        { objectTypeId: "0-1", name: "company", value: "Acme" },
+        {
+          objectTypeId: "0-1",
+          name: "message",
+          value:
+            "  We need SSO.\n\nInterest: self-hosted-enterprise\nTeam size: 51-200\nSource path: /es/sponsors\nSource action: sponsors-support\nProduct: Marquekey",
+        },
+      ],
+      context: { pageUri: context.pageUri, pageName: context.pageName },
     });
   });
 
-  test("without a token or an action they are not sent, and the path is capped", () => {
-    const body = buildLeadBody(
+  test("adds the scale, leaves out a missing action and caps the path", () => {
+    const body = buildHubSpotBody(
       { ...filled, scale: "2-5" },
-      { sourcePath: `/${"a".repeat(300)}`, sourceAction: null, turnstileToken: null, website: "bot" },
+      { ...context, sourcePath: `/${"a".repeat(300)}`, sourceAction: null },
     );
-    expect(body.scale).toBe("2-5");
-    expect(body.sourceAction).toBeUndefined();
-    expect(body.turnstileToken).toBeUndefined();
-    expect(body.sourcePath).toHaveLength(255);
-    expect(body.website).toBe("bot");
+    const message = body.fields.find((field) => field.name === "message")?.value ?? "";
+    expect(message).toContain("Products to license: 2-5\n");
+    expect(message).not.toContain("Source action");
+    expect(message).toContain(`Source path: /${"a".repeat(254)}\n`);
   });
 });
 
-describe("reading the answer", () => {
-  const answer = (response: Response | Error) => {
+describe("sending", () => {
+  const destination = { portalId: "12345678", formId: "a1b2-c3" };
+  const body = buildHubSpotBody(filled, context);
+  const answer = (response: Response | Error, honeypot = "", form: typeof destination | null = destination) => {
     const calls: { url: string; init: RequestInit | undefined }[] = [];
     const fetchImpl = (async (url: string, init?: RequestInit) => {
       calls.push({ url, init });
@@ -135,44 +136,46 @@ describe("reading the answer", () => {
       }
       return response;
     }) as typeof fetch;
-    return { calls, outcome: submitLead(fetchImpl, { firstName: "Jane" }) };
+    return { calls, outcome: submitLead(fetchImpl, form, body, honeypot) };
   };
 
-  test("posts JSON to the same origin without cookies", async () => {
-    const { calls, outcome } = answer(Response.json({ received: true }, { status: 202 }));
+  test("posts the JSON to the HubSpot form without cookies and a 2xx is success", async () => {
+    const { calls, outcome } = answer(Response.json({ inlineMessage: "Thanks" }, { status: 200 }));
     expect(await outcome).toEqual({ kind: "ok" });
-    expect(calls[0]?.url).toBe(CONTACT_SALES_ENDPOINT);
+    expect(calls[0]?.url).toBe("https://api.hsforms.com/submissions/v3/integration/submit/12345678/a1b2-c3");
     expect(calls[0]?.init?.method).toBe("POST");
     expect(calls[0]?.init?.credentials).toBe("omit");
     expect(new Headers(calls[0]?.init?.headers).get("content-type")).toBe("application/json");
-    expect(calls[0]?.init?.body).toBe('{"firstName":"Jane"}');
+    expect(JSON.parse(String(calls[0]?.init?.body))).toEqual(body);
     expect(calls[0]?.init?.signal).toBeInstanceOf(AbortSignal);
   });
 
-  test("a 422 marks the fields in form order, and Turnstile wins over the fields", async () => {
-    const fields = Response.json({ errors: { email: "x", firstName: "y", sourceAction: "z" } }, { status: 422 });
-    expect(await answer(fields).outcome).toEqual({ kind: "invalid", fields: ["firstName", "email"] });
-    const robot = Response.json({ errors: { turnstileToken: "x", email: "y" } }, { status: 422 });
-    expect(await answer(robot).outcome).toEqual({ kind: "turnstile" });
+  test("a filled honeypot pretends success and sends nothing", async () => {
+    const { calls, outcome } = answer(new Response("", { status: 200 }), "bot");
+    expect(await outcome).toEqual({ kind: "ok" });
+    expect(calls).toHaveLength(0);
   });
 
-  test("a 422 with no form field, a 502, a 500, a broken body and a network error all mean down", async () => {
+  test("without the form ids it sends nothing and fails", async () => {
+    expect(hubspotForm("", "a1b2-c3")).toBeNull();
+    expect(hubspotForm("12345678", undefined)).toBeNull();
+    expect(hubspotForm(" 12345678 ", "a1b2-c3")).toEqual(destination);
+    const { calls, outcome } = answer(new Response("", { status: 200 }), "", null);
+    expect(await outcome).toEqual({ kind: "down" });
+    expect(calls).toHaveLength(0);
+  });
+
+  test("any other status, a network error and a timeout are the generic error", async () => {
     for (const response of [
-      Response.json({ errors: { website: "x" } }, { status: 422 }),
-      new Response("not json", { status: 422 }),
-      Response.json({ error: "delivery_failed" }, { status: 502 }),
+      Response.json({ status: "error", message: "The request is not valid" }, { status: 400 }),
+      new Response("", { status: 404 }),
+      new Response("", { status: 429 }),
       new Response("", { status: 500 }),
       new TypeError("offline"),
       new DOMException("timed out", "TimeoutError"),
     ]) {
       expect(await answer(response).outcome).toEqual({ kind: "down" });
     }
-  });
-
-  test("a 429 asks to wait", async () => {
-    expect(await answer(Response.json({ error: "rate_limited" }, { status: 429 })).outcome).toEqual({
-      kind: "rateLimited",
-    });
   });
 });
 

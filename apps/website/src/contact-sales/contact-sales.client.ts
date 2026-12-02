@@ -1,67 +1,20 @@
 import { localeFromHtml } from "../infra/i18n.ts";
 import { contactSalesCopy } from "./contact-sales.copy.ts";
 import {
-  buildLeadBody,
+  buildHubSpotBody,
   type FieldErrors,
   FORM_FIELDS,
   type FormField,
   type FormInput,
   fillTemplate,
   hashRequest,
+  hubspotForm,
   interestOfPlan,
   openingSelection,
-  type SubmitOutcome,
   submitLead,
   TEXT_LIMITS,
   validateForm,
 } from "./contact-sales.form.ts";
-
-const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-
-type TurnstileApi = {
-  render: (
-    container: HTMLElement,
-    options: {
-      sitekey: string;
-      theme: "light";
-      callback: (token: string) => void;
-      "expired-callback": () => void;
-      "error-callback": () => void;
-    },
-  ) => string;
-  reset: (widgetId: string) => void;
-};
-
-function turnstileApi(): TurnstileApi | null {
-  const api: unknown = Reflect.get(window, "turnstile");
-  if (typeof api !== "object" || api === null || typeof Reflect.get(api, "render") !== "function") {
-    return null;
-  }
-  return api as TurnstileApi;
-}
-
-function loadTurnstile(): Promise<TurnstileApi> {
-  return new Promise((resolve, reject) => {
-    const existing = turnstileApi();
-    if (existing) {
-      resolve(existing);
-      return;
-    }
-    const script = document.createElement("script");
-    script.src = TURNSTILE_SCRIPT;
-    script.async = true;
-    script.addEventListener("load", () => {
-      const api = turnstileApi();
-      if (api) {
-        resolve(api);
-        return;
-      }
-      reject(new Error("turnstile missing"));
-    });
-    script.addEventListener("error", () => reject(new Error("turnstile failed to load")));
-    document.head.append(script);
-  });
-}
 
 function isPlainPrimaryClick(event: MouseEvent): boolean {
   return event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
@@ -73,21 +26,15 @@ function initContactSales() {
   const submit = dialog?.querySelector<HTMLButtonElement>("[data-contact-sales-submit]");
   const status = dialog?.querySelector<HTMLElement>("[data-contact-sales-status]");
   const success = dialog?.querySelector<HTMLElement>("[data-contact-sales-success]");
-  const container = dialog?.querySelector<HTMLElement>("[data-turnstile]");
-  if (!dialog || !form || !submit || !status || !success || !container) {
+  if (!dialog || !form || !submit || !status || !success) {
     return;
   }
   const copy = contactSalesCopy[localeFromHtml()];
-  const siteKey = dialog.dataset.turnstileSiteKey ?? "";
+  const destination = hubspotForm(dialog.dataset.hubspotPortalId, dialog.dataset.hubspotFormId);
   const salesEmail = dialog.dataset.salesEmail ?? "";
   let opener: HTMLElement | null = null;
   let sourceAction: string | null = null;
-  let token = "";
-  let widgetId = "";
-  let api: TurnstileApi | null = null;
-  let isTurnstileDown = false;
   let isSending = false;
-  let mounting: Promise<void> | null = null;
 
   const control = (field: FormField | "website") => {
     const element = form.elements.namedItem(field);
@@ -150,38 +97,6 @@ function initContactSales() {
     return messages;
   };
 
-  const resetTurnstile = () => {
-    token = "";
-    if (api && widgetId) {
-      api.reset(widgetId);
-    }
-  };
-
-  const mountTurnstile = async () => {
-    try {
-      const loaded = await loadTurnstile();
-      api = loaded;
-      widgetId = loaded.render(container, {
-        sitekey: siteKey,
-        theme: "light",
-        callback: (value) => {
-          token = value;
-          isTurnstileDown = false;
-        },
-        "expired-callback": () => {
-          token = "";
-        },
-        "error-callback": () => {
-          token = "";
-          isTurnstileDown = true;
-        },
-      });
-    } catch {
-      isTurnstileDown = true;
-      showStatus(copy.down, true);
-    }
-  };
-
   const showForm = () => {
     success.hidden = true;
     form.hidden = false;
@@ -224,22 +139,6 @@ function initContactSales() {
     }
     const first = interestControl && interestControl.value !== "" ? control("firstName") : interestControl;
     first?.focus();
-    if (siteKey !== "" && mounting === null) {
-      mounting = mountTurnstile();
-    }
-  };
-
-  const describe = (outcome: Exclude<SubmitOutcome, { kind: "ok" }>) => {
-    if (outcome.kind === "turnstile") {
-      return { message: `${copy.turnstile} ${copy.orWrite}`, withEmail: true };
-    }
-    if (outcome.kind === "rateLimited") {
-      return { message: copy.rateLimited, withEmail: false };
-    }
-    if (outcome.kind === "invalid") {
-      return { message: copy.checkFields, withEmail: false };
-    }
-    return { message: copy.down, withEmail: true };
   };
 
   document.addEventListener("click", (event) => {
@@ -293,7 +192,6 @@ function initContactSales() {
     form.hidden = true;
     success.hidden = false;
     success.focus();
-    resetTurnstile();
   };
 
   const blockedBeforeSending = (input: FormInput): boolean => {
@@ -305,23 +203,7 @@ function initContactSales() {
       showStatus(isFreeEmail ? `${copy.checkFields} ${copy.noWorkEmail}` : copy.checkFields, isFreeEmail);
       return true;
     }
-    if (siteKey !== "" && token === "") {
-      showStatus(isTurnstileDown ? copy.down : `${copy.turnstile} ${copy.orWrite}`, true);
-      if (!isTurnstileDown) {
-        container.querySelector("iframe")?.focus();
-      }
-      return true;
-    }
     return false;
-  };
-
-  const showFailure = (outcome: Exclude<SubmitOutcome, { kind: "ok" }>) => {
-    if (outcome.kind === "invalid") {
-      showFieldErrors(Object.fromEntries(outcome.fields.map((field) => [field, copy.errors.server])));
-    }
-    const { message, withEmail } = describe(outcome);
-    showStatus(message, withEmail);
-    resetTurnstile();
   };
 
   form.addEventListener("submit", async (event) => {
@@ -337,13 +219,13 @@ function initContactSales() {
     submit.disabled = true;
     submit.textContent = copy.sending;
     showStatus("");
-    const body = buildLeadBody(input, {
+    const body = buildHubSpotBody(input, {
       sourcePath: window.location.pathname,
       sourceAction,
-      turnstileToken: token === "" ? null : token,
-      website: control("website")?.value ?? "",
+      pageUri: window.location.href,
+      pageName: document.title,
     });
-    const outcome = await submitLead(fetch, body);
+    const outcome = await submitLead(fetch, destination, body, control("website")?.value ?? "");
     isSending = false;
     submit.disabled = false;
     submit.textContent = copy.submit;
@@ -351,7 +233,7 @@ function initContactSales() {
       showSuccess(input);
       return;
     }
-    showFailure(outcome);
+    showStatus(copy.down, true);
   });
 
   const openFromHash = () => {

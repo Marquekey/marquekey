@@ -9,7 +9,8 @@ type Props = { locale: LocaleCode };
 
 const { locale } = Astro.props;
 const copy = contactSalesCopy[locale];
-const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
+const hubspotPortalId = import.meta.env.PUBLIC_HUBSPOT_PORTAL_ID ?? "";
+const hubspotFormId = import.meta.env.PUBLIC_HUBSPOT_FORM_ID ?? "";
 
 const labelClass = "block text-sm font-medium text-ink";
 const controlClass =
@@ -29,7 +30,8 @@ const texts = [
   id="contact-sales"
   aria-labelledby="contact-sales-title"
   data-contact-sales-dialog
-  data-turnstile-site-key={siteKey}
+  data-hubspot-portal-id={hubspotPortalId}
+  data-hubspot-form-id={hubspotFormId}
   data-sales-email={siteConfig.salesEmail}
   class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden border-0 bg-paper p-0 text-ink backdrop:bg-ink/40 sm:m-auto sm:h-fit sm:max-h-[calc(100dvh-3rem)] sm:w-[min(38rem,calc(100vw-3rem))] sm:rounded-xl sm:border sm:border-line sm:shadow-2xl"
 >
@@ -113,8 +115,6 @@ const texts = [
           <label for="cs-website">{copy.honeypot}</label>
           <input id="cs-website" name="website" type="text" tabindex="-1" autocomplete="off" />
         </div>
-
-        <div class="min-h-[65px] empty:min-h-0" data-turnstile></div>
 
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
           <button type="submit" class="inline-flex h-11 items-center justify-center rounded-md bg-accent px-5 text-[0.9375rem] font-medium text-on-accent transition hover:brightness-110 active:scale-[0.98] disabled:cursor-wait disabled:opacity-70 motion-reduce:transition-none motion-reduce:active:scale-100" data-contact-sales-submit>

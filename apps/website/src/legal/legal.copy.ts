@@ -82,8 +82,7 @@ export const legalCopy: Record<LegalSlug, ArticleCopy> = {
         id: "form",
         title: "The sales form",
         paragraphs: [
-          "Contact sales opens a form. When you open it, the page loads Cloudflare Turnstile to tell people from bots. What you send is delivered to our sales team in Slack and by email and is not stored in a database.",
-          "The server counts requests per address in memory to limit abuse, and that count is lost when the server restarts.",
+          "Contact sales opens a form. When you send it, your browser sends what you wrote, with the address of the page you sent it from, directly to HubSpot, the CRM our sales team uses to reply. The form loads no third-party script and sets no cookies.",
         ],
       },
       {
@@ -120,7 +119,9 @@ export const legalCopy: Record<LegalSlug, ArticleCopy> = {
       {
         id: "third",
         title: "Third parties",
-        paragraphs: ["The only third-party piece is Cloudflare Turnstile, which loads when you open the sales form."],
+        paragraphs: [
+          "This site loads nothing from third parties. The sales form sends what you write to our CRM only when you submit it, without cookies.",
+        ],
       },
     ],
   },

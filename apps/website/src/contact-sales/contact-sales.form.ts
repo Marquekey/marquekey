@@ -13,7 +13,9 @@ import {
   TEAM_SIZES,
 } from "./contact-sales.fields.ts";
 
-export const CONTACT_SALES_ENDPOINT = "/api/sales-leads";
+export const HUBSPOT_SUBMIT_URL = "https://api.hsforms.com/submissions/v3/integration/submit";
+const CONTACT_OBJECT = "0-1";
+const PRODUCT_NAME = "Marquekey";
 export const CONTACT_SALES_HASH = "contact-sales";
 export const HASH_SOURCE_ACTION = "link";
 export const SUBMIT_TIMEOUT_MS = 15_000;
@@ -35,12 +37,7 @@ export type FormInput = Record<FormField, string>;
 export type FieldError = "required" | "tooLong" | "email" | "workEmail" | "choose";
 export type FieldErrors = Partial<Record<FormField, FieldError>>;
 
-export type SubmitOutcome =
-  | { kind: "ok" }
-  | { kind: "invalid"; fields: FormField[] }
-  | { kind: "turnstile" }
-  | { kind: "rateLimited" }
-  | { kind: "down" };
+export type SubmitOutcome = { kind: "ok" } | { kind: "down" };
 
 export const TEXT_LIMITS: Partial<Record<FormField, number>> = {
   firstName: FIELD_LIMITS.firstName,
@@ -98,74 +95,83 @@ export function validateForm(input: FormInput): FieldErrors {
   return errors;
 }
 
+export type HubSpotForm = { portalId: string; formId: string };
+
+export function hubspotForm(portalId: string | undefined, formId: string | undefined): HubSpotForm | null {
+  const portal = portalId?.trim() ?? "";
+  const form = formId?.trim() ?? "";
+  return portal === "" || form === "" ? null : { portalId: portal, formId: form };
+}
+
+export function hubspotEndpoint(form: HubSpotForm): string {
+  return `${HUBSPOT_SUBMIT_URL}/${encodeURIComponent(form.portalId)}/${encodeURIComponent(form.formId)}`;
+}
+
 export type LeadContext = {
   sourcePath: string;
   sourceAction: string | null;
-  turnstileToken: string | null;
-  website: string;
+  pageUri: string;
+  pageName: string;
 };
 
-export function buildLeadBody(input: FormInput, context: LeadContext): Record<string, string> {
-  const body: Record<string, string> = {};
-  for (const field of FORM_FIELDS) {
-    const value = field === "message" ? input[field] : input[field].trim();
-    if (value.trim() !== "") {
-      body[field] = value;
-    }
-  }
-  body.sourcePath = context.sourcePath.slice(0, FIELD_LIMITS.sourcePath);
-  if (context.sourceAction) {
-    body.sourceAction = context.sourceAction;
-  }
-  if (context.turnstileToken) {
-    body.turnstileToken = context.turnstileToken;
-  }
-  body.website = context.website;
-  return body;
+export type HubSpotBody = {
+  fields: { objectTypeId: typeof CONTACT_OBJECT; name: string; value: string }[];
+  context: { pageUri: string; pageName: string };
+};
+
+function messageWithDetails(input: FormInput, context: LeadContext): string {
+  const details: [string, string][] = [
+    ["Plan", input.plan.trim()],
+    ["Interest", input.interest.trim()],
+    ["Team size", input.teamSize.trim()],
+    [SCALE.label, input.scale.trim()],
+    ["Source path", context.sourcePath.slice(0, FIELD_LIMITS.sourcePath)],
+    ["Source action", context.sourceAction ?? ""],
+    ["Product", PRODUCT_NAME],
+  ];
+  const lines = details.filter(([, value]) => value !== "").map(([label, value]) => `${label}: ${value}`);
+  return `${input.message.trimEnd()}\n\n${lines.join("\n")}`;
 }
 
-async function errorFields(response: Response): Promise<string[]> {
-  try {
-    const json: unknown = await response.json();
-    const errors: unknown = typeof json === "object" && json !== null ? Reflect.get(json, "errors") : null;
-    return typeof errors === "object" && errors !== null ? Object.keys(errors) : [];
-  } catch {
-    return [];
-  }
+export function buildHubSpotBody(input: FormInput, context: LeadContext): HubSpotBody {
+  const values: [string, string][] = [
+    ["firstname", input.firstName.trim()],
+    ["lastname", input.lastName.trim()],
+    ["email", input.email.trim()],
+    ["company", input.company.trim()],
+    ["message", messageWithDetails(input, context)],
+  ];
+  return {
+    fields: values.map(([name, value]) => ({ objectTypeId: CONTACT_OBJECT, name, value })),
+    context: { pageUri: context.pageUri, pageName: context.pageName },
+  };
 }
 
 export async function submitLead(
   fetchImpl: typeof fetch,
-  body: Record<string, string>,
+  form: HubSpotForm | null,
+  body: HubSpotBody,
+  honeypot: string,
   timeoutMs = SUBMIT_TIMEOUT_MS,
 ): Promise<SubmitOutcome> {
-  let response: Response;
+  if (honeypot !== "") {
+    return { kind: "ok" };
+  }
+  if (!form) {
+    return { kind: "down" };
+  }
   try {
-    response = await fetchImpl(CONTACT_SALES_ENDPOINT, {
+    const response = await fetchImpl(hubspotEndpoint(form), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
       credentials: "omit",
       signal: AbortSignal.timeout(timeoutMs),
     });
+    return response.ok ? { kind: "ok" } : { kind: "down" };
   } catch {
     return { kind: "down" };
   }
-  if (response.status === 202) {
-    return { kind: "ok" };
-  }
-  if (response.status === 429) {
-    return { kind: "rateLimited" };
-  }
-  if (response.status !== 422) {
-    return { kind: "down" };
-  }
-  const names = await errorFields(response);
-  if (names.includes("turnstileToken")) {
-    return { kind: "turnstile" };
-  }
-  const fields = FORM_FIELDS.filter((field) => names.includes(field));
-  return fields.length > 0 ? { kind: "invalid", fields } : { kind: "down" };
 }
 
 export function openingSelection(plan: string | null, interest: string | null): { plan: string; interest: string } {

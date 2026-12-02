@@ -57,13 +57,9 @@ const en = {
     email: "Enter a valid email address.",
     workEmail: "Please use your work email address.",
     choose: "Choose one of the options.",
-    server: "Check this field.",
   },
   checkFields: "Check the highlighted fields.",
-  turnstile: "Please confirm you are not a robot and try again.",
-  rateLimited: "Too many messages from your connection. Wait a minute and try again.",
   down: "We couldn't send your message. Write to us at",
-  orWrite: "Or write to us at",
   noWorkEmail: "No work email? Write to us at",
 } as const;
 
@@ -126,13 +122,9 @@ const es: ContactSalesCopy = {
     email: "Escribe un email válido.",
     workEmail: "Usa tu email de trabajo.",
     choose: "Elige una de las opciones.",
-    server: "Revisa este campo.",
   },
   checkFields: "Revisa los campos marcados.",
-  turnstile: "Confirma que no eres un robot y vuelve a intentarlo.",
-  rateLimited: "Demasiados mensajes desde tu conexión. Espera un minuto y vuelve a intentarlo.",
   down: "No pudimos enviar tu mensaje. Escríbenos a",
-  orWrite: "O escríbenos a",
   noWorkEmail: "¿No tienes email de trabajo? Escríbenos a",
 };
 
@@ -193,13 +185,9 @@ const ptBR: ContactSalesCopy = {
     email: "Digite um email válido.",
     workEmail: "Use seu email de trabalho.",
     choose: "Escolha uma das opções.",
-    server: "Revise este campo.",
   },
   checkFields: "Revise os campos marcados.",
-  turnstile: "Confirme que você não é um robô e tente de novo.",
-  rateLimited: "Muitas mensagens da sua conexão. Espere um minuto e tente de novo.",
   down: "Não conseguimos enviar sua mensagem. Escreva para",
-  orWrite: "Ou escreva para",
   noWorkEmail: "Não tem email de trabalho? Escreva para",
 };
 

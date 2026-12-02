@@ -19,7 +19,7 @@ beforeAll(() => {
   outDir = mkdtempSync(join(tmpdir(), "marquekey-site-"));
   const result = spawnSync("bun", ["run", "astro", "build", "--outDir", outDir], {
     cwd: APP_ROOT,
-    env: { ...process.env, PUBLIC_TURNSTILE_SITE_KEY: "1x00000000000000000000AA" },
+    env: { ...process.env, PUBLIC_HUBSPOT_PORTAL_ID: "12345678", PUBLIC_HUBSPOT_FORM_ID: "form-id" },
     encoding: "utf8",
   });
   if (result.status !== 0) {
@@ -37,13 +37,14 @@ function anchors(html: string): string[] {
 }
 
 describe("the built site", () => {
-  test("every page renders the dialog once with the site key and the sales email", () => {
+  test("every page renders the dialog once with the form ids and the sales email", () => {
     expect(pages.length).toBeGreaterThan(5);
     for (const page of pages) {
       const dialogs = page.html.match(/<dialog[^>]*id="contact-sales"[^>]*>/g) ?? [];
       expect(dialogs, page.path).toHaveLength(1);
       expect(dialogs[0]).toContain('aria-labelledby="contact-sales-title"');
-      expect(dialogs[0]).toContain('data-turnstile-site-key="1x00000000000000000000AA"');
+      expect(dialogs[0]).toContain('data-hubspot-portal-id="12345678"');
+      expect(dialogs[0]).toContain('data-hubspot-form-id="form-id"');
       expect(dialogs[0]).toContain('data-sales-email="sales@marquekey.com"');
       expect(page.html).toContain('id="contact-sales-title"');
     }
@@ -156,7 +157,7 @@ describe.skipIf(!hasDocker)("headers against the pinned static-web-server", () =
     rmSync(configDir, { recursive: true, force: true });
   });
 
-  test("pages answer 200 with the CSP that allows Turnstile", async () => {
+  test("pages answer 200 with the CSP that allows the sales form endpoint", async () => {
     for (const path of ["/", "/sponsors", "/es/sponsors", "/pt-br"]) {
       const response = await fetch(`${origin}${path}`, { redirect: "manual" });
       expect(response.status, path).toBe(200);

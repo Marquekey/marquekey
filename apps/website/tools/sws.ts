@@ -3,9 +3,9 @@ import { dirname, resolve } from "node:path";
 import { INSTALLER_HOST, SITE_ORIGIN, siteConfig } from "../src/infra/site.config.ts";
 import { writeGoImportPages } from "./go-import.ts";
 
-const TURNSTILE_ORIGIN = "https://challenges.cloudflare.com";
+const HUBSPOT_FORMS_ORIGIN = "https://api.hsforms.com";
 
-export const CONTENT_SECURITY_POLICY = `default-src 'none'; script-src 'self' ${TURNSTILE_ORIGIN}; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; frame-src ${TURNSTILE_ORIGIN}; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`;
+export const CONTENT_SECURITY_POLICY = `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self' ${HUBSPOT_FORMS_ORIGIN}; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`;
 
 export const SECURITY_HEADERS: Record<string, string> = {
   "Content-Security-Policy": CONTENT_SECURITY_POLICY,
