@@ -79,13 +79,6 @@ export const legalCopy: Record<LegalSlug, ArticleCopy> = {
         marker: "[RETENCION DE LOGS PENDIENTE]",
       },
       {
-        id: "form",
-        title: "The sales form",
-        paragraphs: [
-          "Contact sales opens a form. When you send it, your browser sends what you wrote, with the address of the page you sent it from, directly to HubSpot, the CRM our sales team uses to reply. The form loads no third-party script and sets no cookies.",
-        ],
-      },
-      {
         id: "links",
         title: "Links to other sites",
         paragraphs: [
@@ -120,7 +113,7 @@ export const legalCopy: Record<LegalSlug, ArticleCopy> = {
         id: "third",
         title: "Third parties",
         paragraphs: [
-          "This site loads nothing from third parties. The sales form sends what you write to our CRM only when you submit it, without cookies.",
+          "This site loads nothing from third parties.",
         ],
       },
     ],
